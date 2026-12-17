@@ -4,11 +4,9 @@ const ExternalIcon = () => <svg width="12" height="12" viewBox="0 0 12 12" fill=
 
 const NAV = [
   ['#distribution', 'Distribution'],
-  ['#defi', 'DeFi'],
+  ['#markets', 'Markets'],
   ['#holders', 'Holders'],
-  ['#history', 'Trends'],
   ['#pool', 'Pool'],
-  ['#calculator', 'Calculator'],
   ['#faq', 'FAQ'],
 ];
 

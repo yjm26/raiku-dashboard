@@ -110,7 +110,7 @@ export default function WalletSearch({ rows = [], allRows = [], includesFormer =
       </div>
       <form onSubmit={submit} className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row" role="search">
         <label className="sr-only" htmlFor="wallet-lookup-input">Wallet address</label>
-        <input id="wallet-lookup-input" className="field min-w-0 font-mono text-[13px] sm:flex-1" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Paste a wallet or protocol address" autoComplete="off" spellCheck={false} />
+        <input id="wallet-lookup-input" className="field min-w-0 font-mono text-[13px] sm:flex-1" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Wallet or protocol address" autoComplete="off" spellCheck={false} />
         <button className="btn btn-accent shrink-0" type="submit">Search wallet</button>
       </form>
     </div>

@@ -55,8 +55,8 @@ export default function ApyHistory({ history = [] }) {
     <section id="history" className="mt-20 sm:mt-24" aria-labelledby="apy-history-title">
       <SectionHeader
         id="apy-history-title"
-        title={available.length > 1 ? 'Historical trends' : 'APY history'}
-        aside="Daily snapshots from the Raiku staking API and on-chain supply"
+        title={available.length > 1 ? 'History' : 'APY history'}
+        aside="Daily snapshots"
       />
       <div className="panel p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">

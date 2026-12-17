@@ -97,7 +97,7 @@ export default function DataSection({ rows = [], allRows = [], former = null, yt
             <option value="pool">Pools and programs</option>
             <option value="closed">Closed accounts</option>
           </select> : null}
-          <input aria-label="Filter holders" className="field h-9 min-w-0 flex-1 font-mono text-[13px] sm:w-64 sm:flex-none" value={filter} onChange={(e) => { setFilter(e.target.value); setPage(1); }} placeholder="Filter by address or protocol" autoComplete="off" spellCheck={false} />
+          <input aria-label="Filter holders" className="field h-9 min-w-0 flex-1 font-mono text-[13px] sm:w-64 sm:flex-none" value={filter} onChange={(e) => { setFilter(e.target.value); setPage(1); }} placeholder="Address or protocol" autoComplete="off" spellCheck={false} />
         </div>
       </SectionHeader>
       <div className="flex flex-wrap items-end justify-between gap-x-4 border-b border-rule">
@@ -113,7 +113,7 @@ export default function DataSection({ rows = [], allRows = [], former = null, yt
       {tab === 'yt' ? (
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
           <p className="m-0 text-[13px] text-muted">
-            Wallets that staked YT-rkuSOL on Exponent{ytMarkets ? ` across ${ytMarkets.length} maturities` : ' since the market opened'}. YT points are an estimate and are not part of the points leaderboard.
+            Staked YT-rkuSOL on Exponent. Estimates only; not part of the points leaderboard.
           </p>
           {ytMarkets ? (
             <div className="inline-flex border border-rule-strong" role="group" aria-label="Exponent maturity">

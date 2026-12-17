@@ -71,14 +71,13 @@ describe('DefiOverviewCard', () => {
       },
     };
     render(<DefiOverviewCard snapshot={snapshot} />);
-    expect(screen.getByText('DeFi & market')).toBeInTheDocument();
-    expect(screen.getByText('Jupiter Lend')).toBeInTheDocument();
+    expect(screen.getByText('Markets')).toBeInTheDocument();
     expect(screen.getByText('Jupiter Lend · rkuSOL/USDC')).toBeInTheDocument();
     expect(screen.getByText('4.18%')).toBeInTheDocument();
-    expect(screen.getByText('Exponent · Active market')).toBeInTheDocument();
+    expect(screen.getByText('Exponent · Jan 14, 2027')).toBeInTheDocument();
     expect(screen.getByText('6.02%')).toBeInTheDocument();
     expect(screen.getByText('$58.49')).toBeInTheDocument();
-    expect(screen.getByText('−14 bps vs pool')).toBeInTheDocument();
+    expect(screen.getByText('−14 bps')).toBeInTheDocument();
   });
 });
 
