@@ -45,7 +45,7 @@ export default function ApyCalculator({ snapshot }) {
   ];
 
   return (
-    <section className="mt-20 sm:mt-24" aria-labelledby="apy-calc-title">
+    <section id="calculator" className="mt-20 sm:mt-24" aria-labelledby="apy-calc-title">
       <SectionHeader id="apy-calc-title" title="Staking projection" aside={Number.isFinite(solPrice) ? `SOL at $${formatNumber(solPrice, { maximumFractionDigits: 2 })}` : null} />
       <div className="panel grid overflow-hidden lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)]">
         <div className="border-b border-rule p-4 sm:p-5 lg:border-b-0 lg:border-r">

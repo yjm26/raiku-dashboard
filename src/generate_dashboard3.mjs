@@ -25,18 +25,30 @@ try {
   // No ledger yet: points fall back to the balance × days estimate.
 }
 
-let ytLedger = null;
-try {
-  ytLedger = JSON.parse(fs.readFileSync(p('yt_ledger.json'), 'utf8'));
-} catch {
-  // No YT ledger yet: the page shows no YT figures.
+const ytLedgers = [];
+for (const name of ['yt_ledger.json', 'yt_ledger_jan27.json']) {
+  try {
+    ytLedgers.push(JSON.parse(fs.readFileSync(p(name), 'utf8')));
+  } catch {
+    // Missing YT ledger files are optional.
+  }
 }
 
 // Points and days held as of the moment the balances were read.
-const snapshot = buildSnapshot({ holdersData, firstSeenData, pdaLabels, history, ledger, ytLedger, now: holdersData.fetchedAt || Date.now() });
+const snapshot = buildSnapshot({
+  holdersData,
+  firstSeenData,
+  pdaLabels,
+  history,
+  ledger,
+  ytLedgers: ytLedgers.length ? ytLedgers : null,
+  now: holdersData.fetchedAt || Date.now(),
+});
 const output = `${JSON.stringify(snapshot, null, 2)}\n`;
 fs.mkdirSync(path.dirname(OUT_SNAPSHOT), { recursive: true });
-fs.writeFileSync(OUT_SNAPSHOT, output, 'utf8');
+const tmpSnapshot = `${OUT_SNAPSHOT}.tmp.${process.pid}`;
+fs.writeFileSync(tmpSnapshot, output, 'utf8');
+fs.renameSync(tmpSnapshot, OUT_SNAPSHOT);
 
 const bytes = fs.statSync(OUT_SNAPSHOT).size;
 console.log(`dashboard snapshot generated: ${OUT_SNAPSHOT}`);

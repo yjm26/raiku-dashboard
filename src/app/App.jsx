@@ -6,6 +6,7 @@ import DashboardHeader from './components/DashboardHeader.jsx';
 import MetricGroup from './components/MetricGroup.jsx';
 import WalletSearch from './components/WalletSearch.jsx';
 import InsightGrid from './components/InsightGrid.jsx';
+import DefiOverviewCard from './components/DefiOverviewCard.jsx';
 import DataSection from './components/DataSection.jsx';
 import ApyHistory from './components/ApyHistory.jsx';
 import StakePoolCard from './components/StakePoolCard.jsx';
@@ -57,7 +58,16 @@ export default function App() {
   const pointsHint = `Points earned since launch by every wallet: 1 point per rkuSOL per day actually held. Wallets that sold out keep what they earned, so they count here too. Pools and programs${programNote} earn nothing themselves. An estimate, not an official Raiku figure.`;
   // YT-rkuSOL staked on Exponent, at the boost Exponent lists. Kept out of the total: Polyfeed's official count had none.
   const yt = snapshot.yt; const ytPoints = Number(yt?.points); const ytRate = yt?.pointsPerYtDay ?? 3;
-  const ytMaturity = yt?.maturityMs ? ` until the YT matures on ${new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(yt.maturityMs))}` : '';
+  const ytFmtDate = (ms) => new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(ms));
+  const ytMatured = Boolean(yt?.matured ?? (yt?.maturityMs ? Date.now() >= yt.maturityMs : false));
+  const ytMarketsCount = Array.isArray(yt?.markets) ? yt.markets.length : 1;
+  const ytMaturity = yt?.maturityMs
+    ? (ytMatured
+      ? ` (matured ${ytFmtDate(yt.maturityMs)})`
+      : ytMarketsCount > 1
+        ? ` across ${ytMarketsCount} maturities (active market matures ${ytFmtDate(yt.maturityMs)})`
+        : ` until the YT matures on ${ytFmtDate(yt.maturityMs)}`)
+    : '';
   const ytHint = `Points for YT-rkuSOL staked on Exponent: ${ytRate} per YT per day (the boost Exponent lists)${ytMaturity}. Raiku's official points (Polyfeed) showed no YT when checked, so these aren't in the total.`;
   const primary = [
     { label: 'Supply', value: formatNumber(stats.supply, { maximumFractionDigits: 0 }), unit: 'rkuSOL', detail: 'in circulation', hint: 'Total rkuSOL tokens in circulation, from on-chain token accounts. This is the token count (rkuSOL), not the staked value in SOL.', change: dailyChange(history, 'supply'), changeDigits: 2, trend: recent(history, 'supply') },
@@ -67,7 +77,7 @@ export default function App() {
   ];
   // Part of the top-10 share that sits in pool and program accounts rather than personal wallets.
   const top10Programs = (snapshot.topHolders || []).filter((row) => row.isPda).reduce((sum, row) => sum + Number(row.sharePct || 0), 0);
-  const top10Hint = `Share of supply held by the ten largest accounts.${top10Programs > 0 ? ` ${formatNumber(top10Programs, { maximumFractionDigits: 1 })}% of supply is in pool and program accounts among them (e.g. Exponent, Kamino), which hold rkuSOL for many users.` : ''}`;
+  const top10Hint = `Share of supply held by the ten largest accounts.${top10Programs > 0 ? ` ${formatNumber(top10Programs, { maximumFractionDigits: 1 })}% of supply is in pool and program accounts among them (e.g. Jupiter Lend, Exponent, Kamino), which hold rkuSOL for many users.` : ''}`;
   const secondary = [
     { label: 'APY', value: apyLabel, hint: 'Annual yield reported by the Raiku staking API. Daily yield ≈ APY ÷ 365.' },
     { label: 'rkuSOL rate', value: rateLabel, hint: 'Exchange rate: 1 rkuSOL = this much SOL, as reported by the Raiku staking API. It rises every epoch as rewards are added.' },
@@ -81,8 +91,9 @@ export default function App() {
     <main className="app-main min-w-0" aria-busy="false">
       <DashboardHeader snapshot={snapshot} />
       <MetricGroup primary={primary} secondary={secondary} />
-      <WalletSearch rows={pointsRows} includesFormer={Boolean(snapshot.ledger)} yt={snapshot.yt} />
+      <WalletSearch rows={pointsRows} allRows={snapshot.allRows} includesFormer={Boolean(snapshot.ledger)} yt={snapshot.yt} solPriceUsd={stats.solPriceUsd} rateSolPerRkuSol={stats.rateSolPerRkuSol} />
       <InsightGrid snapshot={snapshot} />
+      <DefiOverviewCard snapshot={snapshot} />
       <DataSection rows={pointsRows} allRows={snapshot.allRows} former={snapshot.ledger ? snapshot.formerHolders || [] : null} yt={snapshot.yt} />
       <ApyHistory history={history} />
       <StakePoolCard pool={snapshot.stakePool} />

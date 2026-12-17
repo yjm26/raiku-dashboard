@@ -57,7 +57,10 @@ const compareByFirstSeenDesc = (left, right) => (
 // Known program addresses (mainnet) → human label
 const PROGRAM_LABELS = {
   'SP12tWFxD9oJsVWNavTTBZvMbA6gkAmxtVgxdqvyvhY': 'Sanctum Pool',
+  'SPMBzsVUuoHA4Jm6KunbsotaahvVikZs1JyTW6iJvbn': 'Sanctum Pool',
   'SPMBzsVUuoHB4Nb2nTvM5RDNpLwG4P7f3fFfLqVjQqo': 'Sanctum Validator',
+  // Jupiter Lend (Fluid liquidity protocol on Solana)
+  'jupeiUmn818Jg1ekPURTpr4mFo29p46vygyykFJ3wZC': 'Jupiter Lend',
   // Exponent Finance: SY wrapper, PT/YT market, vaults (security.txt / shared upgrade authority)
   'XP1BRLn8eCYSygrd8er5P4GKdzqKbC3DLoSsS5UYVZy': 'Exponent',
   'XPC1MM4dYACDfykNuXYZ5una2DsMDWL24CrYubCvarC': 'Exponent',
@@ -75,8 +78,11 @@ const PROGRAM_LABELS = {
 
 // Individual accounts identified on-chain (PDA re-derived from its seeds) → human label
 const ACCOUNT_LABELS = {
+  '7s1da8DduuBFqGra5bJBjpnvL5E9mGzCuMk1Qkh4or2Z': 'Jupiter Lend (rkuSOL/USDC)',
   '2NhLJRL9AeooN1DYv5b2LrcyCqZZbvrPp16N4gAjQEWk': 'Kamino (Raiku Market)',
   'BFvJqKjuWT6CcvRKE4A4ZvbqZFmu1uxYJpcZ5ko8nkgR': 'Exponent vault',
+  'puiRBGikahXM4C7weFtNRFcs7bSUx8wVn1m5v6RA91o': 'Exponent (Ecosystem Vault)',
+  '5zcERAjxHZo689pUNTw1rVSqFtcwy2Q58TUeE8muo1CM': 'Exponent CLMM',
   'H3T2vjWyDKG25JfgpggQrrkCivDa3iFQ7ueS5ifqaT8s': 'Kamino Farms',
   '8JS6XsMPo2u3EyeeY3p2jvzHEhdUtCKgarHpJ3PAonyv': 'Stake pool manager',
   'EngNMbabvVgioqmxtU2VdSZhTEBX431Lf7UC4Q32SYJj': 'Squads multisig',
@@ -84,6 +90,18 @@ const ACCOUNT_LABELS = {
   'DheMp3RPekY4sfym67RrvHoCnyS1sMv8D23AR8tqweW7': 'Squads multisig',
   '7fXDVWu2VaD51ipnm1N7C2U19bzWzuxb3Mz9fYEdQnmn': 'Squads multisig',
 };
+
+function protocolGroupOf(label) {
+  if (!label) return 'Other programs';
+  if (label.startsWith('Jupiter Lend')) return 'Jupiter Lend';
+  if (label.startsWith('Exponent')) return 'Exponent';
+  if (label.startsWith('Kamino')) return 'Kamino';
+  if (label.startsWith('Squads')) return 'Squads multisig';
+  if (label.startsWith('Loopscale')) return 'Loopscale';
+  if (label.startsWith('Sanctum')) return 'Sanctum';
+  if (label === 'Stake pool manager') return 'Stake pool';
+  return 'Other programs';
+}
 
 function labelPda(holder, pdaLabels, programDerived) {
   // 1. Identified account
@@ -99,7 +117,7 @@ function labelPda(holder, pdaLabels, programDerived) {
   return 'Closed account';
 }
 
-export function buildSnapshot({ holdersData, firstSeenData = {}, pdaLabels = {}, now = Date.now(), history = [], ledger = null, ytLedger = null }) {
+export function buildSnapshot({ holdersData, firstSeenData = {}, pdaLabels = {}, now = Date.now(), history = [], ledger = null, ytLedger = null, ytLedgers = null }) {
   if (!holdersData || !Array.isArray(holdersData.holders)) {
     throw new TypeError('holdersData.holders must be an array');
   }
@@ -157,6 +175,40 @@ export function buildSnapshot({ holdersData, firstSeenData = {}, pdaLabels = {},
   const realWallets = realRows.length;
   const pdaSupply = pdaRows.reduce((total, row) => total + row.amount, 0);
   const pdaShare = supply ? pdaSupply / supply * 100 : 0;
+
+  // Aggregate program/pool holdings by protocol so the DeFi view shows where rkuSOL actually sits.
+  const protocolBuckets = new Map();
+  for (const row of pdaRows) {
+    if (row.amount <= 0) continue;
+    const group = protocolGroupOf(row.pdaLabel);
+    const cur = protocolBuckets.get(group) ?? { name: group, amount: 0, accounts: 0, topAmount: -1, topAddress: null };
+    cur.amount += row.amount;
+    cur.accounts += 1;
+    if (row.amount > cur.topAmount) {
+      cur.topAmount = row.amount;
+      cur.topAddress = row.owner;
+    }
+    protocolBuckets.set(group, cur);
+  }
+  const defiProtocols = [...protocolBuckets.values()]
+    .map(({ name, amount, accounts, topAddress }) => ({
+      name,
+      amount,
+      sharePct: supply ? (amount / supply) * 100 : 0,
+      accounts,
+      topAddress,
+    }))
+    .sort((a, b) => b.amount - a.amount || a.name.localeCompare(b.name));
+  const defi = {
+    defiShare: pdaShare,
+    walletShare: supply ? Math.max(0, 100 - pdaShare) : 0,
+    defiSupply: pdaSupply,
+    walletSupply: Math.max(0, supply - pdaSupply),
+    protocols: defiProtocols,
+    jupiterLend: holdersData.defiMarket?.jupiterLend ?? null,
+    market: holdersData.defiMarket?.market ?? null,
+    exponentMarkets: Array.isArray(holdersData.defiMarket?.exponentMarkets) ? holdersData.defiMarket.exponentMarkets : [],
+  };
   const top10ByAmount = [...rows].sort(compareByAmount).slice(0, 10);
   const top10Share = supply
     ? top10ByAmount.reduce((total, row) => total + row.amount, 0) / supply * 100
@@ -232,24 +284,102 @@ export function buildSnapshot({ holdersData, firstSeenData = {}, pdaLabels = {},
     check: ledger.lastCheck ?? null,
     chainBreaks: ledger.chainBreaks?.length ?? 0,
   } : null;
-  // Staked YT-rkuSOL on Exponent per personal wallet, from the YT ledger.
-  const ytRows = ytLedger
-    ? ytHolders(ytLedger, nowSec)
+  // Staked YT-rkuSOL on Exponent per personal wallet across all tracked maturities.
+  const allYtLedgers = Array.isArray(ytLedgers) && ytLedgers.length
+    ? ytLedgers.filter(Boolean)
+    : (ytLedger ? [ytLedger] : []);
+
+  const buildYtMarket = (yl) => {
+    const maturityMs = yl.maturity * 1000;
+    const matured = nowMs >= maturityMs;
+    const label = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(maturityMs));
+    const marketRows = ytHolders(yl, nowSec)
       .filter((row) => isLedgerWallet(row.owner) && row.ytDays > 0)
       .map((row) => ({ owner: row.owner, yt: row.yt, ytDays: row.ytDays, points: row.ytDays * YT_POINTS_PER_DAY, firstMs: row.first * 1000 }))
-      .sort((a, b) => b.points - a.points || a.owner.localeCompare(b.owner))
-    : [];
-  const yt = ytLedger ? {
-    maturityMs: ytLedger.maturity * 1000,
-    pointsPerYtDay: YT_POINTS_PER_DAY,
-    transactions: ytLedger.transactions,
-    check: ytLedger.lastCheck ?? null,
-    breaks: ytLedger.breaks.length,
-    escrowMismatches: ytLedger.txMismatches.length,
-    stakedNow: ytRows.reduce((total, row) => total + row.yt, 0),
-    points: ytRows.reduce((total, row) => total + row.points, 0),
-    holders: ytRows,
-  } : null;
+      .sort((a, b) => b.points - a.points || a.owner.localeCompare(b.owner));
+    return {
+      id: yl.vault,
+      label,
+      vault: yl.vault,
+      maturityMs,
+      matured,
+      pointsPerYtDay: YT_POINTS_PER_DAY,
+      transactions: yl.transactions,
+      check: yl.lastCheck ?? null,
+      breaks: yl.breaks.length,
+      escrowMismatches: yl.txMismatches.length,
+      stakedNow: marketRows.reduce((total, row) => total + row.yt, 0),
+      points: marketRows.reduce((total, row) => total + row.points, 0),
+      holders: marketRows,
+    };
+  };
+
+  let yt = null;
+  if (allYtLedgers.length === 1) {
+    const m = buildYtMarket(allYtLedgers[0]);
+    yt = {
+      maturityMs: m.maturityMs,
+      matured: m.matured,
+      pointsPerYtDay: m.pointsPerYtDay,
+      transactions: m.transactions,
+      check: m.check,
+      breaks: m.breaks,
+      escrowMismatches: m.escrowMismatches,
+      stakedNow: m.stakedNow,
+      activeStakedNow: m.matured ? 0 : m.stakedNow,
+      points: m.points,
+      holders: m.holders,
+      markets: [m],
+    };
+  } else if (allYtLedgers.length > 1) {
+    const markets = allYtLedgers.map(buildYtMarket).sort((a, b) => b.maturityMs - a.maturityMs);
+    const hasActive = markets.some((m) => !m.matured);
+    const combinedByOwner = new Map();
+    for (const m of markets) {
+      for (const row of m.holders) {
+        const cur = combinedByOwner.get(row.owner) ?? {
+          owner: row.owner,
+          yt: 0,
+          maturedYt: 0,
+          ytDays: 0,
+          points: 0,
+          firstMs: row.firstMs,
+        };
+        if (m.matured) cur.maturedYt += row.yt;
+        else cur.yt += row.yt;
+        cur.ytDays += row.ytDays;
+        cur.points += row.points;
+        cur.firstMs = Math.min(cur.firstMs, row.firstMs);
+        combinedByOwner.set(row.owner, cur);
+      }
+    }
+    const combinedHolders = [...combinedByOwner.values()]
+      .map((row) => ({
+        ...row,
+        // If no active market exists, fall back to showing total unredeemed YT.
+        yt: hasActive ? row.yt : row.yt + row.maturedYt,
+      }))
+      .sort((a, b) => b.points - a.points || a.owner.localeCompare(b.owner));
+    const latest = markets[0];
+    const activeMarkets = markets.filter((m) => !m.matured);
+    yt = {
+      maturityMs: latest.maturityMs,
+      matured: !hasActive,
+      pointsPerYtDay: YT_POINTS_PER_DAY,
+      transactions: markets.reduce((t, m) => t + m.transactions, 0),
+      check: {
+        positions: markets.reduce((t, m) => t + (m.check?.positions ?? 0), 0),
+        mismatches: markets.reduce((t, m) => t + (m.check?.mismatches ?? 0), 0),
+      },
+      breaks: markets.reduce((t, m) => t + m.breaks, 0),
+      escrowMismatches: markets.reduce((t, m) => t + m.escrowMismatches, 0),
+      stakedNow: hasActive ? activeMarkets.reduce((t, m) => t + m.stakedNow, 0) : markets.reduce((t, m) => t + m.stakedNow, 0),
+      activeStakedNow: activeMarkets.reduce((t, m) => t + m.stakedNow, 0),
+      points: markets.reduce((t, m) => t + m.points, 0),
+      holders: combinedHolders,
+      markets,
+    };
+  }
   const walletFlows = ledger ? { d1: flows(ledger, nowSec, 1, isLedgerWallet), d7: flows(ledger, nowSec, 7, isLedgerWallet) } : null;
   const apyPct = statsSource.latestApy
     ? (Number(statsSource.latestApy) * 100).toFixed(2)
@@ -292,6 +422,7 @@ export function buildSnapshot({ holdersData, firstSeenData = {}, pdaLabels = {},
     history: Array.isArray(history) ? history : [],
     coverage,
     stakePool: holdersData.stakePool ?? null,
+    defi,
     holderSizes,
     yt,
     formerHolders,

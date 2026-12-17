@@ -12,7 +12,7 @@ function usePagedRows(rows, filter, typeFilter, sortKey, sortDir, page) {
   const filtered = useMemo(() => {
     const q = filter.trim().toLowerCase();
     let out = rows;
-    if (q) out = out.filter((r) => r.owner.toLowerCase().includes(q));
+    if (q) out = out.filter((r) => r.owner.toLowerCase().includes(q) || String(r.pdaLabel || '').toLowerCase().includes(q));
     if (typeFilter !== 'all') {
       out = out.filter((r) => {
         if (typeFilter === 'wallet') return !r.isPda;
@@ -46,12 +46,23 @@ const COUNT_LABEL = { holders: 'accounts', points: 'wallets', former: 'former ho
 
 export default function DataSection({ rows = [], allRows = [], former = null, yt = null }) {
   const [tab, setTab] = useState('holders');
+  const [ytMarketId, setYtMarketId] = useState('all');
   const [filter, setFilter] = useState('');
   const [typeFilter, setTypeFilter] = useState('all');
   const [page, setPage] = useState(1);
   const [sortKey, setSortKey] = useState(null);
   const [sortDir, setSortDir] = useState('desc');
-  const rowsSource = tab === 'yt' ? yt?.holders || [] : tab === 'former' ? former || [] : tab === 'holders' && allRows.length ? allRows : rows;
+
+  const ytMarkets = Array.isArray(yt?.markets) && yt.markets.length > 1 ? yt.markets : null;
+  const activeYtMarket = ytMarkets && ytMarketId !== 'all'
+    ? ytMarkets.find((m) => m.id === ytMarketId) || null
+    : null;
+  const ytRowsSource = activeYtMarket ? activeYtMarket.holders : (yt?.holders || []);
+  const ytMatured = activeYtMarket
+    ? Boolean(activeYtMarket.matured)
+    : Boolean(yt?.matured ?? (yt?.maturityMs ? Date.now() >= yt.maturityMs : false));
+
+  const rowsSource = tab === 'yt' ? ytRowsSource : tab === 'former' ? former || [] : tab === 'holders' && allRows.length ? allRows : rows;
 
   function changeTab(next) {
     setTab(next);
@@ -77,7 +88,7 @@ export default function DataSection({ rows = [], allRows = [], former = null, yt
   const startRank = (safePage - 1) * PAGE_SIZE;
 
   return (
-    <section className="mt-20 sm:mt-24" aria-labelledby="data-title">
+    <section id="holders" className="mt-20 sm:mt-24" aria-labelledby="data-title">
       <SectionHeader id="data-title" title="Holder data">
         <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
           {tab === 'holders' ? <select aria-label="Filter by type" className="field h-9 w-auto shrink-0 pr-2 text-[13px]" value={typeFilter} onChange={(e) => { setTypeFilter(e.target.value); setPage(1); }}>
@@ -86,7 +97,7 @@ export default function DataSection({ rows = [], allRows = [], former = null, yt
             <option value="pool">Pools and programs</option>
             <option value="closed">Closed accounts</option>
           </select> : null}
-          <input aria-label="Filter holders" className="field h-9 min-w-0 flex-1 font-mono text-[13px] sm:w-64 sm:flex-none" value={filter} onChange={(e) => { setFilter(e.target.value); setPage(1); }} placeholder="Filter by address" autoComplete="off" spellCheck={false} />
+          <input aria-label="Filter holders" className="field h-9 min-w-0 flex-1 font-mono text-[13px] sm:w-64 sm:flex-none" value={filter} onChange={(e) => { setFilter(e.target.value); setPage(1); }} placeholder="Filter by address or protocol" autoComplete="off" spellCheck={false} />
         </div>
       </SectionHeader>
       <div className="flex flex-wrap items-end justify-between gap-x-4 border-b border-rule">
@@ -99,10 +110,26 @@ export default function DataSection({ rows = [], allRows = [], former = null, yt
         <span className="label pb-3 tabular-nums">{filtered.length.toLocaleString()} {COUNT_LABEL[tab]}</span>
       </div>
       {tab === 'former' ? <p className="m-0 mt-3 text-[13px] text-muted">Wallets that held rkuSOL at some point since launch and hold none today. Points are what they earned while holding.</p> : null}
-      {tab === 'yt' ? <p className="m-0 mt-3 text-[13px] text-muted">Wallets that staked YT-rkuSOL on Exponent since the market opened. YT points are an estimate and are not part of the points leaderboard.</p> : null}
+      {tab === 'yt' ? (
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+          <p className="m-0 text-[13px] text-muted">
+            Wallets that staked YT-rkuSOL on Exponent{ytMarkets ? ` across ${ytMarkets.length} maturities` : ' since the market opened'}. YT points are an estimate and are not part of the points leaderboard.
+          </p>
+          {ytMarkets ? (
+            <div className="inline-flex border border-rule-strong" role="group" aria-label="Exponent maturity">
+              <button type="button" aria-pressed={ytMarketId === 'all'} onClick={() => { setYtMarketId('all'); setPage(1); }} className={`px-2.5 py-1 text-[12px] font-medium transition-colors ${ytMarketId === 'all' ? 'bg-accent text-on-accent' : 'text-muted hover:text-ink'}`}>All</button>
+              {ytMarkets.map((m) => (
+                <button key={m.id} type="button" aria-pressed={ytMarketId === m.id} onClick={() => { setYtMarketId(m.id); setPage(1); }} className={`px-2.5 py-1 text-[12px] font-medium transition-colors ${ytMarketId === m.id ? 'bg-accent text-on-accent' : 'text-muted hover:text-ink'}`}>
+                  {m.label}{m.matured ? ' · Matured' : ' · Active'}
+                </button>
+              ))}
+            </div>
+          ) : null}
+        </div>
+      ) : null}
       {tab === 'holders' ? <HoldersTable rows={pageRows} startRank={startRank} sortKey={sortKey} sortDir={sortDir} onSort={toggleSort} />
         : tab === 'points' ? <PointsTable rows={pageRows} startRank={startRank} exact={Boolean(former)} />
-          : tab === 'yt' ? <YtTable rows={pageRows} startRank={startRank} sortKey={sortKey} sortDir={sortDir} onSort={toggleSort} pointsPerDay={yt.pointsPerYtDay} matured={Date.now() >= yt.maturityMs} />
+          : tab === 'yt' ? <YtTable rows={pageRows} startRank={startRank} sortKey={sortKey} sortDir={sortDir} onSort={toggleSort} pointsPerDay={yt.pointsPerYtDay} matured={ytMatured} />
             : <FormerHoldersTable rows={pageRows} startRank={startRank} sortKey={sortKey} sortDir={sortDir} onSort={toggleSort} />}
       <nav className="mt-3 flex items-center justify-between gap-3" aria-label="Holder data pagination">
         <span className="label tabular-nums">Page {safePage} of {totalPages}</span>

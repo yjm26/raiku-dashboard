@@ -99,7 +99,7 @@ export default function StakePoolCard({ pool }) {
 
 function StakePoolPanel({ pool }) {
   const { state, countdown } = useEpoch();
-  return <section className="mt-20 sm:mt-24" aria-labelledby="stake-pool-title">
+  return <section id="pool" className="mt-20 sm:mt-24" aria-labelledby="stake-pool-title">
     <SectionHeader id="stake-pool-title" title="Staking pool" aside="Read on-chain from the rkuSOL stake pool" />
     <div className="crop panel grid lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)]">
       <div className="border-b border-rule p-4 sm:p-6 lg:border-b-0 lg:border-r">

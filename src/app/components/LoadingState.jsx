@@ -14,14 +14,14 @@ export default function LoadingState() {
         <span className="hidden h-4 w-px shrink-0 bg-rule-strong sm:block" aria-hidden="true" />
         <span className="label hidden truncate sm:inline">Holder dashboard</span>
       </div>
-      <div className="flex items-center gap-2" aria-hidden="true">{bar('h-10 w-10')}{bar('h-10 w-[101px]')}</div>
+      <div className="flex items-center gap-2" aria-hidden="true">{bar('h-10 w-10')}{bar('hidden h-10 w-[101px] sm:block')}{bar('h-10 w-[86px]')}</div>
     </header>
     <main className="app-main min-w-0" aria-busy="true">
       <p className="sr-only" role="status">Loading dashboard snapshot</p>
       <div aria-hidden="true">
         <div className="pb-12 pt-12 sm:pb-14 sm:pt-16">
           <p className="m-0 text-[38px] font-medium leading-none tracking-[-0.03em] text-ink sm:text-[64px]"><em className="font-normal">rkuSOL</em> Holder &amp; Points</p>
-          <p className="m-0 mt-6 max-w-[620px] text-[17px] leading-[1.6] tracking-[-0.011em] text-muted">Holders, balances and estimated points for Raiku&apos;s liquid staking token, rebuilt every day from on-chain data.</p>
+          <p className="m-0 mt-6 max-w-[620px] text-[17px] leading-[1.6] tracking-[-0.011em] text-muted">Holders, balances, DeFi positions and estimated points for Raiku&apos;s liquid staking token, refreshed every 3 hours from on-chain data.</p>
           <p className="label m-0 mt-5"><span className="skeleton inline-block h-3 w-48 align-middle" /></p>
         </div>
         <div className="crop grid grid-cols-2 gap-px border border-rule-strong bg-rule lg:grid-cols-4">

@@ -4,6 +4,7 @@ import { p, SRC } from './paths.mjs';
 import { exchangeRate, fetchRaikuStats, fetchRaikuValidator } from './raiku_api.mjs';
 import { isProgramDerived } from './solana_address.mjs';
 import { fetchStakePool } from './stake_pool.mjs';
+import { fetchDefiMarketData } from './defi_market.mjs';
 
 // Daily update: refresh balances (1 RPC call), reuse cached firstSeen (never changes),
 // regenerate public/data/dashboard.json. Run: node src/update_daily.mjs
@@ -149,6 +150,15 @@ async function fetchSolPriceUsd() {
     console.log(`  stake pool: fee ${stakePool?.fees.rewardsPct}% | validators ${stakePool?.validators.length} | epoch ${stakePool?.lastUpdateEpoch}`);
   } catch (e) { console.log('  stake pool ERR', e.message); }
 
+  // Live DeFi & DEX peg data (Jupiter Lend vault, Jupiter price/peg, Exponent active market); optional.
+  let defiMarket = null;
+  try {
+    defiMarket = await fetchDefiMarketData({ mint: MINT, poolRateSol: exchangeRate(stats, supplyUi) });
+    const jl = defiMarket.jupiterLend;
+    const mk = defiMarket.market;
+    console.log(`  defi: jupLend=${jl ? `${jl.collateralAmount?.toFixed(0)} rkuSOL / $${(jl.borrowAmount / 1e6).toFixed(2)}M USDC (${jl.totalPositions} pos)` : 'none'} | peg=${mk?.pegSpreadBps != null ? `${mk.pegSpreadBps.toFixed(1)} bps` : 'n/a'} | expMarkets=${defiMarket.exponentMarkets?.length ?? 0}`);
+  } catch (e) { console.log('  defi market ERR', e.message); }
+
   console.log('[4/4] Build holders_full + regenerate dashboard...');
   const holders = [...perOwner.entries()].map(([owner, amt]) => {
     const prog = info[owner]?.program;
@@ -185,6 +195,7 @@ async function fetchSolPriceUsd() {
       rateSolPerRkuSol: exchangeRate(stats, supplyUi),
     },
     stakePool,
+    defiMarket,
     holders,
   };
   fs.writeFileSync(p('holders_full.json'), JSON.stringify(combined, null, 1));
@@ -198,19 +209,18 @@ async function fetchSolPriceUsd() {
     else console.log('  ledger: not built yet, skipped');
   } catch (e) { console.log('  ledger ERR', e.message); }
 
-  // Staked YT-rkuSOL on Exponent, checked against the live positions.
+  // Staked YT-rkuSOL on Exponent (all tracked maturities), checked against live positions.
   try {
-    const { updateYtLedger } = await import('./update_yt_ledger.mjs');
-    const result = await updateYtLedger({ now: Math.floor(Date.now() / 1000) });
-    if (result) console.log(`  YT ledger: +${result.added} tx | mismatches ${result.mismatches.length} | breaks ${result.ledger.breaks.length}`);
-    else console.log('  YT ledger: not built yet, skipped');
+    const { updateAllYtLedgers } = await import('./update_yt_ledger.mjs');
+    const results = await updateAllYtLedgers({ now: Math.floor(Date.now() / 1000) });
+    if (results.length) {
+      for (const r of results) {
+        console.log(`  YT ledger (${r.name}): +${r.added} tx | mismatches ${r.mismatches.length} | breaks ${r.ledger.breaks.length}`);
+      }
+    } else console.log('  YT ledger: not built yet, skipped');
   } catch (e) { console.log('  YT ledger ERR', e.message); }
 
-  // regenerate dashboard
-  const { execSync } = await import('node:child_process');
-  execSync(`node "${SRC}/generate_dashboard3.mjs"`, { stdio: 'inherit' });
-
-  // Append to history (for APY/TVL trend charts). Daily cron appends one point/day.
+  // Update today's history point (for APY/TVL/Supply/Rate trend charts) before regenerating the snapshot.
   try {
     const HISTORY = p('history.json');
     let history = [];
@@ -218,26 +228,32 @@ async function fetchSolPriceUsd() {
     if (!Array.isArray(history)) history = [];
     const today = new Date().toISOString().slice(0, 10);
     const tvlLamports = Number(stats.tvlLamports) || 0;
-    // Only append once per day (dedupe by date)
-    if (!history.some((h) => h.date === today)) {
-      history.push({
-        date: today,
-        tvlSol: tvlLamports / 1e9,
-        apy: Number(stats.latestApy ?? stats.latest_apy) || null,
-        avgApy: Number(stats.avgApy ?? stats.avg_apy) || null,
-        supply: supplyUi,
-        rate: exchangeRate(stats, supplyUi),
-        holders: perOwner.size,
-        realWallets: holders.filter((h) => !h.isPda).length,
-      });
+    const todayEntry = {
+      date: today,
+      tvlSol: tvlLamports / 1e9,
+      apy: Number(stats.latestApy ?? stats.latest_apy) || null,
+      avgApy: Number(stats.avgApy ?? stats.avg_apy) || null,
+      supply: supplyUi,
+      rate: exchangeRate(stats, supplyUi),
+      holders: perOwner.size,
+      realWallets: holders.filter((h) => !h.isPda).length,
+    };
+    const existingIdx = history.findIndex((h) => h.date === today);
+    if (existingIdx >= 0) {
+      history[existingIdx] = todayEntry;
+      console.log(`history: updated ${today}, total ${history.length} points`);
+    } else {
+      history.push(todayEntry);
       // keep last 180 days
       history = history.slice(-180);
-      fs.writeFileSync(HISTORY, JSON.stringify(history, null, 1));
       console.log(`history: appended ${today}, total ${history.length} points`);
-    } else {
-      console.log(`history: ${today} already recorded, skip`);
     }
+    fs.writeFileSync(HISTORY, JSON.stringify(history, null, 1));
   } catch (e) { console.log('history append ERR', e.message); }
+
+  // regenerate dashboard
+  const { execSync } = await import('node:child_process');
+  execSync(`node "${SRC}/generate_dashboard3.mjs"`, { stdio: 'inherit' });
 
   console.log('DONE. dashboard refreshed.');
 })();

@@ -1,8 +1,8 @@
 {
- "fetchedAt": "2026-12-17T12:01:40.853Z",
+ "fetchedAt": "2026-12-17T11:58:01.544Z",
  "mint": "rkubjTrZYioRSeXwDnhwGQzvW3qkcin72JSxUt3WMVp",
  "supplyUi": 174134.132233263,
- "solPriceUsd": 57.02,
+ "solPriceUsd": 57.03,
  "stats": {
   "officialHolders": 1048,
   "tvlLamports": 179278071688300,
@@ -12,7 +12,7 @@
   "launchDate": "2026-05-11T21:00:00.000Z",
   "poolAddress": "ERhozr6u9drmAANXGRNP1oh3quSqPKEwioKH5b8v9Kkt",
   "tvlSol": 179278.0716883,
-  "tvlUsd": 10222435.647666866,
+  "tvlUsd": 10224228.428383749,
   "rateSolPerRkuSol": 1.029236244
  },
  "stakePool": {
@@ -39,6 +39,63 @@
     "commissionPct": 0,
     "delinquent": false,
     "totalStakeSol": 407331.650367415
+   }
+  ]
+ },
+ "defiMarket": {
+  "fetchedAt": "2026-12-17T11:57:59.805Z",
+  "jupiterLend": {
+   "id": 107,
+   "address": "834oiRTTqe1F8ixU6mtumeWhuLKwCoD9n7EAjhnzms7L",
+   "collateralSymbol": "rkuSOL",
+   "borrowSymbol": "USDC",
+   "collateralAmount": 130975.590260206,
+   "collateralUsd": 7660730.249107868,
+   "borrowAmount": 3957402.406912,
+   "borrowUsd": 3955765.7839168916,
+   "ltvPct": 51.636928272961455,
+   "borrowAprPct": 4.18,
+   "supplyAprPct": 0,
+   "collateralFactorPct": 75,
+   "liquidationThresholdPct": 80,
+   "liquidationPenaltyPct": 5,
+   "totalPositions": 16,
+   "borrowLimitAmount": 8564835.185776,
+   "borrowableAmount": 4607428.229335,
+   "borrowLimitUtilPct": 46.20523712451855
+  },
+  "market": {
+   "rkuSolUsd": 58.48975548717454,
+   "solUsd": 56.9630071971936,
+   "marketRateSol": 1.026802452417859,
+   "poolRateSol": 1.029236244,
+   "pegSpreadPct": -0.23646578677432029,
+   "pegSpreadBps": -23.64657867743203,
+   "priceChange24hPct": 2.9220507913381017,
+   "volume24hUsd": 5525.577410640153,
+   "buyVolume24hUsd": 566.8273055120121,
+   "sellVolume24hUsd": 4958.7501051281415,
+   "traders24h": 12,
+   "liquidityUsd": 10185062.816294871
+  },
+  "exponentMarkets": [
+   {
+    "vaultAddress": "ALknfAXDkdbif7DaiRZnnzCBpwuSHW44i7AsbNL7qmj8",
+    "ptMint": "7zRr8i3LvnaKtZYykmYPZfJNm6WFvUdtnLeM6M35VTYZ",
+    "ytMint": "FZb8uJ9ZAFcbDeFEcRHqLANySzhDd9wEC8oueq6PFmLL",
+    "syMint": "84nsuBADtkK8jwBrPFMiVVDm7PxN7Ytducf1Um7vxkYS",
+    "status": "active",
+    "startMs": 1791280800000,
+    "maturityMs": 1799920800000,
+    "impliedApyPct": 6.016823278692396,
+    "underlyingApyPct": 4.908211559964792,
+    "ptPrice": 0.9955408946162984,
+    "ytPrice": 0.004459105383701645,
+    "yieldExposure": 224.26023023700515,
+    "totalMarketSize": 9474.503393327,
+    "liquidityRkuSol": 3282.748795692,
+    "ytMultiplier": 3,
+    "lpMultiplier": 2
    }
   ]
  },

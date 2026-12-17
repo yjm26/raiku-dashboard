@@ -40,8 +40,7 @@ export const decodeForLedger = (ledger) => (tx, s) => ({
 });
 
 // Returns null until the ledger exists (built once from the full history).
-export async function updateYtLedger({ now }) {
-  const file = p('yt_ledger.json');
+export async function updateYtLedger({ now, file = p('yt_ledger.json') }) {
   if (!fs.existsSync(file)) return null;
   const ledger = JSON.parse(fs.readFileSync(file, 'utf8'));
   const live = await readYtPositions(ledger.vault);
@@ -53,4 +52,17 @@ export async function updateYtLedger({ now }) {
   ledger.lastCheck = { time: now, slot: live.slot, positions: Object.keys(live.balances).length, mismatches: mismatched.length, mismatched: mismatched.slice(0, 50) };
   fs.writeFileSync(file, JSON.stringify(ledger));
   return { ledger, added: txs.length, mismatches: mismatched };
+}
+
+// Update every tracked Exponent YT vault ledger present in data/ (yt_ledger.json, yt_ledger_*.json).
+export async function updateAllYtLedgers({ now }) {
+  const files = ['yt_ledger.json', 'yt_ledger_jan27.json']
+    .map((name) => ({ name, file: p(name) }))
+    .filter(({ file }) => fs.existsSync(file));
+  const results = [];
+  for (const { name, file } of files) {
+    const res = await updateYtLedger({ now, file });
+    if (res) results.push({ name, ...res });
+  }
+  return results;
 }

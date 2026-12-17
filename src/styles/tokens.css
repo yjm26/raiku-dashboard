@@ -24,8 +24,14 @@
   --chart-grid: #d8dbd1;
   --chart-tick: #566b48;
   --seg-pool: #223d0e;
-  --seg-wallet: #829177;
-  --seg-rest: #c2c8ba;
+  --seg-jupiter: #223d0e;
+  --seg-exponent: #3f5c28;
+  --seg-kamino: #5f7949;
+  --seg-other: #7a9068;
+  --seg-wallet: #9aa98d;
+  --seg-rest: #c6ccc0;
+  --flow-in: #223d0e;
+  --flow-out: #8b3d2c;
   --skeleton: #dddfd6;
   --skeleton-sheen: rgb(255 255 255 / 0.45);
 }

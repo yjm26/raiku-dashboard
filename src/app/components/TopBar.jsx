@@ -2,6 +2,16 @@ const GitHubIcon = () => <svg width="16" height="16" viewBox="0 0 16 16" fill="c
 
 const ExternalIcon = () => <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M4 3.5h4.5V8" /></svg>;
 
+const NAV = [
+  ['#distribution', 'Distribution'],
+  ['#defi', 'DeFi'],
+  ['#holders', 'Holders'],
+  ['#history', 'Trends'],
+  ['#pool', 'Pool'],
+  ['#calculator', 'Calculator'],
+  ['#faq', 'FAQ'],
+];
+
 export default function TopBar({ snapshot }) {
   const mint = snapshot?.mint ?? '';
   const solscanUrl = mint ? `https://solscan.io/token/${mint}` : 'https://solscan.io';
@@ -12,9 +22,17 @@ export default function TopBar({ snapshot }) {
       <span className="hidden h-4 w-px shrink-0 bg-rule-strong sm:block" aria-hidden="true" />
       <span className="label hidden truncate sm:inline">Holder dashboard</span>
     </div>
+    <nav className="hidden items-center gap-5 xl:flex" aria-label="Dashboard sections">
+      {NAV.map(([href, label]) => (
+        <a key={href} href={href} className="label text-muted no-underline underline-offset-4 transition-colors hover:text-ink hover:underline">
+          {label}
+        </a>
+      ))}
+    </nav>
     <div className="flex items-center gap-2">
       <a aria-label="GitHub repository" href="https://github.com/yjm26/raiku-dashboard" target="_blank" rel="noreferrer" className="btn btn-icon"><GitHubIcon /></a>
-      <a aria-label="View token on Solscan" href={solscanUrl} target="_blank" rel="noreferrer" className="btn">Solscan<ExternalIcon /></a>
+      <a aria-label="View token on Solscan" href={solscanUrl} target="_blank" rel="noreferrer" className="btn hidden sm:inline-flex">Solscan<ExternalIcon /></a>
+      <a aria-label="Stake rkuSOL on Raiku" href="https://raiku.com/stake" target="_blank" rel="noreferrer" className="btn bg-accent border-accent text-on-accent hover:bg-[var(--accent-hover)] hover:border-[var(--accent-hover)] hover:text-on-accent">Stake<ExternalIcon /></a>
     </div>
   </header>;
 }

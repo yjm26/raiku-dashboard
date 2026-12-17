@@ -81,6 +81,16 @@ export function apySeries(history = []) {
 }
 
 /**
+ * Daily numeric series from snapshot history for any positive metric (tvlSol, supply, rate, etc.).
+ */
+export function historySeries(history = [], key, scale = 1) {
+  return [...history]
+    .sort((a, b) => String(a.date).localeCompare(String(b.date)))
+    .filter((entry) => Number(entry?.[key]) > 0)
+    .map((entry) => ({ label: entry.date, value: Number(entry[key]) * scale }));
+}
+
+/**
  * Shorten a wallet address while retaining its beginning and end for recognition.
  */
 export function formatAddress(address, head = 5, tail = 5) {

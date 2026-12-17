@@ -3,10 +3,22 @@ import Tooltip from './Tooltip.jsx';
 import { formatAddress, formatNumber } from '../data.js';
 
 const KINDS = {
-  pool: { label: 'Pool or program', color: 'var(--seg-pool)' },
+  jupiter: { label: 'Jupiter Lend', color: 'var(--seg-jupiter)' },
+  exponent: { label: 'Exponent', color: 'var(--seg-exponent)' },
+  kamino: { label: 'Kamino', color: 'var(--seg-kamino)' },
+  pool: { label: 'Pool or program', color: 'var(--seg-other)' },
   wallet: { label: 'Wallet', color: 'var(--seg-wallet)' },
   rest: { label: '', color: 'var(--seg-rest)' },
 };
+
+function segmentKind(row) {
+  if (!row.isPda) return 'wallet';
+  const label = String(row.pdaLabel || '').toLowerCase();
+  if (label.includes('jupiter')) return 'jupiter';
+  if (label.includes('exponent')) return 'exponent';
+  if (label.includes('kamino')) return 'kamino';
+  return 'pool';
+}
 
 const pct = (value) => `${formatNumber(value, { maximumFractionDigits: 1 })}%`;
 const share = (value) => (value > 0 && value < 0.1 ? '<0.1%' : pct(value));
@@ -55,7 +67,7 @@ function buildSegments(snapshot) {
     key: row.owner,
     owner: row.owner,
     name: row.isPda ? row.pdaLabel || 'Pool or program' : formatAddress(row.owner),
-    kind: row.isPda ? 'pool' : 'wallet',
+    kind: segmentKind(row),
     amount: Number(row.amount),
     share: Number(row.sharePct),
   }));

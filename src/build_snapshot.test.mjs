@@ -131,3 +131,58 @@ test('buildSnapshot groups personal wallets by balance, lower bound included', (
   assert.deepEqual(snapshot.holderSizes.map(({ min, max, wallets }) => [min, max, wallets]), [[0, 1, 1], [1, 10, 2], [10, 100, 1], [100, 1000, 1], [1000, null, 1]]);
   assert.equal(snapshot.holderSizes[1].amount, 10.99);
 });
+
+test('buildSnapshot labels Jupiter Lend and aggregates DeFi protocols', () => {
+  const jupVault = '7s1da8DduuBFqGra5bJBjpnvL5E9mGzCuMk1Qkh4or2Z';
+  const kamino = '2NhLJRL9AeooN1DYv5b2LrcyCqZZbvrPp16N4gAjQEWk';
+  const snapshot = buildSnapshot({
+    holdersData: {
+      fetchedAt: '2026-12-17T00:00:00.000Z',
+      supplyUi: 200,
+      holders: [
+        { owner: jupVault, amountUi: 150, share: 0.75, isPda: true, pdaProgram: 'jupeiUmn818Jg1ekPURTpr4mFo29p46vygyykFJ3wZC' },
+        { owner: kamino, amountUi: 30, share: 0.15, isPda: true },
+        { owner: 'Ar1HrwURVUrDRdGPpLDf22iG89XuehvMS8G34LRgkUmi', amountUi: 20, share: 0.1, isPda: false },
+      ],
+    },
+    now: Date.parse('2026-12-17T00:00:00.000Z'),
+  });
+  const jupRow = snapshot.allRows.find((r) => r.owner === jupVault);
+  assert.equal(jupRow.pdaLabel, 'Jupiter Lend (rkuSOL/USDC)');
+  assert.equal(snapshot.defi.protocols[0].name, 'Jupiter Lend');
+  assert.equal(snapshot.defi.protocols[0].amount, 150);
+  assert.equal(snapshot.defi.protocols[1].name, 'Kamino');
+  assert.equal(snapshot.defi.walletSupply, 20);
+});
+
+test('buildSnapshot combines multiple Exponent YT maturities while tracking active vs matured', () => {
+  const t0 = Date.parse('2026-10-01T00:00:00Z') / 1000;
+  const now = Date.parse('2026-12-17T00:00:00Z') / 1000;
+  const octLedger = {
+    vault: 'oct-vault', escrow: 'e1', maturity: Date.parse('2026-10-31T10:00:00Z') / 1000,
+    transactions: 100, breaks: [], txMismatches: [], lastCheck: { positions: 10, mismatches: 0 },
+    positions: { p1: { owner: 'alice', balance: String(10e9), since: t0, ytSeconds: 0, first: t0 } },
+  };
+  const janLedger = {
+    vault: 'jan-vault', escrow: 'e2', maturity: Date.parse('2027-01-14T10:00:00Z') / 1000,
+    transactions: 50, breaks: [], txMismatches: [], lastCheck: { positions: 5, mismatches: 0 },
+    positions: { p2: { owner: 'alice', balance: String(25e9), since: now - 86_400 * 10, ytSeconds: 0, first: now - 86_400 * 10 } },
+  };
+  const snapshot = buildSnapshot({
+    holdersData: { fetchedAt: new Date(now * 1000).toISOString(), supplyUi: 100, holders: [] },
+    ytLedgers: [octLedger, janLedger],
+    now: now * 1000,
+  });
+  assert.equal(snapshot.yt.markets.length, 2);
+  assert.equal(snapshot.yt.markets[0].vault, 'jan-vault');
+  assert.equal(snapshot.yt.markets[0].matured, false);
+  assert.equal(snapshot.yt.markets[1].vault, 'oct-vault');
+  assert.equal(snapshot.yt.markets[1].matured, true);
+  assert.equal(snapshot.yt.matured, false);
+  assert.equal(snapshot.yt.stakedNow, 25);
+  assert.equal(snapshot.yt.transactions, 150);
+  assert.equal(snapshot.yt.holders[0].owner, 'alice');
+  assert.equal(snapshot.yt.holders[0].yt, 25);
+  assert.equal(snapshot.yt.holders[0].maturedYt, 10);
+  assert.ok(snapshot.yt.holders[0].points > snapshot.yt.markets[0].points);
+});
