@@ -1,8 +1,8 @@
 {
- "fetchedAt": "2026-12-16T23:38:21.733Z",
+ "fetchedAt": "2026-12-17T03:48:20.974Z",
  "mint": "rkubjTrZYioRSeXwDnhwGQzvW3qkcin72JSxUt3WMVp",
  "supplyUi": 174185.531045724,
- "solPriceUsd": 54.05,
+ "solPriceUsd": 55.51,
  "stats": {
   "officialHolders": 1052,
   "tvlLamports": 179286629766462,
@@ -12,7 +12,7 @@
   "launchDate": "2026-05-11T21:00:00.000Z",
   "poolAddress": "ERhozr6u9drmAANXGRNP1oh3quSqPKEwioKH5b8v9Kkt",
   "tvlSol": 179286.629766462,
-  "tvlUsd": 9690442.33887727,
+  "tvlUsd": 9952200.818336304,
   "rateSolPerRkuSol": 1.029236244
  },
  "stakePool": {
@@ -53,8 +53,8 @@
   },
   {
    "owner": "61Dz6DkjDbn1seiD2SgDGpQE8V81ip22RyYwVsB9CcNy",
-   "amountUi": 12856.961229826,
-   "share": 0.07381187836118848,
+   "amountUi": 12422.327428043,
+   "share": 0.07131664354361394,
    "isPda": true,
    "pdaProgram": "XP1BRLn8eCYSygrd8er5P4GKdzqKbC3DLoSsS5UYVZy",
    "programDerived": true
@@ -68,8 +68,8 @@
   },
   {
    "owner": "BFvJqKjuWT6CcvRKE4A4ZvbqZFmu1uxYJpcZ5ko8nkgR",
-   "amountUi": 10528.738037676,
-   "share": 0.06044553743624198,
+   "amountUi": 10963.762646992,
+   "share": 0.06294301588180705,
    "isPda": true,
    "programDerived": true
   },
@@ -1320,12 +1320,6 @@
    "isPda": false
   },
   {
-   "owner": "HBJfNBVGJV28PBRM5qyYsVKCd3MwW8cp51g5CEba6TTj",
-   "amountUi": 5.769518825,
-   "share": 0.000033122836267528396,
-   "isPda": false
-  },
-  {
    "owner": "7wDvZdrx4GMy84nYhRbutSEXNyuaCHYCFsU2H8ohg2Nt",
    "amountUi": 5.616815011,
    "share": 0.00003224616291192163,
@@ -1341,6 +1335,12 @@
    "owner": "32djbWCoUq7XojG3ZNMFNDLQ5z6KYg3KLMZts1ihGmmK",
    "amountUi": 5.1701219,
    "share": 0.000029681695540158464,
+   "isPda": false
+  },
+  {
+   "owner": "HBJfNBVGJV28PBRM5qyYsVKCd3MwW8cp51g5CEba6TTj",
+   "amountUi": 5.070150081,
+   "share": 0.000029107756830095587,
    "isPda": false
   },
   {
@@ -1726,6 +1726,12 @@
    "isPda": false
   },
   {
+   "owner": "5HyKvjCDa25NYfzdunppoNmuD8Zgi1xFV5iBXHUGWssk",
+   "amountUi": 1.249314099,
+   "share": 0.000007172318455498195,
+   "isPda": false
+  },
+  {
    "owner": "AKjjfru4dASvUggm27KA3V4wWZa4AT9UVFMGTAUva74t",
    "amountUi": 1.174141474,
    "share": 0.000006740752041521668,
@@ -1855,12 +1861,6 @@
    "owner": "7wKJDfhx4bEKrMiB6uq1tayyGVcM5kvCyudG7eumFg55",
    "amountUi": 0.979231489,
    "share": 0.0000056217728483024804,
-   "isPda": false
-  },
-  {
-   "owner": "5HyKvjCDa25NYfzdunppoNmuD8Zgi1xFV5iBXHUGWssk",
-   "amountUi": 0.940752888,
-   "share": 0.000005400867008598153,
    "isPda": false
   },
   {
