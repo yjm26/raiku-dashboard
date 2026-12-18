@@ -1,8 +1,8 @@
 {
- "fetchedAt": "2026-12-18T17:02:05.099Z",
+ "fetchedAt": "2026-12-18T21:24:32.083Z",
  "mint": "rkubjTrZYioRSeXwDnhwGQzvW3qkcin72JSxUt3WMVp",
  "supplyUi": 174148.138454262,
- "solPriceUsd": 56.85,
+ "solPriceUsd": 57.22,
  "stats": {
   "officialHolders": 1051,
   "tvlLamports": 179291521593612,
@@ -12,7 +12,7 @@
   "launchDate": "2026-05-11T21:00:00.000Z",
   "poolAddress": "ERhozr6u9drmAANXGRNP1oh3quSqPKEwioKH5b8v9Kkt",
   "tvlSol": 179291.521593612,
-  "tvlUsd": 10192723.002596842,
+  "tvlUsd": 10259060.865586478,
   "rateSolPerRkuSol": 1.029534528
  },
  "stakePool": {
@@ -43,7 +43,7 @@
   ]
  },
  "defiMarket": {
-  "fetchedAt": "2026-12-18T17:02:04.660Z",
+  "fetchedAt": "2026-12-18T21:24:31.515Z",
   "jupiterLend": {
    "id": 107,
    "address": "834oiRTTqe1F8ixU6mtumeWhuLKwCoD9n7EAjhnzms7L",
@@ -51,26 +51,26 @@
    "borrowSymbol": "USDC",
    "collateralAmount": 148754.551453101,
    "collateralUsd": 8598357.397811819,
-   "borrowAmount": 5257998.317966,
-   "borrowUsd": 5255790.146188448,
-   "ltvPct": 61.12551389787525,
-   "borrowAprPct": 4.44,
+   "borrowAmount": 5258115.100819,
+   "borrowUsd": 5256013.151687504,
+   "ltvPct": 61.1281074804485,
+   "borrowAprPct": 4.45,
    "supplyAprPct": 0,
    "collateralFactorPct": 75,
    "liquidationThresholdPct": 80,
    "liquidationPenaltyPct": 5,
    "totalPositions": 16,
-   "borrowLimitAmount": 8566089.12268,
-   "borrowableAmount": 3308087.559784,
-   "borrowLimitUtilPct": 61.381550467933664
+   "borrowLimitAmount": 8566279.379936,
+   "borrowableAmount": 3308161.034114,
+   "borrowLimitUtilPct": 61.38155046792653
   },
   "market": {
    "rkuSolUsd": 57.8023147111746,
-   "solUsd": 56.86649563843172,
-   "marketRateSol": 1.0164564224019184,
+   "solUsd": 57.22265357503404,
+   "marketRateSol": 1.010129924075969,
    "poolRateSol": 1.029534528,
-   "pegSpreadPct": -1.2702930540355317,
-   "pegSpreadBps": -127.02930540355317,
+   "pegSpreadPct": -1.8847938943560072,
+   "pegSpreadBps": -188.47938943560072,
    "priceChange24hPct": -1.5978061264474388,
    "volume24hUsd": 3347.9819402681087,
    "buyVolume24hUsd": 1185.2982486350654,
@@ -89,11 +89,11 @@
     "maturityMs": 1799920800000,
     "impliedApyPct": 5.889078110635082,
     "underlyingApyPct": 5.045281686439518,
-    "ptPrice": 0.9958216568271435,
-    "ytPrice": 0.00417834317285648,
-    "yieldExposure": 239.32931275158057,
-    "totalMarketSize": 9137.740494629,
-    "liquidityRkuSol": 2101.364459535,
+    "ptPrice": 0.9958502792522113,
+    "ytPrice": 0.004149720747788743,
+    "yieldExposure": 240.98007089582325,
+    "totalMarketSize": 9087.809571466,
+    "liquidityRkuSol": 1878.46292323,
     "ytMultiplier": 3,
     "lpMultiplier": 2
    }
@@ -110,8 +110,8 @@
   },
   {
    "owner": "61Dz6DkjDbn1seiD2SgDGpQE8V81ip22RyYwVsB9CcNy",
-   "amountUi": 10843.442517112,
-   "share": 0.062265624044898445,
+   "amountUi": 10626.728352925,
+   "share": 0.06102119980866742,
    "isPda": true,
    "pdaProgram": "XP1BRLn8eCYSygrd8er5P4GKdzqKbC3DLoSsS5UYVZy",
    "programDerived": true
@@ -130,6 +130,13 @@
    "isPda": false
   },
   {
+   "owner": "BFvJqKjuWT6CcvRKE4A4ZvbqZFmu1uxYJpcZ5ko8nkgR",
+   "amountUi": 768.470837142,
+   "share": 0.004412742185836399,
+   "isPda": true,
+   "programDerived": true
+  },
+  {
    "owner": "9N4iScHyHd6RYGiBe4aNQku82GCRcSZ8nuWpx1Ne4YZ9",
    "amountUi": 680.912951711,
    "share": 0.003909963998207388,
@@ -139,13 +146,6 @@
    "owner": "EngNMbabvVgioqmxtU2VdSZhTEBX431Lf7UC4Q32SYJj",
    "amountUi": 596.80916117,
    "share": 0.0034270200443557715,
-   "isPda": true,
-   "programDerived": true
-  },
-  {
-   "owner": "BFvJqKjuWT6CcvRKE4A4ZvbqZFmu1uxYJpcZ5ko8nkgR",
-   "amountUi": 551.756672955,
-   "share": 0.003168317949605373,
    "isPda": true,
    "programDerived": true
   },
