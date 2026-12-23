@@ -3,7 +3,7 @@ import HoldersTable from './HoldersTable.jsx';
 import PointsTable from './PointsTable.jsx';
 import FormerHoldersTable from './FormerHoldersTable.jsx';
 import YtTable from './YtTable.jsx';
-import SectionHeader from './SectionHeader.jsx';
+import Switch from './Switch.jsx';
 
 const PAGE_SIZE = 20;
 
@@ -23,8 +23,8 @@ function usePagedRows(rows, filter, typeFilter, sortKey, sortDir, page) {
     }
     if (sortKey) {
       const dir = sortDir === 'desc' ? -1 : 1;
-      // Program accounts earn no points, so they have no points value to sort by.
-      const value = (r) => (sortKey === 'score' && r.isPda ? null : r[sortKey]);
+      // Points and days held apply to wallets only, so programs have no value to sort by.
+      const value = (r) => (r.isPda && (sortKey === 'score' || sortKey === 'daysHeld') ? null : r[sortKey]);
       out = [...out].sort((a, b) => {
         const va = value(a);
         const vb = value(b);
@@ -41,7 +41,9 @@ function usePagedRows(rows, filter, typeFilter, sortKey, sortDir, page) {
   return { filtered, pageRows, totalPages, safePage };
 }
 
-const tabClass = (active) => `-mb-px shrink-0 whitespace-nowrap border-b-2 px-0.5 pb-3 pt-1 text-[14px] font-medium transition-colors ${active ? 'border-accent-line text-ink' : 'border-transparent text-muted hover:text-ink'}`;
+const tabClass = (active) => `shrink-0 whitespace-nowrap border-b-2 px-0.5 pb-3 pt-2 text-[15px] transition-colors ${active ? 'border-accent-line font-medium text-ink' : 'border-transparent text-muted hover:text-ink'}`;
+// All holders opens with the largest balance first; the other tabs come sorted by points.
+const DEFAULT_SORT = { holders: 'amount' };
 const COUNT_LABEL = { holders: 'accounts', points: 'wallets', former: 'former holders', yt: 'wallets' };
 
 export default function DataSection({ rows = [], allRows = [], former = null, yt = null }) {
@@ -50,7 +52,7 @@ export default function DataSection({ rows = [], allRows = [], former = null, yt
   const [filter, setFilter] = useState('');
   const [typeFilter, setTypeFilter] = useState('all');
   const [page, setPage] = useState(1);
-  const [sortKey, setSortKey] = useState(null);
+  const [sortKey, setSortKey] = useState(DEFAULT_SORT.holders);
   const [sortDir, setSortDir] = useState('desc');
 
   const ytMarkets = Array.isArray(yt?.markets) && yt.markets.length > 1 ? yt.markets : null;
@@ -66,7 +68,8 @@ export default function DataSection({ rows = [], allRows = [], former = null, yt
 
   function changeTab(next) {
     setTab(next);
-    setSortKey(null);
+    setSortKey(DEFAULT_SORT[next] ?? null);
+    setSortDir('desc');
     setPage(1);
   }
 
@@ -87,51 +90,45 @@ export default function DataSection({ rows = [], allRows = [], former = null, yt
   const { filtered, pageRows, totalPages, safePage } = usePagedRows(rowsSource, filter, tab === 'holders' ? typeFilter : 'all', sortKey, sortDir, page);
   const startRank = (safePage - 1) * PAGE_SIZE;
 
+  const lending = (former || []).filter((row) => row.lent).length;
+
   return (
-    <section id="holders" className="mt-20 sm:mt-24" aria-labelledby="data-title">
-      <SectionHeader id="data-title" title="Holder data">
+    <section aria-labelledby="data-title" className="mt-16 lg:mt-24">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
+        <h3 id="data-title" className="h3">Every wallet and program</h3>
         <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
-          {tab === 'holders' ? <select aria-label="Filter by type" className="field h-9 w-auto shrink-0 pr-2 text-[13px]" value={typeFilter} onChange={(e) => { setTypeFilter(e.target.value); setPage(1); }}>
+          {tab === 'holders' ? <select aria-label="Filter by type" className="field h-10 w-auto shrink-0 pr-2 text-[14px]" value={typeFilter} onChange={(e) => { setTypeFilter(e.target.value); setPage(1); }}>
             <option value="all">All types</option>
             <option value="wallet">Wallets</option>
             <option value="pool">Pools and programs</option>
             <option value="closed">Closed accounts</option>
           </select> : null}
-          <input aria-label="Filter holders" className="field h-9 min-w-0 flex-1 font-mono text-[13px] sm:w-64 sm:flex-none" value={filter} onChange={(e) => { setFilter(e.target.value); setPage(1); }} placeholder="Address or protocol" autoComplete="off" spellCheck={false} />
+          <input aria-label="Filter holders" className="field h-10 min-w-0 flex-1 font-mono text-[13px] sm:w-64 sm:flex-none" value={filter} onChange={(e) => { setFilter(e.target.value); setPage(1); }} placeholder="Address or protocol" autoComplete="off" spellCheck={false} />
         </div>
-      </SectionHeader>
-      <div className="flex flex-wrap items-end justify-between gap-x-4 border-b border-rule">
+      </div>
+      <div className="flex flex-wrap items-end justify-between gap-x-6">
         <div className="flex min-w-0 max-w-full gap-6 overflow-x-auto" role="tablist" aria-label="Holder data views">
           <button role="tab" aria-selected={tab === 'holders'} className={tabClass(tab === 'holders')} onClick={() => changeTab('holders')}>All holders</button>
           <button role="tab" aria-selected={tab === 'points'} className={tabClass(tab === 'points')} onClick={() => changeTab('points')}>Points leaderboard</button>
           {former ? <button role="tab" aria-selected={tab === 'former'} className={tabClass(tab === 'former')} onClick={() => changeTab('former')}>Former holders</button> : null}
           {yt ? <button role="tab" aria-selected={tab === 'yt'} className={tabClass(tab === 'yt')} onClick={() => changeTab('yt')}>YT on Exponent</button> : null}
         </div>
-        <span className="label pb-3 tabular-nums">{filtered.length.toLocaleString()} {COUNT_LABEL[tab]}</span>
+        <span className="label pb-3 pt-2 tabular-nums">{filtered.length.toLocaleString('en-US')} {COUNT_LABEL[tab]}</span>
       </div>
-      {tab === 'former' ? <p className="m-0 mt-3 text-[13px] text-muted">Wallets that held rkuSOL at some point since launch and hold none today. Points are what they earned while holding.</p> : null}
+      {tab === 'former' ? <p className="m-0 mt-4 max-w-[760px] text-[14px] text-muted">Wallets that held rkuSOL at some point since launch and hold none today. Points are what they earned while holding.{lending ? ` ${lending} of them didn't sell: their rkuSOL is in Jupiter Lend.` : ''}</p> : null}
       {tab === 'yt' ? (
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-          <p className="m-0 text-[13px] text-muted">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <p className="m-0 text-[14px] text-muted">
             Staked YT-rkuSOL on Exponent. Estimates only; not part of the points leaderboard.
           </p>
-          {ytMarkets ? (
-            <div className="inline-flex border border-rule-strong" role="group" aria-label="Exponent maturity">
-              <button type="button" aria-pressed={ytMarketId === 'all'} onClick={() => { setYtMarketId('all'); setPage(1); }} className={`px-2.5 py-1 text-[12px] font-medium transition-colors ${ytMarketId === 'all' ? 'bg-accent text-on-accent' : 'text-muted hover:text-ink'}`}>All</button>
-              {ytMarkets.map((m) => (
-                <button key={m.id} type="button" aria-pressed={ytMarketId === m.id} onClick={() => { setYtMarketId(m.id); setPage(1); }} className={`px-2.5 py-1 text-[12px] font-medium transition-colors ${ytMarketId === m.id ? 'bg-accent text-on-accent' : 'text-muted hover:text-ink'}`}>
-                  {m.label}{m.matured ? ' · Matured' : ' · Active'}
-                </button>
-              ))}
-            </div>
-          ) : null}
+          {ytMarkets ? <Switch label="Exponent maturity" value={ytMarketId} onChange={(id) => { setYtMarketId(id); setPage(1); }} options={[['all', 'All'], ...ytMarkets.map((m) => [m.id, `${m.label}${m.matured ? ' · Matured' : ' · Active'}`])]} /> : null}
         </div>
       ) : null}
       {tab === 'holders' ? <HoldersTable rows={pageRows} startRank={startRank} sortKey={sortKey} sortDir={sortDir} onSort={toggleSort} />
         : tab === 'points' ? <PointsTable rows={pageRows} startRank={startRank} exact={Boolean(former)} />
           : tab === 'yt' ? <YtTable rows={pageRows} startRank={startRank} sortKey={sortKey} sortDir={sortDir} onSort={toggleSort} pointsPerDay={yt.pointsPerYtDay} matured={ytMatured} />
             : <FormerHoldersTable rows={pageRows} startRank={startRank} sortKey={sortKey} sortDir={sortDir} onSort={toggleSort} />}
-      <nav className="mt-3 flex items-center justify-between gap-3" aria-label="Holder data pagination">
+      <nav className="mt-4 flex items-center justify-between gap-3" aria-label="Holder data pagination">
         <span className="label tabular-nums">Page {safePage} of {totalPages}</span>
         <div className="flex gap-2">
           <button type="button" className="btn" disabled={safePage <= 1} onClick={() => changePage(safePage - 1)}>Previous</button>

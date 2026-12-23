@@ -1,10 +1,13 @@
 import fs from 'node:fs';
 import { sleep } from './rpc.mjs';
 import { p, SRC } from './paths.mjs';
-import { exchangeRate, fetchRaikuStats, fetchRaikuValidator } from './raiku_api.mjs';
+import { exchangeRate, fetchRaikuStats, fetchRaikuValidator, resolvePoolStats } from './raiku_api.mjs';
 import { isProgramDerived } from './solana_address.mjs';
 import { fetchStakePool } from './stake_pool.mjs';
-import { fetchDefiMarketData } from './defi_market.mjs';
+import { fetchDefiMarketData, mergeDefiMarket } from './defi_market.mjs';
+import { upsertDay } from './history.mjs';
+import { LEND_VAULT } from './lend_ledger.mjs';
+import { supplyByProtocol } from './protocols.mjs';
 
 // Daily update: refresh balances (1 RPC call), reuse cached firstSeen (never changes),
 // regenerate public/data/dashboard.json. Run: node src/update_daily.mjs
@@ -95,7 +98,11 @@ async function fetchSolPriceUsd() {
   for (const { owner, amount } of accounts) perOwner.set(owner, (perOwner.get(owner) || 0) + amount);
   const supplyRaw = [...perOwner.values()].reduce((a, b) => a + b, 0);
   const supplyUi = supplyRaw / 10 ** DECIMALS;
-  console.log(`  ${perOwner.size} owners, supply ${supplyUi.toFixed(2)}`);
+  // The mint's own supply counter: the balances above must add up to it. A partial answer from the
+  // RPC would otherwise publish a wrong supply and hundreds of false exits.
+  const mintSupply = Number((await rpc('getTokenSupply', [MINT])).value.amount) / 10 ** DECIMALS;
+  console.log(`  ${perOwner.size} owners, supply ${supplyUi.toFixed(2)} (mint says ${mintSupply.toFixed(2)})`);
+  if (Math.abs(supplyUi - mintSupply) > mintSupply * 0.01) throw new Error('balances do not add up to the mint supply; keeping the last snapshot');
 
   console.log('[2/4] Load cached firstSeen...');
   const firstSeen = JSON.parse(fs.readFileSync(p('firstseen.json'), 'utf8'));
@@ -136,28 +143,30 @@ async function fetchSolPriceUsd() {
   if (unknown) console.log(`  ⚠ ${unknown} owners unfetchable after retry (closed/pool)`);
   let pdaLabels = {};
   try { pdaLabels = JSON.parse(fs.readFileSync(p('pda_labels.json'), 'utf8')); } catch {}
-  const stats = await fetchRaikuStats(MINT);
-  const solPriceUsd = await fetchSolPriceUsd();
-  const tvlLamports = Number(stats.tvlLamports) || 0;
-  const tvlSol = tvlLamports / 1e9;
-  console.log(`  SOL price: ${solPriceUsd} | TVL: ${tvlSol.toFixed(2)} SOL`);
-  const launch = new Date(stats.launchDate || '2026-05-11T21:00:00Z').getTime();
+  let previous = null;
+  try { previous = JSON.parse(fs.readFileSync(p('holders_full.json'), 'utf8')); } catch {}
+  const api = await fetchRaikuStats(MINT);
 
-  // Stake pool facts (fees, validators) straight from the pool account; optional.
+  // Stake pool facts (TVL, rate, fees, validators) straight from the pool account.
   let stakePool = null;
   try {
-    stakePool = await fetchStakePool({ poolAddress: stats.poolAddress || STAKE_POOL, mint: MINT, raikuValidator: await fetchRaikuValidator() });
+    stakePool = await fetchStakePool({ poolAddress: api.poolAddress || STAKE_POOL, mint: MINT, raikuValidator: await fetchRaikuValidator() });
     console.log(`  stake pool: fee ${stakePool?.fees.rewardsPct}% | validators ${stakePool?.validators.length} | epoch ${stakePool?.lastUpdateEpoch}`);
   } catch (e) { console.log('  stake pool ERR', e.message); }
+  const stats = resolvePoolStats({ api, pool: stakePool, previous: previous?.stats });
+  const tvlSol = stats.tvlLamports ? stats.tvlLamports / 1e9 : null;
+  if (stats.stale.length) console.log(`  ⚠ kept from the last run: ${stats.stale.join(', ')}`);
 
   // Live DeFi & DEX peg data (Jupiter Lend vault, Jupiter price/peg, Exponent active market); optional.
   let defiMarket = null;
   try {
-    defiMarket = await fetchDefiMarketData({ mint: MINT, poolRateSol: exchangeRate(stats, supplyUi) });
+    defiMarket = mergeDefiMarket(await fetchDefiMarketData({ mint: MINT, poolRateSol: exchangeRate(stats, supplyUi) }), previous?.defiMarket);
     const jl = defiMarket.jupiterLend;
     const mk = defiMarket.market;
     console.log(`  defi: jupLend=${jl ? `${jl.collateralAmount?.toFixed(0)} rkuSOL / $${(jl.borrowAmount / 1e6).toFixed(2)}M USDC (${jl.totalPositions} pos)` : 'none'} | peg=${mk?.pegSpreadBps != null ? `${mk.pegSpreadBps.toFixed(1)} bps` : 'n/a'} | expMarkets=${defiMarket.exponentMarkets?.length ?? 0}`);
   } catch (e) { console.log('  defi market ERR', e.message); }
+  const solPriceUsd = await fetchSolPriceUsd() ?? defiMarket?.market?.solUsd ?? null;
+  console.log(`  SOL price: ${solPriceUsd} | TVL: ${tvlSol?.toFixed(2)} SOL`);
 
   console.log('[4/4] Build holders_full + regenerate dashboard...');
   const holders = [...perOwner.entries()].map(([owner, amt]) => {
@@ -191,11 +200,11 @@ async function fetchSolPriceUsd() {
     stats: {
       ...stats,
       tvlSol,
-      tvlUsd: Number.isFinite(solPriceUsd) ? tvlSol * solPriceUsd : null,
+      tvlUsd: tvlSol && solPriceUsd ? tvlSol * solPriceUsd : null,
       rateSolPerRkuSol: exchangeRate(stats, supplyUi),
     },
-    stakePool,
-    defiMarket,
+    stakePool: stakePool ?? previous?.stakePool ?? null,
+    defiMarket: defiMarket ?? previous?.defiMarket ?? null,
     holders,
   };
   fs.writeFileSync(p('holders_full.json'), JSON.stringify(combined, null, 1));
@@ -209,7 +218,14 @@ async function fetchSolPriceUsd() {
     else console.log('  ledger: not built yet, skipped');
   } catch (e) { console.log('  ledger ERR', e.message); }
 
-  // Staked YT-rkuSOL on Exponent (all tracked maturities), checked against live positions.
+  // Who deposited the rkuSOL in Jupiter Lend, checked against the vault's balance.
+  try {
+    const { updateLendLedger } = await import('./update_lend_ledger.mjs');
+    const { ledger, added } = await updateLendLedger({ mint: MINT, vaultBalance: String(perOwner.get(LEND_VAULT.owner) ?? 0), slot: balancesSlot, now: Math.floor(Date.now() / 1000) });
+    console.log(`  lend ledger: +${added} tx | matches vault: ${ledger.lastCheck.matches}`);
+  } catch (e) { console.log('  lend ledger ERR', e.message); }
+
+  // Staked YT-rkuSOL on Exponent (every market, new ones included), checked against live positions.
   try {
     const { updateAllYtLedgers } = await import('./update_yt_ledger.mjs');
     const results = await updateAllYtLedgers({ now: Math.floor(Date.now() / 1000) });
@@ -220,40 +236,32 @@ async function fetchSolPriceUsd() {
     } else console.log('  YT ledger: not built yet, skipped');
   } catch (e) { console.log('  YT ledger ERR', e.message); }
 
-  // Update today's history point (for APY/TVL/Supply/Rate trend charts) before regenerating the snapshot.
-  try {
-    const HISTORY = p('history.json');
+  // Today's points for the history charts. Figures kept from an earlier run aren't today's, so they
+  // are left out.
+  const today = combined.fetchedAt.slice(0, 10);
+  const fresh = (name, value) => (stats.stale.includes(name) ? null : value);
+  const appendDay = (name, entry) => {
     let history = [];
-    try { history = JSON.parse(fs.readFileSync(HISTORY, 'utf8')); } catch {}
-    if (!Array.isArray(history)) history = [];
-    const today = new Date().toISOString().slice(0, 10);
-    const tvlLamports = Number(stats.tvlLamports) || 0;
-    const todayEntry = {
-      date: today,
-      tvlSol: tvlLamports / 1e9,
-      apy: Number(stats.latestApy ?? stats.latest_apy) || null,
-      avgApy: Number(stats.avgApy ?? stats.avg_apy) || null,
-      supply: supplyUi,
-      rate: exchangeRate(stats, supplyUi),
-      holders: perOwner.size,
-      realWallets: holders.filter((h) => !h.isPda).length,
-    };
-    const existingIdx = history.findIndex((h) => h.date === today);
-    if (existingIdx >= 0) {
-      history[existingIdx] = todayEntry;
-      console.log(`history: updated ${today}, total ${history.length} points`);
-    } else {
-      history.push(todayEntry);
-      // keep last 180 days
-      history = history.slice(-180);
-      console.log(`history: appended ${today}, total ${history.length} points`);
-    }
-    fs.writeFileSync(HISTORY, JSON.stringify(history, null, 1));
-  } catch (e) { console.log('history append ERR', e.message); }
+    try { history = JSON.parse(fs.readFileSync(p(name), 'utf8')); } catch (e) { if (e.code !== 'ENOENT') throw e; }
+    history = upsertDay(history, entry);
+    fs.writeFileSync(p(name), JSON.stringify(history, null, 1));
+    console.log(`  ${name}: ${today}, ${history.length} days`);
+  };
+  appendDay('history.json', {
+    date: today,
+    tvlSol: fresh('tvlLamports', tvlSol),
+    apy: fresh('latestApy', stats.latestApy),
+    avgApy: fresh('avgApy', stats.avgApy),
+    supply: supplyUi,
+    rate: fresh('solValueLamports', exchangeRate(stats, supplyUi)),
+    holders: perOwner.size,
+    realWallets: holders.filter((h) => !h.isPda).length,
+  });
+  appendDay('protocol_history.json', { date: today, ...supplyByProtocol(holders, pdaLabels) });
 
   // regenerate dashboard
   const { execSync } = await import('node:child_process');
   execSync(`node "${SRC}/generate_dashboard3.mjs"`, { stdio: 'inherit' });
 
   console.log('DONE. dashboard refreshed.');
-})();
+})().catch((e) => { console.error('update failed:', e.message); process.exit(1); });

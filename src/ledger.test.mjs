@@ -95,3 +95,15 @@ test('flows count joins, exits and the biggest changes in the window', () => {
   assert.deepEqual(recent.exited, { count: 1, amount: 5 });
   assert.deepEqual(recent.topOut.map((r) => [r.owner, r.change]), [['bob', -5], ['alice', -4]]);
 });
+
+test('a wallet that moved its rkuSOL into lending is not counted as gone', () => {
+  const ledger = applyTransactions(createLedger(), history());
+  const now = T0 + 3.5 * DAY;
+  const sold = flows(ledger, now, 1);
+  assert.equal(sold.exited.count, 1);
+  assert.deepEqual(sold.lent, { count: 0, amount: 0 });
+  const lent = flows(ledger, now, 1, undefined, new Map([['bob', 9]]));
+  assert.equal(lent.exited.count, 0);
+  assert.deepEqual(lent.lent, { count: 1, amount: 9 });
+  assert.equal(lent.topOut[0].lent, 9);
+});

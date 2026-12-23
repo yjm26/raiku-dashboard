@@ -1,6 +1,6 @@
-# rkuSOL Holder & Points Dashboard
+<img src="public/brand/raikustats-logo-ink.svg" alt="raikustats" height="40">
 
-Analytics dashboard for **rkuSOL**, the liquid staking token from [Raiku](https://raiku.com/stake) on Solana.
+Who holds **rkuSOL**, the liquid staking token from [Raiku](https://raiku.com/stake) on Solana: balances, estimated points and where the supply sits.
 
 **Live:** [raikustats.xyz](https://raikustats.xyz)
 
@@ -12,12 +12,12 @@ Analytics dashboard for **rkuSOL**, the liquid staking token from [Raiku](https:
 
 ## Features
 
-- **On-chain snapshot** — supply, total holders, real wallets (ex-pool/PDA), official holders
-- **Estimated points** — total points, daily accrual, per-wallet leaderboard
-- **Charts** — points accrual, holder growth since launch
-- **Analytics** — top-10 concentration, top holders, new holders (7d), APY, TVL, rkuSOL rate
-- **APY calculator** — simulate a stake: rkuSOL received, daily yield, points/day
-- **Wallet lookup** — search an address → balance, days held, estimated points, rank
+- **Supply by protocol** — how much rkuSOL sits in Jupiter Lend, Exponent, Kamino, other programs and wallets, for every day since 19 Aug 2026
+- **Wallet lookup** — balance, points, rank, and what the wallet has in Jupiter Lend, with a rank card to download as PNG
+- **Holder data** — every holder, points leaderboard, former holders, YT stakers
+- **Markets** — Jupiter Lend, Exponent and the live selling rate on Jupiter
+- **History** — APY, TVL, supply and rate, one reading per day, kept for good
+- **Stake pool and projection** — fees, validator, epoch countdown, what a stake earns
 
 ## Data & sources
 
@@ -26,18 +26,21 @@ Analytics dashboard for **rkuSOL**, the liquid staking token from [Raiku](https:
 | Supply, holders, balances | Solana RPC (`getProgramAccounts` + `getMultipleAccounts`) | Public endpoints, no API key |
 | Pool/PDA classification | Curve check + program owner check | Off-curve owner (PDA) or owner != System Program → pool/PDA |
 | Balance history (all wallets since launch) | Every transaction touching the rkuSOL mint, plus each wallet token account's own history (some swaps never name the mint) | Rebuilt in `data/ledger.json`; checked daily against on-chain balances |
-| Official holders, APY, TVL, rate | [Raiku staking API](https://staking-api.mainnet.raiku.sh/v1/lsts) | `/v1/lsts` filtered by mint; rate = `sol_value_lamports` |
-| Staking pool fees, validator | Stake pool account on-chain | Decoded in `src/stake_pool.mjs` |
-| YT-rkuSOL staked on Exponent | Exponent's deposit/withdraw events for the rkuSOL vault, from every transaction touching its YT escrow (each event carries the position's balance after) | Rebuilt in `data/yt_ledger.json`; checked daily against every live position. YT points = 3 per staked YT per day until maturity (Exponent's listed boost), an estimate |
+| TVL, rate, pool fees, validator | Stake pool account on-chain | Decoded in `src/stake_pool.mjs`; the Raiku API is the fallback for TVL and rate |
+| APY, official holders | [Raiku staking API](https://staking-api.mainnet.raiku.sh/v1/lsts) | `/v1/lsts` filtered by mint. The 30-day APY is computed from the growth of the pool rate |
+| Who deposited in Jupiter Lend | Every transaction on the vault's rkuSOL account | Credited to the wallet that made it, in `data/lend_ledger.json`; the credits must add up to the vault balance |
+| Supply by protocol | The balances above, grouped by program | One entry per day in `data/protocol_history.json` |
+| Selling rate on Jupiter | Jupiter quote for selling 10 rkuSOL | Compared with the pool rate. Jupiter's USD price for rkuSOL is not used: it is from the last trade, often hours old |
+| YT-rkuSOL staked on Exponent | Exponent's deposit/withdraw events for each rkuSOL vault, from every transaction touching its YT escrow (each event carries the position's balance after) | One `data/yt_ledger*.json` per market. New markets are found on-chain and tracked on their own; checked daily against every live position. YT points = 3 per staked YT per day until maturity (Exponent's listed boost), an estimate |
 | SOL price | CoinGecko API | `simple/price` for solana/usd |
 | Points | Local calculation | 1 point per rkuSOL per day actually held (from the ledger) |
 
-### Live API (Vercel)
+### When a source fails
 
-- `api/dashboard.js` — serverless function, fetches fresh on-chain data on each call
-- Cache: `s-maxage=86400` + `stale-while-revalidate` → refreshes at most 1×/day (lazy, in background)
-- Vercel cron `15 0 * * *` (07:15 WIB) — warms the cache even without visitors
-- Frontend loads from `/data/dashboard.json` (static, instant) — no network dependency
+- Balances that don't add up to the mint's supply (within 1%) stop the run; the last snapshot stays.
+- TVL and rate fall back from the chain to the Raiku API, then to the last published value. APY and official holders keep their last value.
+- Lending, trading and Exponent figures keep their last value for up to two days.
+- Figures carried over are never written to the history as new readings, and nothing is stored as zero.
 
 ## Accuracy & limitations
 
@@ -85,21 +88,19 @@ update_daily.mjs          → daily update: re-fetch balances + regenerate snaps
 npm run build            → separate Vite build → dist/
 ```
 
-### Daily data update
+### Scheduled updates
 
-```bash
-node src/update_daily.mjs   # refresh balances + regenerate snapshot
-npm run build               # rebuild static site
-```
+`.github/workflows/daily-update.yml` refreshes the data and `pages.yml` publishes the site. GitHub often starts scheduled runs late or skips them, so the workflow asks twice an hour and only refreshes when the snapshot is about 3 hours old. For a dependable clock, run `scripts/trigger-update.sh` from a server's crontab; setup is in the file.
 
-Only needs **1 heavy RPC call** (`getProgramAccounts`) + regenerate. firstSeen does not need re-crawling (history never changes). On Vercel this runs automatically via cron + SWR cache.
+To refresh by hand: `npm run update:build`.
 
 ## Repo structure
 
 ```
 ├── README.md
-├── api/dashboard.js        ← Vercel serverless (live data + cache)
-├── vercel.json             ← cron 07:15 WIB
+├── .github/workflows/      ← scheduled data update, deploy to GitHub Pages
+├── public/brand/           ← logo and mark (SVG), avatar (PNG)
+├── scripts/                ← update schedule, loading skeleton in index.html
 ├── public/data/dashboard.json ← normalized snapshot for React
 ├── src/
 │   ├── paths.mjs           ← repository-relative paths
@@ -113,6 +114,10 @@ Only needs **1 heavy RPC call** (`getProgramAccounts`) + regenerate. firstSeen d
 │   └── app/                ← React frontend (components, data layer)
 └── data/
     ├── holders_full.json   ← latest holder snapshot
+    ├── ledger.json         ← every wallet's balance history
+    ├── lend_ledger.json    ← deposits in Jupiter Lend per wallet
+    ├── yt_ledger*.json     ← staked YT per Exponent market
+    ├── history.json, protocol_history.json ← daily records
     ├── firstseen.json      ← first-acquisition cache
     ├── pda_labels.json     ← PDA labels
     └── *.json              ← intermediate results

@@ -1,18 +1,18 @@
 import { useEffect, useState } from 'react';
-import { formatCompact, formatNumber, leaderboardRows, loadDashboardSnapshot } from './data.js';
+import { dailyChange, formatCompact, formatNumber, leaderboardRows, loadDashboardSnapshot } from './data.js';
 import AppShell from './components/AppShell.jsx';
 import TopBar from './components/TopBar.jsx';
-import DashboardHeader from './components/DashboardHeader.jsx';
+import Hero from './components/Hero.jsx';
 import MetricGroup from './components/MetricGroup.jsx';
-import WalletSearch from './components/WalletSearch.jsx';
-import InsightGrid from './components/InsightGrid.jsx';
+import SupplySection from './components/SupplySection.jsx';
+import HoldersSection from './components/HoldersSection.jsx';
 import DefiOverviewCard from './components/DefiOverviewCard.jsx';
-import DataSection from './components/DataSection.jsx';
 import ApyHistory from './components/ApyHistory.jsx';
 import StakePoolCard from './components/StakePoolCard.jsx';
 import ApyCalculator from './components/ApyCalculator.jsx';
 import ProtocolInfo from './components/ProtocolInfo.jsx';
 import FaqSection from './components/FaqSection.jsx';
+import ClosingPlate from './components/ClosingPlate.jsx';
 import SiteFooter from './components/SiteFooter.jsx';
 import LoadingState from './components/LoadingState.jsx';
 
@@ -26,16 +26,8 @@ function ErrorState({ error, onRetry }) {
   </main>;
 }
 
-// Change between the two latest daily records (history sorted oldest first).
-function dailyChange(history, key) {
-  if (history.length < 2) return null;
-  const prev = Number(history[history.length - 2]?.[key]);
-  const cur = Number(history[history.length - 1]?.[key]);
-  return Number.isFinite(prev) && Number.isFinite(cur) ? cur - prev : null;
-}
-
 // Last 30 daily values of one history field, for the sparklines.
-const recent = (history, key) => history.slice(-30).map((entry) => Number(entry?.[key])).filter(Number.isFinite);
+const recent = (history, key) => history.slice(-30).map((entry) => Number(entry?.[key])).filter((value) => value > 0);
 
 export default function App() {
   const [attempt, setAttempt] = useState(0); const [state, setState] = useState({ status: 'loading', snapshot: null, error: null });
@@ -55,7 +47,7 @@ export default function App() {
   const programNote = Number.isFinite(programShare) ? ` (${formatNumber(programShare, { maximumFractionDigits: 0 })}% of supply)` : '';
   // Same measure as the figure above it (with the ledger: all points earned so far, daily).
   const pointsTrend = (snapshot.dailyTimeline || []).slice(snapshot.ledger ? -30 : -12).map((entry) => entry?.points);
-  const pointsHint = `Points earned since launch by every wallet: 1 point per rkuSOL per day actually held. Wallets that sold out keep what they earned, so they count here too. Pools and programs${programNote} earn nothing themselves. An estimate, not an official Raiku figure.`;
+  const pointsHint = `Points earned since launch by every wallet: 1 point per rkuSOL per day actually held. Wallets that sold out keep what they earned, so they count here too. Pools and programs${programNote} earn nothing themselves, and rkuSOL a wallet deposits in them stops counting here. An estimate, not an official Raiku figure.`;
   // YT-rkuSOL staked on Exponent, at the boost Exponent lists. Kept out of the total: Polyfeed's official count had none.
   const yt = snapshot.yt; const ytPoints = Number(yt?.points); const ytRate = yt?.pointsPerYtDay ?? 3;
   const ytFmtDate = (ms) => new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(ms));
@@ -71,7 +63,7 @@ export default function App() {
   const ytHint = `Points for YT-rkuSOL staked on Exponent: ${ytRate} per YT per day (the boost Exponent lists)${ytMaturity}. Raiku's official points (Polyfeed) showed no YT when checked, so these aren't in the total.`;
   const primary = [
     { label: 'Supply', value: formatNumber(stats.supply, { maximumFractionDigits: 0 }), unit: 'rkuSOL', detail: 'in circulation', hint: 'Total rkuSOL tokens in circulation, from on-chain token accounts. This is the token count (rkuSOL), not the staked value in SOL.', change: dailyChange(history, 'supply'), changeDigits: 2, trend: recent(history, 'supply') },
-    { label: 'TVL', value: hasTvl ? formatNumber(tvlSolValue, { maximumFractionDigits: 0 }) : '—', unit: hasTvl ? 'SOL' : null, detail: Number.isFinite(tvlUsdValue) && tvlUsdValue > 0 ? `≈ $${formatCompact(tvlUsdValue, 2)}` : 'total value locked', hint: 'Total SOL staked via rkuSOL, from the Raiku staking API. TVL = supply × rate — different unit (SOL) from supply (rkuSOL), so the numbers differ.', change: dailyChange(history, 'tvlSol'), trend: recent(history, 'tvlSol') },
+    { label: 'TVL', value: hasTvl ? formatNumber(tvlSolValue, { maximumFractionDigits: 0 }) : '—', unit: hasTvl ? 'SOL' : null, detail: Number.isFinite(tvlUsdValue) && tvlUsdValue > 0 ? `≈ $${formatCompact(tvlUsdValue, 2)}` : 'total value locked', hint: 'Total SOL staked via rkuSOL, read from the stake pool account. TVL = supply × rate, so it is in SOL and higher than the supply in rkuSOL.', change: dailyChange(history, 'tvlSol'), trend: recent(history, 'tvlSol') },
     { label: 'Real wallets', value: formatNumber(stats.realWallets, { maximumFractionDigits: 0 }), detail: 'excl. pools and programs', hint: 'Personal wallets only. Addresses controlled by programs (pools, lending markets, vaults, multisigs) are excluded and labeled in the holder table.', change: dailyChange(history, 'realWallets'), trend: recent(history, 'realWallets') },
     { label: 'Total estimated points', value: formatNumber(stats.totalPoints, { maximumFractionDigits: 0 }), detail: Number.isFinite(Number(stats.dailyPoints)) ? `+${formatNumber(stats.dailyPoints, { maximumFractionDigits: 0 })} a day` : 'across active holders', hint: pointsHint, trend: pointsTrend },
   ];
@@ -79,27 +71,27 @@ export default function App() {
   const top10Programs = (snapshot.topHolders || []).filter((row) => row.isPda).reduce((sum, row) => sum + Number(row.sharePct || 0), 0);
   const top10Hint = `Share of supply held by the ten largest accounts.${top10Programs > 0 ? ` ${formatNumber(top10Programs, { maximumFractionDigits: 1 })}% of supply is in pool and program accounts among them (e.g. Jupiter Lend, Exponent, Kamino), which hold rkuSOL for many users.` : ''}`;
   const secondary = [
-    { label: 'APY', value: apyLabel, hint: 'Annual yield reported by the Raiku staking API. Daily yield ≈ APY ÷ 365.' },
-    { label: 'rkuSOL rate', value: rateLabel, hint: 'Exchange rate: 1 rkuSOL = this much SOL, as reported by the Raiku staking API. It rises every epoch as rewards are added.' },
+    { label: stats.stale?.includes('latestApy') ? 'APY, last reading' : 'APY', value: apyLabel, detail: Number(stats.apy30dPct) > 0 ? `${formatNumber(stats.apy30dPct)}% over 30 days` : null, hint: 'The large figure is the latest APY reported by the Raiku staking API. It covers one epoch, so it moves a lot. The 30-day figure is what the pool actually paid, from the growth of its rate.' },
+    { label: 'rkuSOL rate', value: rateLabel, hint: 'Exchange rate: 1 rkuSOL = this much SOL, read from the stake pool account. It rises every epoch as rewards are added.' },
     { label: 'Holders', value: formatNumber(stats.totalOwners, { maximumFractionDigits: 0 }), hint: 'Every owner of a rkuSOL token account, including pools and program accounts.' },
     { label: 'Official holders', value: formatNumber(stats.officialHolders, { maximumFractionDigits: 0 }), hint: 'Holder count reported by the Raiku staking API.' },
     { label: 'Top-10 concentration', value: stats.top10Share == null ? '—' : `${formatNumber(stats.top10Share, { maximumFractionDigits: 1 })}%`, hint: top10Hint },
     { label: `YT points (${ytRate}×)`, value: Number.isFinite(ytPoints) ? formatNumber(ytPoints, { maximumFractionDigits: 0 }) : '—', hint: ytHint },
   ];
   return <AppShell>
-    <TopBar snapshot={snapshot} />
+    <TopBar />
     <main className="app-main min-w-0" aria-busy="false">
-      <DashboardHeader snapshot={snapshot} />
+      <Hero snapshot={snapshot} rows={pointsRows} />
       <MetricGroup primary={primary} secondary={secondary} />
-      <WalletSearch rows={pointsRows} allRows={snapshot.allRows} includesFormer={Boolean(snapshot.ledger)} yt={snapshot.yt} solPriceUsd={stats.solPriceUsd} rateSolPerRkuSol={stats.rateSolPerRkuSol} />
-      <InsightGrid snapshot={snapshot} />
+      {snapshot.protocolHistory?.length || snapshot.topHolders?.length ? <SupplySection snapshot={snapshot} /> : null}
+      <HoldersSection snapshot={snapshot} pointsRows={pointsRows} />
       <DefiOverviewCard snapshot={snapshot} />
-      <DataSection rows={pointsRows} allRows={snapshot.allRows} former={snapshot.ledger ? snapshot.formerHolders || [] : null} yt={snapshot.yt} />
       <ApyHistory history={history} />
       <StakePoolCard pool={snapshot.stakePool} />
       <ApyCalculator snapshot={snapshot} />
-      <div className="mt-20 sm:mt-24 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"><ProtocolInfo /><FaqSection coverage={snapshot.coverage} snapshot={snapshot} /></div>
+      <div className="section grid gap-x-12 gap-y-24 lg:grid-cols-2"><ProtocolInfo /><FaqSection coverage={snapshot.coverage} snapshot={snapshot} /></div>
+      <ClosingPlate />
     </main>
-    <SiteFooter />
+    <SiteFooter mint={snapshot.mint} />
   </AppShell>;
 }

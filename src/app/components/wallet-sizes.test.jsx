@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom/vitest';
 import { cleanup, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import DistributionCard from './DistributionCard.jsx';
+import { WalletSizes } from './SupplySection.jsx';
 
 afterEach(cleanup);
 
@@ -14,12 +14,12 @@ describe('wallet sizes', () => {
       { min: 100, max: 1000, wallets: 9, amount: 1954.3 },
       { min: 1000, max: null, wallets: 2, amount: 55618.15 },
     ];
-    render(<DistributionCard snapshot={{ stats: { top10Share: 97.6 }, topHolders: [], holderSizes }} />);
+    render(<WalletSizes sizes={holderSizes} />);
     expect(screen.getByText('928 personal wallets by balance')).toBeInTheDocument();
     const small = screen.getByText('Under 1').closest('tr');
-    for (const text of ['606', '65.3%', '50.69', '<0.1%']) expect(within(small).getByText(text)).toBeInTheDocument();
+    for (const text of ['606', '65.3%', '51', '<0.1%']) expect(within(small).getByText(text)).toBeInTheDocument();
     const large = screen.getByText('1,000+').closest('tr');
-    for (const text of ['2', '0.2%', '55,618.15', '91.2%']) expect(within(large).getByText(text)).toBeInTheDocument();
+    for (const text of ['2', '0.2%', '55,618', '91.2%']) expect(within(large).getByText(text)).toBeInTheDocument();
     expect(screen.getByText('100–1,000')).toBeInTheDocument();
   });
 });

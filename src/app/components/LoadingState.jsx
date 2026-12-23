@@ -1,55 +1,45 @@
 import AppShell from './AppShell.jsx';
+import Logo from './Logo.jsx';
+import { NAV } from './TopBar.jsx';
 
-// Skeleton of the top of the dashboard, shown while the snapshot loads.
-// index.html carries a static copy so it paints before the JS bundle runs.
-const HERO = ['Supply', 'TVL', 'Real wallets', 'Total estimated points'];
-const FIGURES = ['APY', 'rkuSOL rate', 'Holders', 'Official holders', 'Top-10 concentration', 'YT points (3×)'];
+// Skeleton of the top of the dashboard, shown while the snapshot loads. `npm run skeleton` writes a
+// static copy into index.html so it paints before the JS bundle runs.
+const PRIMARY = ['Supply', 'TVL', 'Real wallets', 'Total estimated points'];
+const SECONDARY = ['APY', 'rkuSOL rate', 'Holders', 'Official holders', 'Top-10 concentration', 'YT points (3×)'];
 const bar = (className) => <span className={`skeleton block ${className}`} />;
 
 export default function LoadingState() {
   return <AppShell>
-    <header className="-mx-4 flex h-[72px] items-center justify-between gap-3 border-b border-rule px-4 sm:-mx-6 sm:px-6 lg:-mx-14 lg:px-14">
-      <div className="flex min-w-0 items-center gap-3">
-        <img src="/raiku-logo-dark.png" alt="Raiku" width="112" height="17" className="h-[17px] w-auto opacity-[.86] brightness-0" />
-        <span className="hidden h-4 w-px shrink-0 bg-rule-strong sm:block" aria-hidden="true" />
-        <span className="label hidden truncate sm:inline">Holder dashboard</span>
+    <header className="-mx-4 flex h-[64px] items-center justify-between gap-6 border-b border-rule px-4 sm:-mx-6 sm:px-6 lg:-mx-14 lg:h-[73px] lg:px-14">
+      <span className="text-[21px] text-ink"><Logo /></span>
+      <div className="flex items-center gap-7" aria-hidden="true">
+        <div className="hidden items-center gap-7 text-[14px] text-muted md:flex">{NAV.map(([id, label]) => <span key={id}>{label}</span>)}</div>
+        <span className="btn btn-accent gap-0 whitespace-pre">Stake<span className="max-[379px]:hidden"> at raiku.com</span></span>
       </div>
-      <div className="flex items-center gap-2" aria-hidden="true">{bar('h-10 w-10')}{bar('hidden h-10 w-[101px] sm:block')}{bar('h-10 w-[86px]')}</div>
     </header>
     <main className="app-main min-w-0" aria-busy="true">
       <p className="sr-only" role="status">Loading dashboard snapshot</p>
       <div aria-hidden="true">
-        <div className="pb-12 pt-12 sm:pb-14 sm:pt-16">
-          <p className="m-0 text-[38px] font-medium leading-none tracking-[-0.03em] text-ink sm:text-[64px]"><em className="font-normal">rkuSOL</em> Holder &amp; Points</p>
-          <p className="m-0 mt-6 max-w-[620px] text-[17px] leading-[1.6] tracking-[-0.011em] text-muted">Holders, balances and estimated points for rkuSOL, refreshed every 3 hours from on-chain data.</p>
-          <p className="label m-0 mt-5"><span className="skeleton inline-block h-3 w-48 align-middle" /></p>
-        </div>
-        <div className="crop grid grid-cols-2 gap-px border border-rule-strong bg-rule lg:grid-cols-4">
-          {HERO.map((label) => <div key={label} className="flex min-w-0 flex-col bg-surface p-4 sm:p-6">
-            <p className="label m-0 truncate">{label}</p>
-            <div className="mt-4 h-[28px] sm:h-[36px]">{bar('h-full w-3/4')}</div>
-            <div className="mt-2.5 flex h-[19.5px] items-center">{bar('h-3 w-1/2')}</div>
-            <div className="mt-auto h-[52px]" />
-          </div>)}
-        </div>
-        <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-3 xl:grid-cols-6 lg:px-6">
-          {FIGURES.map((label) => <div key={label} className="min-w-0">
-            <p className="label m-0 truncate">{label}</p>
-            <div className="mt-1.5 flex h-[30px] items-center">{bar('h-5 w-20')}</div>
-          </div>)}
-        </div>
-        <div className="panel mt-10 flex flex-col gap-3 p-4 sm:p-6 lg:flex-row lg:items-center lg:gap-8">
-          <div className="shrink-0 lg:w-60">
-            <p className="m-0 text-[19px] font-medium leading-tight tracking-[-0.012em] text-ink">Look up a wallet</p>
-            <p className="m-0 mt-0.5 text-[13px] text-muted">Rank, balance and estimated points</p>
+        <div className="grid gap-x-12 gap-y-14 pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.02fr)] lg:pt-[72px]">
+          <div className="flex min-w-0 flex-col justify-center">
+            <p className="h1">Who holds <em className="font-light">rkuSOL.</em></p>
+            <p className="lede mt-6 max-w-[520px]">Every wallet&apos;s balance and estimated points, and where the rest of the supply sits. Rebuilt from all rkuSOL transactions since launch.</p>
+            <div className="mt-9 flex max-w-[560px] flex-col gap-2 sm:flex-row">{bar('h-12 sm:flex-1')}{bar('h-12 sm:w-[142px]')}</div>
+            <p className="label m-0 mt-4">{bar('h-[17px] w-60')}</p>
           </div>
-          <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row">{bar('h-11 sm:flex-1')}{bar('h-11 sm:w-[134px]')}</div>
+          <div className="min-w-0 lg:pt-1">
+            <div className="crop p-2.5 sm:p-3"><div className="grid grid-cols-10 gap-[3px] sm:gap-1">{Array.from({ length: 100 }, (_, i) => <span key={i} className="fill-wallets block h-[18px] sm:h-[27px]" />)}</div></div>
+            <div className="mt-5 h-[70px]" />
+          </div>
         </div>
-        <div className="mt-20 sm:mt-24">
-          <div className="mb-7 grid gap-x-8 gap-y-3 lg:grid-cols-2 lg:items-end"><p className="m-0 text-[28px] font-medium leading-[1.05] tracking-[-0.02em] text-ink sm:text-[36px]">Distribution and growth</p></div>
-          <div className="grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-            <div className="panel h-[330px] p-4 sm:p-5">{bar('h-5 w-44')}{bar('mt-7 h-6 w-full')}</div>
-            <div className="panel h-[330px] p-4 sm:p-5">{bar('h-5 w-32')}</div>
+        <div className="mt-16 lg:mt-20">
+          <div className="rule-top grid grid-cols-2 gap-px bg-rule lg:grid-cols-4">
+            {PRIMARY.map((label) => <div key={label} className="bg-surface py-5 pr-4 [&:nth-child(even)]:pl-4 lg:py-6 lg:pr-6 lg:[&:nth-child(n+2)]:pl-6">
+              <p className="label m-0 truncate">{label}</p>{bar('mt-3 h-[28px] w-3/4 sm:h-[40px]')}{bar('mt-3 h-3 w-1/2')}<div className="h-[56px]" />
+            </div>)}
+          </div>
+          <div className="grid grid-cols-2 gap-px border-b border-t border-rule bg-rule sm:grid-cols-3 xl:grid-cols-6">
+            {SECONDARY.map((label, i) => <div key={label} className={`min-w-0 bg-surface py-5 pr-4 ${i % 6 ? 'xl:pl-5' : ''}`}><p className="label m-0 truncate">{label}</p>{bar('mt-2 h-[25px] w-20')}</div>)}
           </div>
         </div>
       </div>

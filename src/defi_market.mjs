@@ -84,18 +84,23 @@ export async function fetchJupiterLendVault(mint) {
   throw lastErr || new Error('Jupiter Lend API failed');
 }
 
+// Size of the test trade behind the market rate, in rkuSOL (raw units have 9 decimals).
+const QUOTE_SIZE = 10;
+
 /**
- * Compute market price vs stake pool NAV peg spread and 24h DEX stats.
+ * DEX rate vs the stake pool's rate, plus 24h stats. The rate comes from a live quote for selling
+ * rkuSOL. Dividing Jupiter's two USD prices doesn't work: rkuSOL's is from its last trade, often hours
+ * old, while SOL's is current, so the ratio mostly shows how far SOL moved in between.
  */
-export function parseMarketData({ priceData, tokenInfo, mint, poolRateSol }) {
-  const rku = priceData?.[mint];
-  const sol = priceData?.[SOL_MINT];
-  const rkuSolUsd = num(rku?.usdPrice ?? tokenInfo?.usdPrice);
-  const solUsd = num(sol?.usdPrice);
-  const marketRateSol = rkuSolUsd && solUsd ? rkuSolUsd / solUsd : null;
+export function parseMarketData({ priceData, tokenInfo, sellQuote = null, poolRateSol }) {
+  const solUsd = num(priceData?.[SOL_MINT]?.usdPrice);
+  const sold = num(sellQuote?.inAmount);
+  const received = num(sellQuote?.outAmount);
+  const marketRateSol = sold && received ? received / sold : null;
   const nav = num(poolRateSol);
   const pegSpreadPct = marketRateSol && nav ? ((marketRateSol / nav) - 1) * 100 : null;
   const pegSpreadBps = pegSpreadPct != null ? pegSpreadPct * 100 : null;
+  const rkuSolUsd = marketRateSol && solUsd ? marketRateSol * solUsd : null;
 
   const s24 = tokenInfo?.stats24h || {};
   const buyVol = num(s24.buyVolume);
@@ -109,25 +114,27 @@ export function parseMarketData({ priceData, tokenInfo, mint, poolRateSol }) {
     poolRateSol: nav,
     pegSpreadPct,
     pegSpreadBps,
-    priceChange24hPct: num(rku?.priceChange24h ?? s24.priceChange),
+    quoteSize: marketRateSol ? sold / 1e9 : null,
+    quoteRoute: sellQuote?.routePlan?.map((step) => step?.swapInfo?.label).filter(Boolean).join(' → ') || null,
     volume24hUsd,
     buyVolume24hUsd: buyVol,
     sellVolume24hUsd: sellVol,
     traders24h: num(s24.numTraders),
-    liquidityUsd: num(rku?.liquidity ?? tokenInfo?.liquidity),
   };
 }
 
 export async function fetchMarketData(mint, poolRateSol) {
-  const [priceRes, tokenRes] = await Promise.allSettled([
+  const [priceRes, tokenRes, quoteRes] = await Promise.allSettled([
     fetchJson(`https://lite-api.jup.ag/price/v3?ids=${mint},${SOL_MINT}`),
     fetchJson(`https://lite-api.jup.ag/tokens/v2/search?query=${mint}`),
+    fetchJson(`https://lite-api.jup.ag/swap/v1/quote?inputMint=${mint}&outputMint=${SOL_MINT}&amount=${QUOTE_SIZE * 1e9}&slippageBps=50`),
   ]);
   const priceData = priceRes.status === 'fulfilled' ? priceRes.value : null;
   const tokenList = tokenRes.status === 'fulfilled' && Array.isArray(tokenRes.value) ? tokenRes.value : [];
   const tokenInfo = tokenList.find((t) => t?.id === mint) || null;
-  if (!priceData && !tokenInfo) throw new Error('Jupiter price/token API failed');
-  return parseMarketData({ priceData, tokenInfo, mint, poolRateSol });
+  const sellQuote = quoteRes.status === 'fulfilled' ? quoteRes.value : null;
+  if (!priceData && !tokenInfo && !sellQuote) throw new Error('Jupiter price/token/quote API failed');
+  return parseMarketData({ priceData, tokenInfo, sellQuote, poolRateSol });
 }
 
 /**
@@ -164,6 +171,24 @@ export async function fetchExponentMarkets(mint) {
   return parseExponentMarkets(list, mint);
 }
 
+const KEEP_MS = 2 * 86_400_000;
+
+/**
+ * Fill gaps from the last run: a provider that failed keeps its previous figures (with the time they
+ * were read, in `asOf`) for up to two days, instead of its card disappearing.
+ */
+export function mergeDefiMarket(next, previous, now = Date.now()) {
+  const out = { ...next, asOf: {} };
+  for (const key of ['jupiterLend', 'market', 'exponentMarkets']) {
+    if (next[key] != null) { out.asOf[key] = next.fetchedAt; continue; }
+    const readAt = previous?.asOf?.[key] ?? previous?.fetchedAt;
+    const keep = previous?.[key] != null && now - Date.parse(readAt) < KEEP_MS;
+    out[key] = keep ? previous[key] : null;
+    if (keep) out.asOf[key] = readAt;
+  }
+  return out;
+}
+
 /**
  * Fetch all external DeFi + market context in parallel; any failed provider degrades to null.
  */
@@ -177,6 +202,6 @@ export async function fetchDefiMarketData({ mint, poolRateSol }) {
     fetchedAt: new Date().toISOString(),
     jupiterLend: jupLend.status === 'fulfilled' ? jupLend.value : null,
     market: market.status === 'fulfilled' ? market.value : null,
-    exponentMarkets: expMarkets.status === 'fulfilled' ? expMarkets.value : [],
+    exponentMarkets: expMarkets.status === 'fulfilled' ? expMarkets.value : null,
   };
 }

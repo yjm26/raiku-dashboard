@@ -1,6 +1,9 @@
 import { flows, ownerSummary } from './ledger.mjs';
 import { ytHolders } from './yt_ledger.mjs';
 import { isProgramDerived } from './solana_address.mjs';
+import { labelPda, protocolGroupOf } from './protocols.mjs';
+import { realisedApy } from './history.mjs';
+import { lendDepositsSince, lendSummary } from './lend_ledger.mjs';
 
 const DAY_MS = 86_400_000;
 const DEFAULT_LAUNCH_DATE = '2026-05-11T21:00:00Z';
@@ -54,70 +57,7 @@ const compareByFirstSeenDesc = (left, right) => (
  * All inputs are already loaded source data. Keeping file I/O in the generator
  * makes this function portable and deterministic for fixture-based tests.
  */
-// Known program addresses (mainnet) → human label
-const PROGRAM_LABELS = {
-  'SP12tWFxD9oJsVWNavTTBZvMbA6gkAmxtVgxdqvyvhY': 'Sanctum Pool',
-  'SPMBzsVUuoHA4Jm6KunbsotaahvVikZs1JyTW6iJvbn': 'Sanctum Pool',
-  'SPMBzsVUuoHB4Nb2nTvM5RDNpLwG4P7f3fFfLqVjQqo': 'Sanctum Validator',
-  // Jupiter Lend (Fluid liquidity protocol on Solana)
-  'jupeiUmn818Jg1ekPURTpr4mFo29p46vygyykFJ3wZC': 'Jupiter Lend',
-  // Exponent Finance: SY wrapper, PT/YT market, vaults (security.txt / shared upgrade authority)
-  'XP1BRLn8eCYSygrd8er5P4GKdzqKbC3DLoSsS5UYVZy': 'Exponent',
-  'XPC1MM4dYACDfykNuXYZ5una2DsMDWL24CrYubCvarC': 'Exponent',
-  'sVau1tXvayVWfotzm9Ahcv2qfnnfRWttt78BCnNC6dD': 'Exponent vault',
-  '5ocnV1qiCgaQR8Jb8xWnVbApfaygJ8tNoZfgPwsgx9kx': 'Sanctum',
-  // Loopscale (named in the program's security.txt)
-  '1oopBoJG58DgkUVKkEzKgyG9dvRmpgeEm1AVjoHkF78': 'Loopscale',
-  'T1TANpTeScyeqVzzgNViGDNrkQ6qHz9KrSBS4aNXvGT': 'Titan',
-  'JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4': 'Jupiter',
-  'CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK': 'Raydium CLMM',
-  'whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc': 'Whirlpool (DEX)',
-  TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA: 'Token Program',
-  '11111111111111111111111111111111': 'System Program',
-};
-
-// Individual accounts identified on-chain (PDA re-derived from its seeds) → human label
-const ACCOUNT_LABELS = {
-  '7s1da8DduuBFqGra5bJBjpnvL5E9mGzCuMk1Qkh4or2Z': 'Jupiter Lend (rkuSOL/USDC)',
-  '2NhLJRL9AeooN1DYv5b2LrcyCqZZbvrPp16N4gAjQEWk': 'Kamino (Raiku Market)',
-  'BFvJqKjuWT6CcvRKE4A4ZvbqZFmu1uxYJpcZ5ko8nkgR': 'Exponent vault',
-  'puiRBGikahXM4C7weFtNRFcs7bSUx8wVn1m5v6RA91o': 'Exponent (Ecosystem Vault)',
-  '5zcERAjxHZo689pUNTw1rVSqFtcwy2Q58TUeE8muo1CM': 'Exponent CLMM',
-  'H3T2vjWyDKG25JfgpggQrrkCivDa3iFQ7ueS5ifqaT8s': 'Kamino Farms',
-  '8JS6XsMPo2u3EyeeY3p2jvzHEhdUtCKgarHpJ3PAonyv': 'Stake pool manager',
-  'EngNMbabvVgioqmxtU2VdSZhTEBX431Lf7UC4Q32SYJj': 'Squads multisig',
-  '9nBb3ovsUsDcNxdJ3sSFCEAgwTTbuwTiqYe5JUEu3uuN': 'Squads multisig',
-  'DheMp3RPekY4sfym67RrvHoCnyS1sMv8D23AR8tqweW7': 'Squads multisig',
-  '7fXDVWu2VaD51ipnm1N7C2U19bzWzuxb3Mz9fYEdQnmn': 'Squads multisig',
-};
-
-function protocolGroupOf(label) {
-  if (!label) return 'Other programs';
-  if (label.startsWith('Jupiter Lend')) return 'Jupiter Lend';
-  if (label.startsWith('Exponent')) return 'Exponent';
-  if (label.startsWith('Kamino')) return 'Kamino';
-  if (label.startsWith('Squads')) return 'Squads multisig';
-  if (label.startsWith('Loopscale')) return 'Loopscale';
-  if (label.startsWith('Sanctum')) return 'Sanctum';
-  if (label === 'Stake pool manager') return 'Stake pool';
-  return 'Other programs';
-}
-
-function labelPda(holder, pdaLabels, programDerived) {
-  // 1. Identified account
-  if (ACCOUNT_LABELS[holder.owner]) return ACCOUNT_LABELS[holder.owner];
-  // 2. Known from pda_labels.json
-  const known = pdaLabels?.[holder.owner]?.known;
-  if (known && known !== 'Unknown program' && known !== 'no-account (uninitialized/PDA)') return known;
-  // 3. Program address we captured during classification
-  if (holder.pdaProgram && PROGRAM_LABELS[holder.pdaProgram]) return PROGRAM_LABELS[holder.pdaProgram];
-  // 4. Unknown program → generic
-  if (holder.pdaProgram || programDerived) return 'Program account';
-  // 5. No account on chain → closed/uninitialized
-  return 'Closed account';
-}
-
-export function buildSnapshot({ holdersData, firstSeenData = {}, pdaLabels = {}, now = Date.now(), history = [], ledger = null, ytLedger = null, ytLedgers = null }) {
+export function buildSnapshot({ holdersData, firstSeenData = {}, pdaLabels = {}, now = Date.now(), history = [], ledger = null, ytLedger = null, ytLedgers = null, lendLedger = null, protocolHistory = [] }) {
   if (!holdersData || !Array.isArray(holdersData.holders)) {
     throw new TypeError('holdersData.holders must be an array');
   }
@@ -134,6 +74,10 @@ export function buildSnapshot({ holdersData, firstSeenData = {}, pdaLabels = {},
   const statsSource = holdersData.stats && typeof holdersData.stats === 'object'
     ? holdersData.stats
     : {};
+  // rkuSOL each wallet has deposited in Jupiter Lend: still theirs, though their balance shows zero.
+  const lend = lendSummary(lendLedger);
+  const lentBy = new Map((lend?.wallets ?? []).map((row) => [row.owner, row.amount]));
+  const withLent = (owner) => (lentBy.has(owner) ? { lent: lentBy.get(owner) } : {});
   const launchDate = statsSource.launchDate || DEFAULT_LAUNCH_DATE;
   const launchMs = toMilliseconds(launchDate, Date.parse(DEFAULT_LAUNCH_DATE));
   const supply = asFiniteNumber(holdersData.supplyUi);
@@ -167,6 +111,7 @@ export function buildSnapshot({ holdersData, firstSeenData = {}, pdaLabels = {},
       score: exact ? exact.points : amount * daysHeld,
       pdaLabel: isPda ? labelPda(holder, pdaLabels, programDerived) : null,
       ...(ledger ? { exact: Boolean(exact) } : {}),
+      ...(isPda ? {} : withLent(holder.owner)),
     };
   });
 
@@ -208,6 +153,7 @@ export function buildSnapshot({ holdersData, firstSeenData = {}, pdaLabels = {},
     jupiterLend: holdersData.defiMarket?.jupiterLend ?? null,
     market: holdersData.defiMarket?.market ?? null,
     exponentMarkets: Array.isArray(holdersData.defiMarket?.exponentMarkets) ? holdersData.defiMarket.exponentMarkets : [],
+    asOf: holdersData.defiMarket?.asOf ?? null,
   };
   const top10ByAmount = [...rows].sort(compareByAmount).slice(0, 10);
   const top10Share = supply
@@ -245,7 +191,7 @@ export function buildSnapshot({ holdersData, firstSeenData = {}, pdaLabels = {},
       .map((owner) => ownerSummary(ledger, owner, nowSec))
       .filter((s) => s.points > 0)
       .sort((a, b) => b.points - a.points || a.owner.localeCompare(b.owner))
-      .map((s, index) => ({ owner: s.owner, rank: index + 1, points: s.points, daysHeld: s.daysHeld, peak: s.peak, firstMs: s.firstTime * 1000, exitMs: s.lastExit * 1000 }));
+      .map((s, index) => ({ owner: s.owner, rank: index + 1, points: s.points, daysHeld: s.daysHeld, peak: s.peak, firstMs: s.firstTime * 1000, exitMs: s.lastExit * 1000, ...withLent(s.owner) }));
     for (const day of ledger.daily) {
       holderTimeline.push({ label: day.date, holders: day.wallets });
       dailyTimeline.push({ label: day.date, points: day.points });
@@ -278,6 +224,7 @@ export function buildSnapshot({ holdersData, firstSeenData = {}, pdaLabels = {},
     transactions: ledger.lastSeq + 1,
     walletsEver: Object.keys(ledger.owners).filter(isLedgerWallet).length,
     formerHolders: formerHolders.length,
+    formerLending: formerHolders.filter((row) => row.lent).length,
     formerPoints,
     currentPoints: totalPoints,
     exactRows: realRows.filter((row) => row.exact).length,
@@ -380,7 +327,7 @@ export function buildSnapshot({ holdersData, firstSeenData = {}, pdaLabels = {},
       markets,
     };
   }
-  const walletFlows = ledger ? { d1: flows(ledger, nowSec, 1, isLedgerWallet), d7: flows(ledger, nowSec, 7, isLedgerWallet) } : null;
+  const walletFlows = ledger ? Object.fromEntries([1, 7].map((days) => [`d${days}`, flows(ledger, nowSec, days, isLedgerWallet, lendDepositsSince(lendLedger, nowSec - days * 86_400))])) : null;
   const apyPct = statsSource.latestApy
     ? (Number(statsSource.latestApy) * 100).toFixed(2)
     : null;
@@ -405,6 +352,8 @@ export function buildSnapshot({ holdersData, firstSeenData = {}, pdaLabels = {},
     rateSolPerRkuSol: statsSource.rateSolPerRkuSol,
     solPriceUsd: statsSource.solPriceUsd ?? holdersData.solPriceUsd,
     avgApy: statsSource.avgApy,
+    // Yield the pool actually paid over the last 30 days, from its rate.
+    apy30dPct: realisedApy(Array.isArray(history) ? history : [], 30),
   };
 
   return {
@@ -418,8 +367,11 @@ export function buildSnapshot({ holdersData, firstSeenData = {}, pdaLabels = {},
     dailyTimeline,
     newHolders: newHolders.slice(0, 20),
     realRows: realRows.map((row, index) => ({ ...row, rank: index + 1 })),
-    allRows: [...realRows.map((row, index) => ({ ...row, rank: index + 1 })), ...pdaRows.map((row, index) => ({ ...row, rank: realRows.length + index + 1, isPda: true }))],
+    // Pools and programs only; the page joins them with realRows for the full holder list.
+    programRows: [...pdaRows].sort(compareByAmount),
     history: Array.isArray(history) ? history : [],
+    protocolHistory: Array.isArray(protocolHistory) ? protocolHistory : [],
+    lend,
     coverage,
     stakePool: holdersData.stakePool ?? null,
     defi,

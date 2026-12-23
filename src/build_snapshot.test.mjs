@@ -54,7 +54,7 @@ test('buildSnapshot keeps program-derived owners out of real wallets', () => {
   assert.deepEqual(snapshot.realRows.map((row) => row.owner), [wallet]);
   assert.equal(snapshot.stats.realWallets, 1);
   assert.equal(snapshot.stats.totalPoints, 150);
-  const program = snapshot.allRows.find((row) => row.owner === programAccount);
+  const program = snapshot.programRows.find((row) => row.owner === programAccount);
   assert.equal(program.isPda, true);
   assert.equal(program.pdaLabel, 'Program account');
 });
@@ -110,7 +110,7 @@ test('buildSnapshot names identified program accounts', () => {
     now: Date.parse('2026-01-04T00:00:00.000Z'),
   });
   assert.equal(snapshot.stats.realWallets, 0);
-  assert.equal(snapshot.allRows[0].pdaLabel, 'Kamino (Raiku Market)');
+  assert.equal(snapshot.programRows[0].pdaLabel, 'Kamino (Raiku Market)');
 });
 
 test('buildSnapshot groups personal wallets by balance, lower bound included', () => {
@@ -147,7 +147,7 @@ test('buildSnapshot labels Jupiter Lend and aggregates DeFi protocols', () => {
     },
     now: Date.parse('2026-12-17T00:00:00.000Z'),
   });
-  const jupRow = snapshot.allRows.find((r) => r.owner === jupVault);
+  const jupRow = snapshot.programRows.find((r) => r.owner === jupVault);
   assert.equal(jupRow.pdaLabel, 'Jupiter Lend (rkuSOL/USDC)');
   assert.equal(snapshot.defi.protocols[0].name, 'Jupiter Lend');
   assert.equal(snapshot.defi.protocols[0].amount, 150);
@@ -185,4 +185,25 @@ test('buildSnapshot combines multiple Exponent YT maturities while tracking acti
   assert.equal(snapshot.yt.holders[0].yt, 25);
   assert.equal(snapshot.yt.holders[0].maturedYt, 10);
   assert.ok(snapshot.yt.holders[0].points > snapshot.yt.markets[0].points);
+});
+
+test('former holders and wallets carry what they have in Jupiter Lend', async () => {
+  const { createLedger, applyTransactions } = await import('./ledger.mjs');
+  const T = Date.parse('2026-06-01T00:00:00Z') / 1000;
+  const raw = (v) => String(v * 1e9);
+  const owner = 'Ar1HrwURVUrDRdGPpLDf22iG89XuehvMS8G34LRgkUmi';
+  const ledger = applyTransactions(createLedger(), [
+    { sig: 'a', seq: 0, time: T, events: [{ account: 'x', owner, from: null, to: raw(50) }] },
+    { sig: 'b', seq: 1, time: T + 86400, events: [{ account: 'x', owner, from: raw(50), to: '0' }] },
+  ]);
+  const lendLedger = { protocol: 'Jupiter Lend', owner: 'vault', transactions: 1, total: raw(50), liquidated: '0', recent: [[T + 86400, owner, raw(50)]], wallets: { [owner]: { amount: raw(50), first: T, last: T } } };
+  const history = [{ date: '2026-05-01', rate: 1 }, { date: '2026-06-02', rate: 1.004 }];
+  const snapshot = buildSnapshot({ holdersData: { supplyUi: 0, holders: [], stats: {} }, ledger, lendLedger, history, protocolHistory: [{ date: '2026-06-01', wallets: 1, protocols: {} }], now: (T + 2 * 86400) * 1000 });
+  assert.equal(snapshot.formerHolders[0].lent, 50);
+  assert.equal(snapshot.ledger.formerLending, 1);
+  assert.equal(snapshot.flows.d7.exited.count, 0);
+  assert.equal(snapshot.flows.d7.lent.count, 1);
+  assert.equal(snapshot.lend.wallets.length, 1);
+  assert.equal(snapshot.protocolHistory.length, 1);
+  assert.ok(snapshot.stats.apy30dPct > 4 && snapshot.stats.apy30dPct < 5);
 });

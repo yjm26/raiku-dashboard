@@ -12,26 +12,23 @@ const STREAMS = [
 ];
 
 export default function ProtocolInfo() {
-  return <aside aria-labelledby="about-title" className="panel flex min-w-0 flex-col p-5 sm:p-6">
-    <img src="/raiku-logo-dark.png" alt="Raiku" width="119" height="18" className="h-[18px] w-auto self-start opacity-[.86] brightness-0" />
-    <h2 id="about-title" className="m-0 mt-7 text-[24px] font-medium leading-tight tracking-[-0.018em] text-ink">About rkuSOL</h2>
-    <p className="m-0 mt-3 text-[15px] leading-[1.6] text-muted">rkuSOL is Raiku&apos;s liquid staking token: SOL delegated to validators running Raiku&apos;s client. It can be held, traded or used as collateral across Solana while the stake keeps earning.</p>
-    <p className="m-0 mt-3 text-[15px] leading-[1.6] text-muted">Raiku is building Blackline, trading software that runs next to its own validator. The more SOL is staked with Raiku, the more often that validator builds blocks.</p>
-    <div className="mt-6 border-t border-rule pt-5">
-      <h3 className="m-0 text-[15px] font-medium text-ink">Where the yield comes from</h3>
-      <ul className="m-0 mt-2 list-none p-0">
-        {STREAMS.map(([kind, name, status, live]) => <li key={name} className="grid grid-cols-[72px_minmax(0,1fr)] gap-3 border-t border-rule py-3 first:border-t-0">
-          <span className="label pt-0.5">{kind}</span>
-          <span className="min-w-0">
-            <span className={`block text-[15px] text-ink ${live ? '' : 'underline decoration-[var(--tick)] decoration-dashed underline-offset-[5px]'}`}>{name}</span>
-            <span className="mt-0.5 block text-[13px] text-muted">{status}</span>
-          </span>
-        </li>)}
-      </ul>
-    </div>
-    <div className="mt-auto flex flex-wrap gap-2 pt-6">
-      <ExternalLink aria-label="Raiku on X" className="btn" href="https://x.com/raikucom" icon={false}><XIcon />@raikucom</ExternalLink>
+  return <aside aria-labelledby="about-title" className="min-w-0">
+    <h2 id="about-title" className="h2">About rkuSOL.</h2>
+    <p className="lede mt-6">Raiku&apos;s liquid staking token: SOL delegated to validators running Raiku&apos;s client. It can be held, traded or used as collateral while the stake keeps earning.</p>
+    <p className="m-0 mt-4 text-[15px] leading-[1.6] text-muted">Raiku is building Blackline, trading software that runs next to its own validator. The more SOL is staked with Raiku, the more often that validator builds blocks.</p>
+    <h3 className="m-0 mt-10 text-[17px] font-medium text-ink">Where the yield comes from</h3>
+    <ul className="rule-top m-0 mt-4 list-none p-0">
+      {STREAMS.map(([kind, name, status, live]) => <li key={name} className="grid grid-cols-[84px_minmax(0,1fr)] gap-3 border-b border-rule py-4">
+        <span className="label pt-1">{kind}</span>
+        <span className="min-w-0">
+          <span className={`block text-[16px] text-ink ${live ? '' : 'underline decoration-[var(--tick)] decoration-dashed underline-offset-[5px]'}`}>{name}</span>
+          <span className="mt-0.5 block text-[14px] text-muted">{status}</span>
+        </span>
+      </li>)}
+    </ul>
+    <div className="mt-6 flex flex-wrap gap-2">
       <ExternalLink aria-label="Raiku website" className="btn" href="https://raiku.com/stake" icon={false}><GlobeIcon />raiku.com</ExternalLink>
+      <ExternalLink aria-label="Raiku on X" className="btn" href="https://x.com/raikucom" icon={false}><XIcon />@raikucom</ExternalLink>
     </div>
   </aside>;
 }

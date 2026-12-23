@@ -2,7 +2,7 @@ import '@testing-library/jest-dom/vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import DataSection from './DataSection.jsx';
-import WalletSearch from './WalletSearch.jsx';
+import WalletSearch from './lookup-testkit.jsx';
 
 const yt = {
   pointsPerYtDay: 3,
@@ -22,7 +22,7 @@ afterEach(cleanup);
 
 function lookUp(query) {
   fireEvent.change(screen.getByLabelText('Wallet address'), { target: { value: query } });
-  fireEvent.click(screen.getByRole('button', { name: 'Search wallet' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Look up wallet' }));
   return screen.getByRole('status');
 }
 
@@ -44,6 +44,7 @@ describe('YT on Exponent', () => {
     render(<WalletSearch rows={rows} includesFormer yt={yt} />);
     const result = lookUp('onlyytwallet');
     expect(within(result).getByText('—')).toBeInTheDocument();
+    expect(within(result).queryByRole('button', { name: 'Download card' })).not.toBeInTheDocument();
     expect(within(result).getByText('10.00 YT')).toBeInTheDocument();
   });
 

@@ -71,9 +71,6 @@ function poolFacts(pool) {
   return facts;
 }
 
-// Fill the last row of the 4-column grid so no gap shows the rule colour.
-const padded = (facts) => [...facts, ...Array((4 - (facts.length % 4)) % 4).fill(null)];
-
 function Countdown({ state, countdown }) {
   if (!countdown) {
     return state === 'error'
@@ -84,12 +81,12 @@ function Countdown({ state, countdown }) {
   const ended = countdown.secondsLeft <= 0;
   return <div role="timer">
     <p className="label m-0"><Tooltip label={`Epoch ${countdown.epoch}`} hint={`Solana runs in epochs, currently about ${Math.round(countdown.epochHours)} hours each. Staking rewards are counted per epoch.`} placement="bottom" /></p>
-    <p className="m-0 mt-4 text-[36px] font-medium leading-none tracking-[-0.03em] text-ink">{ended ? 'Now' : <><span className="text-muted">≈ </span>{formatDuration(countdown.secondsLeft)}</>}</p>
+    <p className="m-0 mt-4 text-[44px] font-medium leading-none tracking-[-0.03em] text-ink">{ended ? 'Now' : <><span className="text-muted">≈ </span>{formatDuration(countdown.secondsLeft)}</>}</p>
     <p className="m-0 mt-2 text-[14px] text-muted">{ended ? `Epoch ${countdown.epoch + 1} is starting` : `until epoch ${countdown.epoch + 1}`}</p>
-    <div className="mt-6 h-1.5 overflow-hidden bg-rule" role="progressbar" aria-label={`Epoch ${countdown.epoch} progress`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={done}>
-      <div className="h-full bg-[var(--chart-line)]" style={{ width: `${done}%` }} />
+    <div className="mt-7 grid grid-cols-10 gap-1" role="progressbar" aria-label={`Epoch ${countdown.epoch} progress`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={done}>
+      {Array.from({ length: 20 }, (_, i) => <span key={i} className={`block h-[18px] ${done >= (i + 1) * 5 ? 'fill-lend' : done > i * 5 ? 'fill-exponent' : 'fill-wallets'}`} />)}
     </div>
-    <p className="label m-0 mt-2">{done}% of epoch {countdown.epoch} done</p>
+    <p className="label m-0 mt-3">{done}% of epoch {countdown.epoch} done</p>
   </div>;
 }
 
@@ -99,18 +96,18 @@ export default function StakePoolCard({ pool }) {
 
 function StakePoolPanel({ pool }) {
   const { state, countdown } = useEpoch();
-  return <section id="pool" className="mt-20 sm:mt-24" aria-labelledby="stake-pool-title">
-    <SectionHeader id="stake-pool-title" title="Staking pool" aside="Read on-chain from the rkuSOL stake pool" />
-    <div className="crop panel grid lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)]">
-      <div className="border-b border-rule p-4 sm:p-6 lg:border-b-0 lg:border-r">
+  return <section id="pool" className="section" aria-labelledby="stake-pool-title">
+    <SectionHeader id="stake-pool-title" title="The stake pool." aside="The rkuSOL rate goes up once per epoch, when the pool adds the rewards of the epoch that just ended." />
+    <div className="grid gap-x-12 gap-y-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+      <div className="crop border border-rule-strong p-5 sm:p-7">
         <Countdown state={state} countdown={countdown} />
-        <p className="m-0 mt-6 text-[14px] leading-relaxed text-muted">rkuSOL&apos;s rate goes up once per epoch, when the pool adds the rewards of the epoch that just ended. Time left is estimated from recent block times.</p>
+        <p className="m-0 mt-6 text-[14px] leading-[1.55] text-muted">Time left is estimated from recent block times.</p>
       </div>
-      <dl className="m-0 grid grid-cols-2 gap-px bg-rule lg:grid-cols-4">
-        {padded(poolFacts(pool)).map((fact, i) => fact ? <div className="min-w-0 bg-surface px-4 py-5 sm:px-5" key={fact.label}>
+      <dl className="rule-top m-0 grid grid-cols-2 gap-x-6 sm:grid-cols-3">
+        {poolFacts(pool).map((fact) => <div className="min-w-0 border-b border-rule py-5" key={fact.label}>
           <dt className="label"><Tooltip label={fact.label} hint={fact.hint} placement="bottom" /></dt>
-          <dd className="m-0 mt-2 truncate text-[20px] font-medium tabular-nums tracking-[-0.012em] text-ink">{fact.value}</dd>
-        </div> : <div className="bg-surface" key={`empty-${i}`} aria-hidden="true" />)}
+          <dd className="m-0 mt-2 text-[20px] font-medium leading-tight tabular-nums tracking-[-0.012em] text-ink">{fact.value}</dd>
+        </div>)}
       </dl>
     </div>
   </section>;

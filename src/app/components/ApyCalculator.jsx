@@ -8,7 +8,9 @@ export default function ApyCalculator({ snapshot }) {
   const stats = snapshot?.stats || {};
   const [solInput, setSolInput] = useState('100');
 
-  const apy = Number(stats.apyPct);
+  // A year ahead is better guessed from the last 30 days than from one epoch's reading.
+  const averaged = Number(stats.apy30dPct) > 0;
+  const apy = Number(averaged ? stats.apy30dPct : stats.apyPct);
   const apyFraction = Number.isFinite(apy) ? apy / 100 : null;
   const rate = Number(stats.rateSolPerRkuSol);
   const solPrice = Number(stats.solPriceUsd);
@@ -45,12 +47,12 @@ export default function ApyCalculator({ snapshot }) {
   ];
 
   return (
-    <section id="calculator" className="mt-20 sm:mt-24" aria-labelledby="apy-calc-title">
-      <SectionHeader id="apy-calc-title" title="Staking projection" aside={Number.isFinite(solPrice) ? `SOL at $${formatNumber(solPrice, { maximumFractionDigits: 2 })}` : null} />
-      <div className="panel grid overflow-hidden lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)]">
-        <div className="border-b border-rule p-4 sm:p-5 lg:border-b-0 lg:border-r">
-          <label htmlFor="stake-input" className="label block">Stake amount</label>
-          <div className="relative mt-2">
+    <section id="calculator" className="section" aria-labelledby="apy-calc-title">
+      <SectionHeader id="apy-calc-title" title="What a stake earns." aside={`At ${averaged ? 'the last 30 days’ average APY' : 'the reported APY'} of ${apyLabel}, with the balance left untouched.`} />
+      <div className="grid gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+        <div>
+          <label htmlFor="stake-input" className="label block">You stake</label>
+          <div className="relative mt-3">
             <input
               id="stake-input"
               type="number"
@@ -59,20 +61,20 @@ export default function ApyCalculator({ snapshot }) {
               inputMode="decimal"
               value={solInput}
               onChange={(e) => setSolInput(e.target.value)}
-              className="field h-12 pr-14 text-[20px] font-medium tabular-nums"
+              className="field h-16 pr-16 text-[28px] font-medium tabular-nums tracking-[-0.02em]"
               placeholder="100"
             />
-            <span className="label pointer-events-none absolute inset-y-0 right-4 flex items-center">SOL</span>
+            <span className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-[15px] font-medium text-ink">SOL</span>
           </div>
-          <p className="m-0 mt-5 text-[14px] leading-relaxed text-muted">
-            Assumes {apyLabel} APY, {rateLabel} SOL per rkuSOL, a constant balance and 1 point per rkuSOL held per day. Yield compounds, so daily figures are approximate.
+          <p className="m-0 mt-4 text-[14px] leading-[1.55] text-muted">
+            1 rkuSOL is {rateLabel} SOL{Number.isFinite(solPrice) && solPrice > 0 ? ` and SOL is $${formatNumber(solPrice, { maximumFractionDigits: 2 })}` : ''}. Points assume 1 per rkuSOL per day. Yield compounds, so daily figures are approximate.
           </p>
         </div>
-        <dl className="m-0 grid grid-cols-2 gap-px bg-rule sm:grid-cols-4" role="status" aria-live="polite">
+        <dl className="rule-top m-0 grid grid-cols-2 gap-x-6 sm:grid-cols-4" role="status" aria-live="polite">
           {cells.map(([label, value]) => (
-            <div className="min-w-0 bg-surface px-4 py-5 sm:px-5" key={label}>
+            <div className="min-w-0 border-b border-rule py-5" key={label}>
               <dt className="label">{label}</dt>
-              <dd className="m-0 mt-2 truncate text-[20px] font-medium tabular-nums tracking-[-0.012em] text-ink">{value}</dd>
+              <dd className="m-0 mt-2 text-[20px] font-medium leading-tight tabular-nums tracking-[-0.012em] text-ink">{value}</dd>
             </div>
           ))}
         </dl>

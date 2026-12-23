@@ -1,0 +1,1710 @@
+[
+ {
+  "date": "2026-08-19",
+  "wallets": 61653.523804965465,
+  "protocols": {
+   "Exponent": 96695.68938272398,
+   "Kamino": 23740.013856264,
+   "Sanctum": 425.329275859,
+   "Stake pool": 40.858614052,
+   "Loopscale": 118.926872267,
+   "Squads multisig": 31.470242847999998,
+   "Other programs": 1.2117774389999998
+  }
+ },
+ {
+  "date": "2026-08-20",
+  "wallets": 61625.00818840446,
+  "protocols": {
+   "Exponent": 96703.153254303,
+   "Kamino": 23737.145572662997,
+   "Sanctum": 447.777323182,
+   "Stake pool": 40.87592873,
+   "Loopscale": 118.926872267,
+   "Squads multisig": 31.470242847999998,
+   "Other programs": 1.2117774389999998
+  }
+ },
+ {
+  "date": "2026-08-21",
+  "wallets": 63990.379112888484,
+  "protocols": {
+   "Exponent": 94299.22414605999,
+   "Kamino": 23731.066977049,
+   "Sanctum": 491.218650083,
+   "Stake pool": 40.889532328,
+   "Loopscale": 118.926872267,
+   "Squads multisig": 31.470242847999998,
+   "Other programs": 1.2117774389999998
+  }
+ },
+ {
+  "date": "2026-08-22",
+  "wallets": 64000.00316024448,
+  "protocols": {
+   "Exponent": 94218.49762390502,
+   "Kamino": 23730.731741799,
+   "Sanctum": 63.666051974,
+   "Stake pool": 42.951622197,
+   "Loopscale": 118.926872267,
+   "Squads multisig": 31.470242847999998,
+   "Other programs": 1.2117774389999998
+  }
+ },
+ {
+  "date": "2026-08-23",
+  "wallets": 63897.50026207953,
+  "protocols": {
+   "Exponent": 94346.66487533301,
+   "Kamino": 23721.987295242,
+   "Stake pool": 43.112040057,
+   "Loopscale": 118.926872267,
+   "Squads multisig": 31.470242847999998,
+   "Sanctum": 4.411087883,
+   "Other programs": 1.2117774389999998
+  }
+ },
+ {
+  "date": "2026-08-24",
+  "wallets": 64729.22639091351,
+  "protocols": {
+   "Exponent": 93377.010331914,
+   "Kamino": 23721.987295242,
+   "Stake pool": 44.421863154,
+   "Loopscale": 118.926872267,
+   "Squads multisig": 31.470242847999998,
+   "Sanctum": 17.99169436,
+   "Other programs": 1.2117774389999998
+  }
+ },
+ {
+  "date": "2026-08-25",
+  "wallets": 63870.230410209515,
+  "protocols": {
+   "Exponent": 93349.470208271,
+   "Kamino": 23721.987295242,
+   "Sanctum": 102.541978208,
+   "Stake pool": 46.522314437,
+   "Loopscale": 118.926872267,
+   "Squads multisig": 31.470242847999998,
+   "Other programs": 1.2120474389999998
+  }
+ },
+ {
+  "date": "2026-08-26",
+  "wallets": 63873.85578957853,
+  "protocols": {
+   "Exponent": 93290.873373283,
+   "Kamino": 23721.987295242,
+   "Sanctum": 146.456166518,
+   "Stake pool": 46.549551276,
+   "Loopscale": 118.926872267,
+   "Squads multisig": 31.470242847999998,
+   "Other programs": 1.2121525199999998
+  }
+ },
+ {
+  "date": "2026-08-27",
+  "wallets": 63862.778914349525,
+  "protocols": {
+   "Exponent": 93005.470586116,
+   "Kamino": 23721.987295242,
+   "Sanctum": 333.788125157,
+   "Stake pool": 48.010602656,
+   "Loopscale": 118.926872267,
+   "Squads multisig": 31.470242847999998,
+   "Other programs": 1.2121941609999998
+  }
+ },
+ {
+  "date": "2026-08-28",
+  "wallets": 63901.38350910051,
+  "protocols": {
+   "Exponent": 92871.01392109801,
+   "Kamino": 23726.987295242,
+   "Sanctum": 434.803810676,
+   "Stake pool": 48.070023523,
+   "Loopscale": 61.197821162000004,
+   "Squads multisig": 31.470242847999998,
+   "Other programs": 1.2321941609999998
+  }
+ },
+ {
+  "date": "2026-08-29",
+  "wallets": 63915.7486215925,
+  "protocols": {
+   "Exponent": 92850.160020906,
+   "Kamino": 23731.987305776,
+   "Sanctum": 70.138123472,
+   "Stake pool": 49.774956844,
+   "Loopscale": 61.197821162000004,
+   "Squads multisig": 31.470242847999998,
+   "Other programs": 1.2321941609999998
+  }
+ },
+ {
+  "date": "2026-08-30",
+  "wallets": 63972.51577757551,
+  "protocols": {
+   "Exponent": 92894.720942021,
+   "Kamino": 23731.986183475,
+   "Stake pool": 49.855391373,
+   "Loopscale": 61.197821162000004,
+   "Squads multisig": 31.470242847999998,
+   "Other programs": 1.2323021839999997
+  }
+ },
+ {
+  "date": "2026-08-31",
+  "wallets": 63959.69282916351,
+  "protocols": {
+   "Exponent": 92808.843323003,
+   "Kamino": 23768.006494143,
+   "Stake pool": 50.931669078,
+   "Loopscale": 61.197821162000004,
+   "Squads multisig": 31.470242847999998,
+   "Sanctum": 1.248746527,
+   "Other programs": 1.2423170109999997
+  }
+ },
+ {
+  "date": "2026-09-01",
+  "wallets": 63969.045693013504,
+  "protocols": {
+   "Exponent": 92799.77750128401,
+   "Kamino": 23768.003502925,
+   "Stake pool": 51.970292546,
+   "Loopscale": 61.197821162000004,
+   "Squads multisig": 31.470242847999998,
+   "Sanctum": 8.332136937,
+   "Other programs": 1.2423373839999998
+  }
+ },
+ {
+  "date": "2026-09-02",
+  "wallets": 63938.8788664415,
+  "protocols": {
+   "Exponent": 92818.55778736301,
+   "Kamino": 23768.003502925,
+   "Stake pool": 52.00669072,
+   "Loopscale": 61.197821162000004,
+   "Squads multisig": 31.470242847999998,
+   "Sanctum": 19.590676652,
+   "Other programs": 1.2456100719999998
+  }
+ },
+ {
+  "date": "2026-09-03",
+  "wallets": 63962.299551296484,
+  "protocols": {
+   "Exponent": 92806.64715568001,
+   "Kamino": 23768.003502925,
+   "Sanctum": 104.128808904,
+   "Stake pool": 53.047652667,
+   "Loopscale": 61.197821162000004,
+   "Squads multisig": 31.470242847999998,
+   "Other programs": 1.2456100719999998
+  }
+ },
+ {
+  "date": "2026-09-04",
+  "wallets": 63296.63060409245,
+  "protocols": {
+   "Exponent": 92724.259746063,
+   "Kamino": 23768.003502925,
+   "Sanctum": 837.969621159,
+   "Stake pool": 54.06190147,
+   "Loopscale": 61.197821162000004,
+   "Squads multisig": 31.470242847999998,
+   "Other programs": 1.2456526929999998
+  }
+ },
+ {
+  "date": "2026-09-05",
+  "wallets": 63306.96551156845,
+  "protocols": {
+   "Exponent": 92719.09939140701,
+   "Kamino": 23768.003502925,
+   "Sanctum": 830.786386656,
+   "Stake pool": 54.080886382,
+   "Loopscale": 61.197821162000004,
+   "Squads multisig": 31.470242847999998,
+   "Other programs": 1.2456526929999998
+  }
+ },
+ {
+  "date": "2026-09-06",
+  "wallets": 63294.60424513547,
+  "protocols": {
+   "Exponent": 92706.04489011501,
+   "Kamino": 23768.003442369998,
+   "Sanctum": 881.245147382,
+   "Stake pool": 55.133924624,
+   "Loopscale": 61.197821162000004,
+   "Squads multisig": 31.470242847999998,
+   "Other programs": 1.248279405
+  }
+ },
+ {
+  "date": "2026-09-07",
+  "wallets": 63340.422933172486,
+  "protocols": {
+   "Exponent": 92189.965985771,
+   "Kamino": 23714.041487983,
+   "Sanctum": 121.499134287,
+   "Stake pool": 57.557117914,
+   "Loopscale": 61.197821162000004,
+   "Squads multisig": 31.470242847999998,
+   "Other programs": 1.248279405
+  }
+ },
+ {
+  "date": "2026-09-08",
+  "wallets": 63441.44377163548,
+  "protocols": {
+   "Exponent": 92213.60396714401,
+   "Kamino": 23714.041487983,
+   "Sanctum": 126.251010539,
+   "Stake pool": 57.580204035,
+   "Loopscale": 61.197821162000004,
+   "Squads multisig": 31.470242847999998,
+   "Other programs": 1.248699507
+  }
+ },
+ {
+  "date": "2026-09-09",
+  "wallets": 63450.856710861495,
+  "protocols": {
+   "Exponent": 92190.154832351,
+   "Kamino": 23714.041487983,
+   "Sanctum": 130.415016519,
+   "Stake pool": 58.691318982,
+   "Loopscale": 61.197821162000004,
+   "Squads multisig": 31.470242847999998,
+   "Other programs": 1.248699507
+  }
+ },
+ {
+  "date": "2026-09-10",
+  "wallets": 63396.621064125495,
+  "protocols": {
+   "Exponent": 92264.029413427,
+   "Kamino": 23714.041487983,
+   "Sanctum": 141.63868571,
+   "Stake pool": 58.712567398,
+   "Loopscale": 61.197821162000004,
+   "Squads multisig": 31.470242847999998,
+   "Other programs": 1.248699507
+  }
+ },
+ {
+  "date": "2026-09-11",
+  "wallets": 63475.988077151495,
+  "protocols": {
+   "Exponent": 92258.395957642,
+   "Kamino": 23308.760093046,
+   "Sanctum": 468.333426181,
+   "Stake pool": 59.850906428,
+   "Loopscale": 61.197821162000004,
+   "Squads multisig": 31.470242847999998,
+   "Other programs": 1.248699507
+  }
+ },
+ {
+  "date": "2026-09-12",
+  "wallets": 63596.75379775051,
+  "protocols": {
+   "Exponent": 92216.887912247,
+   "Kamino": 22877.13554082,
+   "Stake pool": 61.701768851,
+   "Sanctum": 42.808625094,
+   "Loopscale": 61.197821162000004,
+   "Squads multisig": 31.470242847999998,
+   "Other programs": 1.250439631
+  }
+ },
+ {
+  "date": "2026-09-13",
+  "wallets": 63549.3061643585,
+  "protocols": {
+   "Exponent": 92050.84410207499,
+   "Kamino": 22877.13554082,
+   "Stake pool": 61.935739886,
+   "Sanctum": 43.804161271,
+   "Loopscale": 61.197821162000004,
+   "Squads multisig": 31.470242847999998,
+   "Other programs": 1.250439631
+  }
+ },
+ {
+  "date": "2026-09-14",
+  "wallets": 63819.507900700504,
+  "protocols": {
+   "Exponent": 92029.31749898099,
+   "Kamino": 22877.13554082,
+   "Stake pool": 63.041879215,
+   "Loopscale": 61.197821162000004,
+   "Squads multisig": 31.470242847999998,
+   "Other programs": 1.268635662,
+   "Sanctum": 0.330677195
+  }
+ },
+ {
+  "date": "2026-09-15",
+  "wallets": 63826.827101356495,
+  "protocols": {
+   "Exponent": 92018.903956643,
+   "Kamino": 22877.13554082,
+   "Sanctum": 116.671593146,
+   "Stake pool": 64.027712451,
+   "Loopscale": 61.197821162000004,
+   "Squads multisig": 31.470242847999998,
+   "Other programs": 1.2705164670000002
+  }
+ },
+ {
+  "date": "2026-09-16",
+  "wallets": 63698.79450794751,
+  "protocols": {
+   "Exponent": 92037.826947672,
+   "Kamino": 22776.985300835,
+   "Sanctum": 324.793072654,
+   "Stake pool": 64.036102998,
+   "Loopscale": 61.197821162000004,
+   "Squads multisig": 31.470242847999998,
+   "Other programs": 1.2705407770000001
+  }
+ },
+ {
+  "date": "2026-09-17",
+  "wallets": 61699.591713963506,
+  "protocols": {
+   "Exponent": 92676.776998127,
+   "Kamino": 22776.985300835,
+   "Sanctum": 119.841697113,
+   "Stake pool": 67.341024864,
+   "Loopscale": 61.197821162000004,
+   "Squads multisig": 31.470242847999998,
+   "Other programs": 1.2705407770000001
+  }
+ },
+ {
+  "date": "2026-09-18",
+  "wallets": 61667.261755385494,
+  "protocols": {
+   "Exponent": 92678.17295121899,
+   "Kamino": 22776.985300835,
+   "Sanctum": 145.048134807,
+   "Stake pool": 67.341753488,
+   "Loopscale": 61.197821162000004,
+   "Squads multisig": 44.570891233,
+   "Other programs": 1.2705407770000001
+  }
+ },
+ {
+  "date": "2026-09-19",
+  "wallets": 61910.228049011486,
+  "protocols": {
+   "Exponent": 93139.225411525,
+   "Kamino": 22776.985300835,
+   "Sanctum": 118.408153512,
+   "Stake pool": 68.526095175,
+   "Loopscale": 61.197821162000004,
+   "Squads multisig": 44.570891233,
+   "Other programs": 1.2705407770000001
+  }
+ },
+ {
+  "date": "2026-09-20",
+  "wallets": 61730.21431561249,
+  "protocols": {
+   "Exponent": 93388.251115471,
+   "Kamino": 22776.985300835,
+   "Stake pool": 69.653518162,
+   "Loopscale": 61.197821162000004,
+   "Squads multisig": 44.570891233,
+   "Sanctum": 1.084952814,
+   "Other programs": 1.2705407770000001
+  }
+ },
+ {
+  "date": "2026-09-21",
+  "wallets": 61760.16515051151,
+  "protocols": {
+   "Exponent": 93356.53885226,
+   "Kamino": 22780.226671747,
+   "Stake pool": 70.461731669,
+   "Loopscale": 61.197821162000004,
+   "Squads multisig": 44.570891233,
+   "Other programs": 1.2705407770000001
+  }
+ },
+ {
+  "date": "2026-09-22",
+  "wallets": 61512.637400976506,
+  "protocols": {
+   "Exponent": 92977.45662867601,
+   "Kamino": 22780.226671747,
+   "Stake pool": 71.288742198,
+   "Loopscale": 61.197821162000004,
+   "Squads multisig": 44.570891233,
+   "Other programs": 1.355540777
+  }
+ },
+ {
+  "date": "2026-09-23",
+  "wallets": 60936.9534294045,
+  "protocols": {
+   "Exponent": 92945.215043956,
+   "Kamino": 22780.226671747,
+   "Squads multisig": 641.380052403,
+   "Stake pool": 72.094349627,
+   "Loopscale": 61.197821162000004,
+   "Sanctum": 10.77687092,
+   "Other programs": 1.355540777
+  }
+ },
+ {
+  "date": "2026-09-24",
+  "wallets": 60957.62503113048,
+  "protocols": {
+   "Exponent": 92975.433216952,
+   "Kamino": 22782.527311509,
+   "Squads multisig": 641.380052403,
+   "Stake pool": 72.912532874,
+   "Sanctum": 47.438000026,
+   "Loopscale": 61.197821162000004,
+   "Other programs": 1.355540777
+  }
+ },
+ {
+  "date": "2026-09-25",
+  "wallets": 60973.11411584851,
+  "protocols": {
+   "Exponent": 92976.56862895901,
+   "Kamino": 22781.012562327,
+   "Squads multisig": 628.279404018,
+   "Stake pool": 73.762687173,
+   "Loopscale": 61.197821162000004,
+   "Sanctum": 14.670648233,
+   "Other programs": 1.355540777
+  }
+ },
+ {
+  "date": "2026-09-26",
+  "wallets": 60955.36880796152,
+  "protocols": {
+   "Exponent": 92992.99795766099,
+   "Kamino": 22781.012562327,
+   "Squads multisig": 628.279404018,
+   "Stake pool": 73.818939687,
+   "Loopscale": 61.197821162000004,
+   "Other programs": 1.395768318
+  }
+ },
+ {
+  "date": "2026-09-27",
+  "wallets": 61000.5561701615,
+  "protocols": {
+   "Exponent": 92995.677448896,
+   "Kamino": 22781.012562327,
+   "Squads multisig": 628.279404018,
+   "Stake pool": 74.650215996,
+   "Sanctum": 47.561164878,
+   "Loopscale": 61.197821162000004,
+   "Other programs": 1.3964377749999999
+  }
+ },
+ {
+  "date": "2026-09-28",
+  "wallets": 61008.7145619885,
+  "protocols": {
+   "Exponent": 92975.51345803599,
+   "Kamino": 22781.012562327,
+   "Squads multisig": 614.549404018,
+   "Stake pool": 75.554711276,
+   "Sanctum": 47.45,
+   "Loopscale": 61.197821162000004,
+   "Other programs": 1.4370236539999999
+  }
+ },
+ {
+  "date": "2026-09-29",
+  "wallets": 61029.088122739486,
+  "protocols": {
+   "Exponent": 92972.58167562002,
+   "Kamino": 23247.725644417,
+   "Squads multisig": 614.549404018,
+   "Stake pool": 76.474973544,
+   "Loopscale": 61.197821162000004,
+   "Other programs": 1.4370236539999999,
+   "Sanctum": 0.74064134
+  }
+ },
+ {
+  "date": "2026-09-30",
+  "wallets": 61018.32298162748,
+  "protocols": {
+   "Exponent": 93387.527684821,
+   "Kamino": 23247.725644417,
+   "Squads multisig": 614.549404018,
+   "Stake pool": 76.483105969,
+   "Loopscale": 61.197821162000004,
+   "Sanctum": 2.850962557,
+   "Other programs": 1.4370236539999999
+  }
+ },
+ {
+  "date": "2026-10-01",
+  "wallets": 61013.6390807665,
+  "protocols": {
+   "Exponent": 93382.545374241,
+   "Kamino": 23247.725644417,
+   "Squads multisig": 614.549404018,
+   "Stake pool": 77.293116061,
+   "Loopscale": 61.197821162000004,
+   "Sanctum": 30.590111565,
+   "Other programs": 1.4390236539999999
+  }
+ },
+ {
+  "date": "2026-10-02",
+  "wallets": 61021.267236920496,
+  "protocols": {
+   "Exponent": 93350.15086180999,
+   "Kamino": 22769.5003552,
+   "Squads multisig": 614.549404018,
+   "Sanctum": 106.894658152,
+   "Stake pool": 78.64274367,
+   "Loopscale": 61.197821162000004,
+   "Other programs": 1.4411236539999999
+  }
+ },
+ {
+  "date": "2026-10-03",
+  "wallets": 61031.819166463516,
+  "protocols": {
+   "Exponent": 93351.865019379,
+   "Kamino": 22769.5003552,
+   "Squads multisig": 614.549404018,
+   "Stake pool": 79.615613434,
+   "Loopscale": 61.197821162000004,
+   "Sanctum": 36.005601011,
+   "Other programs": 1.4419286139999998
+  }
+ },
+ {
+  "date": "2026-10-04",
+  "wallets": 61021.87764235352,
+  "protocols": {
+   "Exponent": 93374.86241466999,
+   "Kamino": 22769.5003552,
+   "Squads multisig": 614.549404018,
+   "Stake pool": 79.662311892,
+   "Loopscale": 61.197821162000004,
+   "Other programs": 1.4419286139999998
+  }
+ },
+ {
+  "date": "2026-10-05",
+  "wallets": 60960.122772394505,
+  "protocols": {
+   "Exponent": 93384.027742871,
+   "Kamino": 22769.5003552,
+   "Squads multisig": 614.549404018,
+   "Stake pool": 80.483258569,
+   "Sanctum": 49.697911131,
+   "Loopscale": 61.197821162000004,
+   "Other programs": 1.4419286139999998
+  }
+ },
+ {
+  "date": "2026-10-06",
+  "wallets": 60963.99422764952,
+  "protocols": {
+   "Exponent": 93361.324957066,
+   "Kamino": 22770.0203552,
+   "Squads multisig": 614.549404018,
+   "Stake pool": 81.358808796,
+   "Sanctum": 60.935706568,
+   "Loopscale": 61.197821162000004,
+   "Other programs": 1.4419286139999998
+  }
+ },
+ {
+  "date": "2026-10-07",
+  "wallets": 60972.18265933151,
+  "protocols": {
+   "Exponent": 93308.052939424,
+   "Kamino": 22770.0203552,
+   "Squads multisig": 614.549404018,
+   "Stake pool": 82.26912438,
+   "Sanctum": 69.176212218,
+   "Loopscale": 61.197821162000004,
+   "Other programs": 1.4419520299999997
+  }
+ },
+ {
+  "date": "2026-10-08",
+  "wallets": 61065.398996635515,
+  "protocols": {
+   "Exponent": 93302.959053471,
+   "Kamino": 22770.0203552,
+   "Squads multisig": 614.549404018,
+   "Stake pool": 83.152344253,
+   "Sanctum": 68.630809302,
+   "Loopscale": 61.197821162000004,
+   "Other programs": 1.4419520299999997
+  }
+ },
+ {
+  "date": "2026-10-09",
+  "wallets": 61097.16145259751,
+  "protocols": {
+   "Exponent": 93288.198310578,
+   "Kamino": 22770.0203552,
+   "Squads multisig": 614.549404018,
+   "Stake pool": 84.026396383,
+   "Sanctum": 80.569785575,
+   "Loopscale": 61.197821162000004,
+   "Other programs": 1.441968432
+  }
+ },
+ {
+  "date": "2026-10-10",
+  "wallets": 61157.12085058751,
+  "protocols": {
+   "Exponent": 93286.689756496,
+   "Kamino": 22751.828674008,
+   "Squads multisig": 614.549404018,
+   "Stake pool": 84.823441617,
+   "Loopscale": 61.197821162000004,
+   "Sanctum": 25.73238771,
+   "Other programs": 1.441968432
+  }
+ },
+ {
+  "date": "2026-10-11",
+  "wallets": 61182.57017375151,
+  "protocols": {
+   "Exponent": 93281.389352872,
+   "Kamino": 22751.828674008,
+   "Squads multisig": 614.549404018,
+   "Stake pool": 85.541269952,
+   "Loopscale": 61.197821162000004,
+   "Sanctum": 0.980524501,
+   "Other programs": 1.441968432
+  }
+ },
+ {
+  "date": "2026-10-12",
+  "wallets": 61368.549990000494,
+  "protocols": {
+   "Exponent": 93317.647847345,
+   "Kamino": 22751.828674008,
+   "Squads multisig": 614.549404018,
+   "Stake pool": 86.233359692,
+   "Loopscale": 61.197821162000004,
+   "Sanctum": 6.007990565,
+   "Other programs": 1.4429684319999998
+  }
+ },
+ {
+  "date": "2026-10-13",
+  "wallets": 60950.44189569951,
+  "protocols": {
+   "Exponent": 93341.25045027099,
+   "Kamino": 22652.706101205,
+   "Squads multisig": 614.549404018,
+   "Sanctum": 511.371868567,
+   "Stake pool": 86.24582125,
+   "Loopscale": 61.197821162000004,
+   "Other programs": 1.4429825579999997
+  }
+ },
+ {
+  "date": "2026-10-14",
+  "wallets": 60949.905533973506,
+  "protocols": {
+   "Exponent": 93357.64838742498,
+   "Kamino": 22154.197428249,
+   "Squads multisig": 614.549404018,
+   "Sanctum": 517.683702617,
+   "Stake pool": 87.400769084,
+   "Loopscale": 61.197821162000004,
+   "Other programs": 1.4429825579999997,
+   "Jupiter Lend": 0.030000001
+  }
+ },
+ {
+  "date": "2026-10-15",
+  "wallets": 61004.14853547051,
+  "protocols": {
+   "Exponent": 93249.853545937,
+   "Kamino": 21668.997833663,
+   "Squads multisig": 614.549404018,
+   "Sanctum": 583.810520569,
+   "Stake pool": 88.609159578,
+   "Loopscale": 61.197821162000004,
+   "Other programs": 1.4430574559999998,
+   "Jupiter Lend": 0.030000003
+  }
+ },
+ {
+  "date": "2026-10-16",
+  "wallets": 60969.4792248805,
+  "protocols": {
+   "Exponent": 93234.696694415,
+   "Kamino": 21671.355854473,
+   "Squads multisig": 614.549404018,
+   "Stake pool": 89.893084566,
+   "Sanctum": 45.069975894,
+   "Loopscale": 61.197821162000004,
+   "Other programs": 1.4430574559999998,
+   "Jupiter Lend": 0.030000003
+  }
+ },
+ {
+  "date": "2026-10-17",
+  "wallets": 60999.405479535504,
+  "protocols": {
+   "Exponent": 93215.99206575801,
+   "Kamino": 21671.355854473,
+   "Squads multisig": 614.549404018,
+   "Stake pool": 90.617427144,
+   "Sanctum": 40.873695998,
+   "Loopscale": 61.197821162000004,
+   "Other programs": 1.4430574559999998,
+   "Jupiter Lend": 0.030000003
+  }
+ },
+ {
+  "date": "2026-10-18",
+  "wallets": 60942.96156853349,
+  "protocols": {
+   "Exponent": 93246.85934419499,
+   "Kamino": 21671.355854473,
+   "Squads multisig": 614.549404018,
+   "Stake pool": 91.357326259,
+   "Sanctum": 47.371961445,
+   "Loopscale": 61.197821162000004,
+   "Other programs": 1.4430574559999998,
+   "Jupiter Lend": 0.030000003
+  }
+ },
+ {
+  "date": "2026-10-19",
+  "wallets": 60934.25326024551,
+  "protocols": {
+   "Exponent": 93247.87423105001,
+   "Kamino": 21671.355854473,
+   "Squads multisig": 614.549404018,
+   "Stake pool": 92.082986094,
+   "Loopscale": 61.197821162000004,
+   "Sanctum": 18.543781448,
+   "Other programs": 1.4430574559999998,
+   "Jupiter Lend": 0.030000003
+  }
+ },
+ {
+  "date": "2026-10-20",
+  "wallets": 60906.87910610651,
+  "protocols": {
+   "Exponent": 93234.370780947,
+   "Kamino": 21634.200276947002,
+   "Squads multisig": 614.549404018,
+   "Stake pool": 92.790767937,
+   "Sanctum": 77.004259616,
+   "Loopscale": 61.197821162000004,
+   "Other programs": 1.4430574559999998,
+   "Jupiter Lend": 0.030000003
+  }
+ },
+ {
+  "date": "2026-10-21",
+  "wallets": 60890.29806088352,
+  "protocols": {
+   "Exponent": 93227.936278693,
+   "Kamino": 21634.200276947002,
+   "Squads multisig": 614.549404018,
+   "Stake pool": 93.527534343,
+   "Loopscale": 61.197821162000004,
+   "Sanctum": 37.791514166,
+   "Other programs": 1.4430574559999998,
+   "Jupiter Lend": 0.030000003
+  }
+ },
+ {
+  "date": "2026-10-22",
+  "wallets": 60903.6832066665,
+  "protocols": {
+   "Exponent": 93135.012148037,
+   "Kamino": 21634.200276947002,
+   "Squads multisig": 614.549404018,
+   "Sanctum": 111.223965496,
+   "Stake pool": 94.227992126,
+   "Loopscale": 61.197821162000004,
+   "Other programs": 1.4530721699999998,
+   "Jupiter Lend": 0.030000003
+  }
+ },
+ {
+  "date": "2026-10-23",
+  "wallets": 61214.902066304516,
+  "protocols": {
+   "Exponent": 93133.39342853699,
+   "Kamino": 21634.200276947002,
+   "Squads multisig": 614.549404018,
+   "Sanctum": 60.543936508,
+   "Loopscale": 61.197821162000004,
+   "Stake pool": 2.167719476,
+   "Other programs": 1.4530721699999998,
+   "Jupiter Lend": 0.030000003
+  }
+ },
+ {
+  "date": "2026-10-24",
+  "wallets": 61254.105594763525,
+  "protocols": {
+   "Exponent": 92994.35952663499,
+   "Kamino": 21634.200276947002,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 61.197821162000004,
+   "Sanctum": 12.006525896,
+   "Stake pool": 3.005199207,
+   "Other programs": 1.4530721699999998,
+   "Jupiter Lend": 0.030000003
+  }
+ },
+ {
+  "date": "2026-10-25",
+  "wallets": 61251.1521602865,
+  "protocols": {
+   "Exponent": 92989.687877301,
+   "Kamino": 21634.200276947002,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 61.197821162000004,
+   "Sanctum": 12.425204947,
+   "Stake pool": 3.661609358,
+   "Other programs": 1.4541641559999998,
+   "Jupiter Lend": 0.030000003
+  }
+ },
+ {
+  "date": "2026-10-26",
+  "wallets": 61267.9029493385,
+  "protocols": {
+   "Exponent": 92987.357832806,
+   "Kamino": 21634.200276947002,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 61.197821162000004,
+   "Sanctum": 23.002397202,
+   "Stake pool": 2.982904142,
+   "Other programs": 1.4541641559999998,
+   "Jupiter Lend": 0.030000003
+  }
+ },
+ {
+  "date": "2026-10-27",
+  "wallets": 61221.72694375851,
+  "protocols": {
+   "Exponent": 92994.106266672,
+   "Kamino": 21634.200276947002,
+   "Squads multisig": 614.549404018,
+   "Sanctum": 63.910443163,
+   "Loopscale": 61.197821162000004,
+   "Stake pool": 2.990384811,
+   "Other programs": 1.4541641559999998,
+   "Jupiter Lend": 0.030000003
+  }
+ },
+ {
+  "date": "2026-10-28",
+  "wallets": 60933.73493884551,
+  "protocols": {
+   "Exponent": 93438.62736719499,
+   "Kamino": 21634.051118455,
+   "Squads multisig": 614.549404018,
+   "Sanctum": 295.037092254,
+   "Loopscale": 61.197821162000004,
+   "Stake pool": 3.0436249,
+   "Other programs": 1.4562491919999998,
+   "Jupiter Lend": 0.030000003
+  }
+ },
+ {
+  "date": "2026-10-29",
+  "wallets": 60865.61809271552,
+  "protocols": {
+   "Exponent": 93419.85575024401,
+   "Kamino": 21634.051118455,
+   "Squads multisig": 614.549404018,
+   "Sanctum": 87.078675421,
+   "Loopscale": 61.197821162000004,
+   "Stake pool": 3.018303359,
+   "Other programs": 1.4562491919999998,
+   "Jupiter Lend": 0.030000003
+  }
+ },
+ {
+  "date": "2026-10-30",
+  "wallets": 60855.31894860649,
+  "protocols": {
+   "Exponent": 93360.83469342999,
+   "Kamino": 21615.654805375,
+   "Squads multisig": 614.549404018,
+   "Sanctum": 53.743170596,
+   "Loopscale": 61.197821162000004,
+   "Stake pool": 2.985430858,
+   "Other programs": 1.4562491919999998,
+   "Jupiter Lend": 0.030000003
+  }
+ },
+ {
+  "date": "2026-10-31",
+  "wallets": 60911.7086215885,
+  "protocols": {
+   "Exponent": 92940.92886366401,
+   "Kamino": 21627.814951042,
+   "Squads multisig": 614.549404018,
+   "Sanctum": 435.242577214,
+   "Loopscale": 61.197821162000004,
+   "Stake pool": 3.189286102,
+   "Other programs": 1.4562651909999997,
+   "Jupiter Lend": 0.030000003
+  }
+ },
+ {
+  "date": "2026-11-01",
+  "wallets": 61003.975474872525,
+  "protocols": {
+   "Exponent": 91710.057143074,
+   "Kamino": 21615.185582789,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 61.197821162000004,
+   "Stake pool": 3.076221254,
+   "Sanctum": 1.693989812,
+   "Other programs": 1.4562846159999998,
+   "Jupiter Lend": 0.030000003
+  }
+ },
+ {
+  "date": "2026-11-02",
+  "wallets": 64299.6233082205,
+  "protocols": {
+   "Exponent": 82801.66948329101,
+   "Kamino": 24139.136114154,
+   "Sanctum": 3319.490252911,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 61.197821162000004,
+   "Stake pool": 2.955591336,
+   "Other programs": 1.4562846159999998,
+   "Jupiter Lend": 0.030000003
+  }
+ },
+ {
+  "date": "2026-11-03",
+  "wallets": 9846.416371008017,
+  "protocols": {
+   "Jupiter Lend": 93862.248309543,
+   "Kamino": 24152.737945658002,
+   "Exponent": 43455.321024957,
+   "Squads multisig": 614.549404018,
+   "Sanctum": 53.273799649,
+   "Loopscale": 61.197821162000004,
+   "Stake pool": 2.995652104,
+   "Other programs": 1.4672403389999997
+  }
+ },
+ {
+  "date": "2026-11-04",
+  "wallets": 9833.232888789016,
+  "protocols": {
+   "Jupiter Lend": 93938.598309548,
+   "Exponent": 45834.174159801005,
+   "Kamino": 21808.912737674,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 61.197821162000004,
+   "Sanctum": 11.42558632,
+   "Stake pool": 3.027666457,
+   "Other programs": 1.4769175769999998
+  }
+ },
+ {
+  "date": "2026-11-05",
+  "wallets": 10292.834930055016,
+  "protocols": {
+   "Jupiter Lend": 93939.643536684,
+   "Exponent": 45835.270150338,
+   "Kamino": 21810.352914052,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 61.197821162000004,
+   "Stake pool": 2.956434389,
+   "Other programs": 1.470174768,
+   "Sanctum": 0.008357068
+  }
+ },
+ {
+  "date": "2026-11-06",
+  "wallets": 10270.461565353015,
+  "protocols": {
+   "Jupiter Lend": 93939.643536684,
+   "Exponent": 45800.817359343004,
+   "Kamino": 21822.618208642,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 61.197821162000004,
+   "Sanctum": 10,
+   "Stake pool": 2.995463565,
+   "Other programs": 1.470174768
+  }
+ },
+ {
+  "date": "2026-11-07",
+  "wallets": 10257.396305686012,
+  "protocols": {
+   "Jupiter Lend": 93939.643536684,
+   "Exponent": 44750.27331433001,
+   "Kamino": 22625.116141601,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 61.197821162000004,
+   "Sanctum": 6.586705,
+   "Stake pool": 2.984113285,
+   "Other programs": 1.470174768
+  }
+ },
+ {
+  "date": "2026-11-08",
+  "wallets": 10255.08606935401,
+  "protocols": {
+   "Jupiter Lend": 93939.643536684,
+   "Exponent": 44748.326350560994,
+   "Kamino": 23310.663543451,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 61.197821162000004,
+   "Sanctum": 10.936262671,
+   "Stake pool": 3.03639902,
+   "Other programs": 1.470174768
+  }
+ },
+ {
+  "date": "2026-11-09",
+  "wallets": 9684.471220078007,
+  "protocols": {
+   "Jupiter Lend": 94549.789409506,
+   "Kamino": 23726.402014024,
+   "Exponent": 44759.567172603,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 61.197821162000004,
+   "Stake pool": 2.967678921,
+   "Other programs": 1.470198218
+  }
+ },
+ {
+  "date": "2026-11-10",
+  "wallets": 10381.049343366007,
+  "protocols": {
+   "Jupiter Lend": 94560.686976339,
+   "Kamino": 23722.978559900002,
+   "Exponent": 44757.901856617,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 61.197821162000004,
+   "Stake pool": 3.612599742,
+   "Other programs": 1.470198218,
+   "Sanctum": 0.092214802
+  }
+ },
+ {
+  "date": "2026-11-11",
+  "wallets": 10409.19911725801,
+  "protocols": {
+   "Jupiter Lend": 94549.789409508,
+   "Kamino": 23722.978559900002,
+   "Exponent": 44987.622798403,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 61.197821162000004,
+   "Sanctum": 5.699349015,
+   "Stake pool": 2.979836291,
+   "Other programs": 1.470198218
+  }
+ },
+ {
+  "date": "2026-11-12",
+  "wallets": 10415.59589935601,
+  "protocols": {
+   "Jupiter Lend": 94584.954568202,
+   "Kamino": 23722.978559900002,
+   "Exponent": 44989.934600609995,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 61.197821162000004,
+   "Sanctum": 4.807989961,
+   "Stake pool": 3.019926197,
+   "Other programs": 1.470253894
+  }
+ },
+ {
+  "date": "2026-11-13",
+  "wallets": 10330.750809973017,
+  "protocols": {
+   "Jupiter Lend": 94574.809460267,
+   "Kamino": 23722.978559900002,
+   "Exponent": 44990.561059046995,
+   "Squads multisig": 614.549404018,
+   "Sanctum": 99.459215455,
+   "Loopscale": 61.197821162000004,
+   "Stake pool": 3.056247617,
+   "Other programs": 1.470253894
+  }
+ },
+ {
+  "date": "2026-11-14",
+  "wallets": 10332.203796790014,
+  "protocols": {
+   "Jupiter Lend": 94574.809460267,
+   "Kamino": 23719.737188988,
+   "Exponent": 44994.607811571,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 61.197821162000004,
+   "Sanctum": 21.480166853,
+   "Stake pool": 3.086291694,
+   "Other programs": 1.470253894
+  }
+ },
+ {
+  "date": "2026-11-15",
+  "wallets": 10344.131476721011,
+  "protocols": {
+   "Jupiter Lend": 94575.390208391,
+   "Kamino": 23719.737188988,
+   "Exponent": 44996.23786624,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 61.197821162000004,
+   "Stake pool": 2.95496519,
+   "Other programs": 1.470253894
+  }
+ },
+ {
+  "date": "2026-11-16",
+  "wallets": 10284.256954889013,
+  "protocols": {
+   "Jupiter Lend": 94575.390208391,
+   "Kamino": 24232.731428561,
+   "Exponent": 45270.38134710099,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 61.197821162000004,
+   "Stake pool": 3.034394972,
+   "Other programs": 1.470253894,
+   "Sanctum": 0.45139092
+  }
+ },
+ {
+  "date": "2026-11-17",
+  "wallets": 10291.962412089013,
+  "protocols": {
+   "Jupiter Lend": 94575.390208391,
+   "Kamino": 24358.752324297002,
+   "Exponent": 45285.69197609399,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 61.197821162000004,
+   "Stake pool": 3.030968277,
+   "Sanctum": 2.60377087,
+   "Other programs": 1.472416686
+  }
+ },
+ {
+  "date": "2026-11-18",
+  "wallets": 10285.016796930016,
+  "protocols": {
+   "Jupiter Lend": 94575.390208391,
+   "Kamino": 24358.609181535,
+   "Exponent": 45956.881638932,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 61.197821162000004,
+   "Stake pool": 3.026012526,
+   "Other programs": 1.472416686,
+   "Sanctum": 0.024374092
+  }
+ },
+ {
+  "date": "2026-11-19",
+  "wallets": 10283.35214843702,
+  "protocols": {
+   "Jupiter Lend": 94575.390208391,
+   "Kamino": 24358.609181535,
+   "Exponent": 45957.269504056,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 61.197821162000004,
+   "Sanctum": 14.024374092,
+   "Stake pool": 3.006108676,
+   "Other programs": 1.472455408
+  }
+ },
+ {
+  "date": "2026-11-20",
+  "wallets": 10245.54602194202,
+  "protocols": {
+   "Jupiter Lend": 118450.929763292,
+   "Kamino": 24064.432676438,
+   "Exponent": 22082.079727913,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 61.197821162000004,
+   "Sanctum": 21.765873208,
+   "Stake pool": 3.003122203,
+   "Other programs": 1.472455408
+  }
+ },
+ {
+  "date": "2026-11-21",
+  "wallets": 10255.26677330802,
+  "protocols": {
+   "Jupiter Lend": 118450.929763292,
+   "Kamino": 24064.432676438,
+   "Exponent": 22095.739765263,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 61.197821162000004,
+   "Sanctum": 30.98243157,
+   "Stake pool": 2.997433115,
+   "Other programs": 1.483211806
+  }
+ },
+ {
+  "date": "2026-11-22",
+  "wallets": 10242.685847127019,
+  "protocols": {
+   "Jupiter Lend": 118463.575177705,
+   "Kamino": 24064.104663376,
+   "Exponent": 23750.508067839997,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 61.197821162000004,
+   "Stake pool": 2.968287049,
+   "Other programs": 1.483211806
+  }
+ },
+ {
+  "date": "2026-11-23",
+  "wallets": 10262.09374505502,
+  "protocols": {
+   "Jupiter Lend": 118463.575177705,
+   "Kamino": 24009.155271678,
+   "Exponent": 23787.793661518997,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 61.197821162000004,
+   "Stake pool": 3.075058015,
+   "Other programs": 1.520162987,
+   "Sanctum": 0.539706389
+  }
+ },
+ {
+  "date": "2026-11-24",
+  "wallets": 10255.417210852023,
+  "protocols": {
+   "Jupiter Lend": 118463.575177705,
+   "Kamino": 24009.155271678,
+   "Exponent": 23789.057441492,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 61.197821162000004,
+   "Sanctum": 8.237811652,
+   "Stake pool": 3.076133388,
+   "Other programs": 1.520162987
+  }
+ },
+ {
+  "date": "2026-11-25",
+  "wallets": 10281.208161315026,
+  "protocols": {
+   "Jupiter Lend": 118463.575177705,
+   "Kamino": 24009.155271678,
+   "Exponent": 24198.796541314998,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 61.197821162000004,
+   "Sanctum": 11.7,
+   "Stake pool": 3.02156002,
+   "Other programs": 1.520162987
+  }
+ },
+ {
+  "date": "2026-11-26",
+  "wallets": 10397.236169097021,
+  "protocols": {
+   "Jupiter Lend": 118453.575177705,
+   "Kamino": 24009.155271678,
+   "Exponent": 24183.820962618,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 61.197821162000004,
+   "Stake pool": 2.976952472,
+   "Other programs": 1.520162987
+  }
+ },
+ {
+  "date": "2026-11-27",
+  "wallets": 10406.930484337025,
+  "protocols": {
+   "Jupiter Lend": 118453.575177705,
+   "Kamino": 24009.281134083,
+   "Exponent": 24169.49134888,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 61.197821162000004,
+   "Sanctum": 28.007480633,
+   "Stake pool": 3.030647743,
+   "Other programs": 1.520162987
+  }
+ },
+ {
+  "date": "2026-11-28",
+  "wallets": 10340.898904947018,
+  "protocols": {
+   "Jupiter Lend": 118457.575177706,
+   "Kamino": 24008.228876457,
+   "Exponent": 24167.258949093997,
+   "Squads multisig": 614.549404018,
+   "Sanctum": 48.287528038,
+   "Loopscale": 61.197821162000004,
+   "Stake pool": 3.085436364,
+   "Other programs": 1.520162987
+  }
+ },
+ {
+  "date": "2026-11-29",
+  "wallets": 10329.449120101019,
+  "protocols": {
+   "Jupiter Lend": 118457.575177706,
+   "Kamino": 24008.228876457,
+   "Exponent": 24170.39477639,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 61.197821162000004,
+   "Sanctum": 11.354479575,
+   "Stake pool": 3.028086716,
+   "Other programs": 1.520162987
+  }
+ },
+ {
+  "date": "2026-11-30",
+  "wallets": 10343.85336608602,
+  "protocols": {
+   "Jupiter Lend": 118457.575177706,
+   "Kamino": 24008.228876457,
+   "Exponent": 24245.2849822,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 61.197821162000004,
+   "Stake pool": 3.022260095,
+   "Other programs": 1.520162987,
+   "Sanctum": 0.54
+  }
+ },
+ {
+  "date": "2026-12-01",
+  "wallets": 10310.729672337015,
+  "protocols": {
+   "Jupiter Lend": 118457.575177706,
+   "Kamino": 24008.228876457,
+   "Exponent": 24248.031437626,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 61.197821162000004,
+   "Sanctum": 31.869193507,
+   "Stake pool": 3.023228515,
+   "Other programs": 1.520162987
+  }
+ },
+ {
+  "date": "2026-12-02",
+  "wallets": 10307.056381287013,
+  "protocols": {
+   "Jupiter Lend": 118457.575177706,
+   "Kamino": 24008.228876457,
+   "Exponent": 24232.261840076,
+   "Squads multisig": 614.549404018,
+   "Sanctum": 46.813389511,
+   "Loopscale": 61.197821162000004,
+   "Stake pool": 3.030425617,
+   "Other programs": 1.520162987
+  }
+ },
+ {
+  "date": "2026-12-03",
+  "wallets": 10318.817675376014,
+  "protocols": {
+   "Jupiter Lend": 118457.575177706,
+   "Kamino": 24008.228876457,
+   "Exponent": 24216.633551048002,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 61.197821162000004,
+   "Sanctum": 10.155247723,
+   "Stake pool": 3.010149734,
+   "Other programs": 1.520162987
+  }
+ },
+ {
+  "date": "2026-12-04",
+  "wallets": 9556.25261584201,
+  "protocols": {
+   "Jupiter Lend": 118457.406462929,
+   "Kamino": 24086.33697823,
+   "Exponent": 24164.495956463998,
+   "Sanctum": 801.301407852,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 61.197821162000004,
+   "Stake pool": 3.03595137,
+   "Other programs": 1.520162987
+  }
+ },
+ {
+  "date": "2026-12-05",
+  "wallets": 9606.827798322012,
+  "protocols": {
+   "Jupiter Lend": 118469.122246728,
+   "Kamino": 23976.132566478,
+   "Exponent": 24177.101279437004,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 61.197821162000004,
+   "Sanctum": 16.048353632,
+   "Stake pool": 3.010484584,
+   "Other programs": 1.5479928399999998
+  }
+ },
+ {
+  "date": "2026-12-06",
+  "wallets": 9750.851724437016,
+  "protocols": {
+   "Jupiter Lend": 118469.122246728,
+   "Kamino": 23770.01895284,
+   "Exponent": 23535.921101320004,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 615.7899463890001,
+   "Sanctum": 175.245016787,
+   "Stake pool": 3.044629338,
+   "Other programs": 1.5613365719999996
+  }
+ },
+ {
+  "date": "2026-12-07",
+  "wallets": 9655.479922952012,
+  "protocols": {
+   "Jupiter Lend": 118469.122246728,
+   "Kamino": 23770.01895284,
+   "Exponent": 23533.391360435002,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 615.7899463890001,
+   "Sanctum": 78.718458512,
+   "Stake pool": 3.989819906,
+   "Other programs": 1.5613365719999996
+  }
+ },
+ {
+  "date": "2026-12-08",
+  "wallets": 10414.431310544012,
+  "protocols": {
+   "Jupiter Lend": 118469.122246728,
+   "Kamino": 23770.01895284,
+   "Exponent": 23527.714510839,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 615.7899463890001,
+   "Sanctum": 94.060458068,
+   "Stake pool": 3.079789379,
+   "Other programs": 1.5613365719999996
+  }
+ },
+ {
+  "date": "2026-12-09",
+  "wallets": 10410.281295647015,
+  "protocols": {
+   "Jupiter Lend": 118469.122246728,
+   "Kamino": 23770.01895284,
+   "Exponent": 23525.760666102997,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 615.7899463890001,
+   "Sanctum": 76.665161768,
+   "Stake pool": 3.042302579,
+   "Other programs": 1.5613365719999996
+  }
+ },
+ {
+  "date": "2026-12-10",
+  "wallets": 10557.279244365018,
+  "protocols": {
+   "Jupiter Lend": 118469.122246728,
+   "Kamino": 23770.01895284,
+   "Exponent": 23490.088009616997,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 615.7899463890001,
+   "Sanctum": 9.88384646,
+   "Stake pool": 3.206418367,
+   "Other programs": 1.5663842159999997
+  }
+ },
+ {
+  "date": "2026-12-11",
+  "wallets": 10731.646065314015,
+  "protocols": {
+   "Jupiter Lend": 118469.122246728,
+   "Kamino": 23658.436040654,
+   "Exponent": 23438.044954527002,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 572.8899463890001,
+   "Sanctum": 4.416189442,
+   "Stake pool": 3.056845424,
+   "Other programs": 1.5663842159999997
+  }
+ },
+ {
+  "date": "2026-12-12",
+  "wallets": 8246.110540955027,
+  "protocols": {
+   "Jupiter Lend": 118469.122246728,
+   "Kamino": 23658.436040654,
+   "Exponent": 23437.422616930002,
+   "Sanctum": 2506.236665681,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 572.8899463890001,
+   "Stake pool": 3.250697804,
+   "Other programs": 1.5663842159999997
+  }
+ },
+ {
+  "date": "2026-12-13",
+  "wallets": 8214.928341726036,
+  "protocols": {
+   "Jupiter Lend": 118469.122246728,
+   "Kamino": 23658.436040654,
+   "Exponent": 23420.388288421,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 572.8899463890001,
+   "Sanctum": 19.734185274,
+   "Stake pool": 3.044930531,
+   "Other programs": 1.5663859979999997
+  }
+ },
+ {
+  "date": "2026-12-14",
+  "wallets": 8224.611307095029,
+  "protocols": {
+   "Jupiter Lend": 118469.122246728,
+   "Kamino": 23658.436040654,
+   "Exponent": 23442.026918572,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 551.554915731,
+   "Stake pool": 2.996736225,
+   "Other programs": 1.5663859979999997
+  }
+ },
+ {
+  "date": "2026-12-15",
+  "wallets": 7946.235003553036,
+  "protocols": {
+   "Jupiter Lend": 118475.590260234,
+   "Kamino": 23658.436040654,
+   "Exponent": 23412.593503714004,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 551.554915731,
+   "Stake pool": 3.00382183,
+   "Other programs": 1.5663859979999997
+  }
+ },
+ {
+  "date": "2026-12-16",
+  "wallets": 7570.573144474037,
+  "protocols": {
+   "Jupiter Lend": 130975.590260234,
+   "Exponent": 23404.80187994,
+   "Kamino": 11078.684129348001,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 485.124915731,
+   "Sanctum": 52.087657325,
+   "Stake pool": 3.211428091,
+   "Other programs": 0.908226563
+  }
+ },
+ {
+  "date": "2026-12-17",
+  "wallets": 7506.081731210036,
+  "protocols": {
+   "Jupiter Lend": 130975.590260234,
+   "Exponent": 23470.195336239005,
+   "Kamino": 11078.684129348001,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 485.124915731,
+   "Stake pool": 2.998485417,
+   "Other programs": 0.908226563
+  }
+ },
+ {
+  "date": "2026-12-18",
+  "wallets": 7492.478813702035,
+  "protocols": {
+   "Jupiter Lend": 148754.55145313,
+   "Exponent": 11821.513849149,
+   "Kamino": 4943.959998243,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 485.124915731,
+   "Sanctum": 32,
+   "Stake pool": 3.051793726,
+   "Other programs": 0.908226563
+  }
+ },
+ {
+  "date": "2026-12-19",
+  "wallets": 7467.321183787034,
+  "protocols": {
+   "Jupiter Lend": 148754.55145313,
+   "Exponent": 11820.557819692998,
+   "Kamino": 4943.959998243,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 485.124915731,
+   "Sanctum": 12.56632976,
+   "Stake pool": 3.022856265,
+   "Other programs": 0.908226563
+  }
+ },
+ {
+  "date": "2026-12-20",
+  "wallets": 7453.696728719035,
+  "protocols": {
+   "Jupiter Lend": 148754.55145313,
+   "Exponent": 11820.209493593999,
+   "Kamino": 4943.959998243,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 485.124915731,
+   "Stake pool": 3.013688741,
+   "Other programs": 0.908226563
+  }
+ },
+ {
+  "date": "2026-12-21",
+  "wallets": 7451.568355856036,
+  "protocols": {
+   "Jupiter Lend": 148754.55145313,
+   "Exponent": 11819.655591136,
+   "Kamino": 4943.959998243,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 485.124915731,
+   "Sanctum": 3.163655471,
+   "Stake pool": 3.065001746,
+   "Other programs": 0.908226563
+  }
+ },
+ {
+  "date": "2026-12-22",
+  "wallets": 7475.9404371880355,
+  "protocols": {
+   "Jupiter Lend": 148754.55145313,
+   "Exponent": 11820.853156796999,
+   "Kamino": 4943.959428460001,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 485.124915731,
+   "Stake pool": 3.032006849,
+   "Other programs": 0.908226563
+  }
+ },
+ {
+  "date": "2026-12-23",
+  "wallets": 7463.425996962035,
+  "protocols": {
+   "Jupiter Lend": 148754.55145313,
+   "Exponent": 11819.067712880998,
+   "Kamino": 4943.959428460001,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 485.124915731,
+   "Sanctum": 18.851853985,
+   "Stake pool": 3.038023662,
+   "Other programs": 0.908226563
+  }
+ }
+]

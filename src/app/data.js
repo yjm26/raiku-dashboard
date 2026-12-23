@@ -64,10 +64,19 @@ export function formatCompact(value, maximumFractionDigits = 1) {
  * Points leaderboard: current holders plus wallets that sold out (they keep their points), by points.
  */
 export function leaderboardRows(realRows = [], formerHolders = []) {
-  const former = formerHolders.map((row) => ({ owner: row.owner, amount: 0, daysHeld: row.daysHeld, score: row.points, isPda: false, firstMs: row.firstMs, exitMs: row.exitMs }));
+  const former = formerHolders.map((row) => ({ owner: row.owner, amount: 0, daysHeld: row.daysHeld, score: row.points, isPda: false, firstMs: row.firstMs, exitMs: row.exitMs, ...(row.lent ? { lent: row.lent } : {}) }));
   return [...realRows, ...former]
     .sort((a, b) => b.score - a.score || a.owner.localeCompare(b.owner))
     .map((row, index) => ({ ...row, rank: index + 1 }));
+}
+
+/**
+ * Change between the two latest daily records. A day where the figure couldn't be read is skipped, so
+ * an outage never shows up as a fall to zero.
+ */
+export function dailyChange(history, key) {
+  const read = history.filter((day) => Number(day?.[key]) > 0);
+  return read.length < 2 ? null : Number(read.at(-1)[key]) - Number(read.at(-2)[key]);
 }
 
 /**
@@ -137,7 +146,9 @@ export function normalizeSnapshot(raw) {
     newHolders: cloneArray(raw.newHolders),
     history: cloneArray(raw.history),
     realRows: cloneArray(raw.realRows),
-    allRows: cloneArray(raw.allRows && raw.allRows.length ? raw.allRows : raw.realRows),
+    protocolHistory: cloneArray(raw.protocolHistory),
+    // Every owner, largest balance first. The snapshot stores programs apart so wallets aren't sent twice.
+    allRows: [...cloneArray(raw.realRows), ...cloneArray(raw.programRows)].sort((a, b) => b.amount - a.amount),
     coverage: {
       ...coverage,
       found: coverage.found ?? 0,
@@ -147,9 +158,8 @@ export function normalizeSnapshot(raw) {
 }
 
 /**
- * Load the dashboard snapshot from the static file shipped with the build.
- * Data is refreshed daily by GitHub Actions (07:15 WIB) which commits new
- * data + triggers Vercel redeploy — no client-side network dependency.
+ * Load the dashboard snapshot from the static file shipped with the build. The data job rewrites it
+ * and redeploys the site; nothing here depends on another server.
  */
 export async function loadDashboardSnapshot() {
   const response = await fetch('/data/dashboard.json');

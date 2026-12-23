@@ -16,20 +16,18 @@
   --accent-soft: #d8dbd1;
   --on-accent: #efeee9;
   --accent-line: #223d0e;
+  /* paper mixes for text and marks on an ink plate */
+  --on-ink-40: #798769;
+  --on-ink-62: #a3aa97;
+  --on-ink-78: #c2c5b8;
   --focus: #223d0e;
   /* charts */
   --chart-line: #223d0e;
-  --chart-fill: #223d0e;
-  --chart-fill-top: 0.14;
   --chart-grid: #d8dbd1;
   --chart-tick: #566b48;
-  --seg-pool: #223d0e;
-  --seg-jupiter: #223d0e;
-  --seg-exponent: #3f5c28;
-  --seg-kamino: #5f7949;
-  --seg-other: #7a9068;
-  --seg-wallet: #9aa98d;
-  --seg-rest: #c6ccc0;
+  /* supply groups: solid ink, two halftones, a flat tone and an empty slot */
+  --dot: #566b48;
+  --tone-other: #a8b29e;
   --flow-in: #223d0e;
   --flow-out: #8b3d2c;
   --skeleton: #dddfd6;

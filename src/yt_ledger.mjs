@@ -1,5 +1,8 @@
 // YT-rkuSOL on Exponent: each wallet's staked YT over time. Every deposit and withdraw event from
 // Exponent's program carries the position's balance afterwards, so the history can be checked step by step.
+import fs from 'node:fs';
+import path from 'node:path';
+import { DATA } from './paths.mjs';
 import { decodeBase58, encodeBase58 } from './solana_address.mjs';
 
 export const EXPONENT_CORE = 'ExponentnaRg3CQbW6dqQNZKXp7gtZ9DGMp1cwC4HAS7';
@@ -48,6 +51,11 @@ export function ytEventsOf(tx, { vault, escrow }) {
   const amount = (list) => BigInt((list || []).find((b) => b.accountIndex === index)?.uiTokenAmount.amount ?? '0');
   const escrowDelta = index < 0 ? 0n : amount(tx.meta.postTokenBalances) - amount(tx.meta.preTokenBalances);
   return { events, escrowDelta, eventDelta };
+}
+
+// Every tracked market's ledger file (data/yt_ledger.json, data/yt_ledger_*.json).
+export function ytLedgerFiles(dir = DATA) {
+  return fs.readdirSync(dir).filter((name) => /^yt_ledger(_.+)?\.json$/.test(name)).sort().map((name) => path.join(dir, name));
 }
 
 // `vaultPosition` is the vault's own position for unstaked YT: it moves without events and belongs to no one.

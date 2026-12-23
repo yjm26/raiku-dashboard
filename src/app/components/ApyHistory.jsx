@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import SectionHeader from './SectionHeader.jsx';
 import TrendChart from './TrendChart.jsx';
-import { EmptyChart } from './ChartCard.jsx';
+import { EmptyChart } from './GrowthCharts.jsx';
+import Switch from './Switch.jsx';
 import { apySeries, formatCompact, formatNumber, historySeries } from '../data.js';
 
 const pct = (value) => `${formatNumber(value, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
@@ -52,73 +53,23 @@ export default function ApyHistory({ history = [] }) {
       ];
 
   return (
-    <section id="history" className="mt-20 sm:mt-24" aria-labelledby="apy-history-title">
-      <SectionHeader
-        id="apy-history-title"
-        title={available.length > 1 ? 'History' : 'APY history'}
-        aside="Daily snapshots"
-      />
-      <div className="panel p-4 sm:p-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <dl className="m-0 flex flex-wrap gap-x-10 gap-y-3">
-            {figures.map(([label, value]) => (
-              <div key={label}>
-                <dt className="label">{label}</dt>
-                <dd className="m-0 mt-2 text-[24px] font-medium tabular-nums tracking-[-0.02em] text-ink">{value}</dd>
-              </div>
-            ))}
-          </dl>
-          <div className="flex flex-wrap items-center gap-2">
-            {available.length > 1 ? (
-              <div className="inline-flex border border-rule-strong" role="tablist" aria-label="Historical metric">
-                {available.map((m) => (
-                  <button
-                    key={m.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={metric.id === m.id}
-                    onClick={() => setMetricId(m.id)}
-                    className={`px-3 py-1.5 text-[12px] font-medium transition-colors ${metric.id === m.id ? 'bg-accent text-on-accent' : 'text-muted hover:text-ink'}`}
-                  >
-                    {m.label}
-                  </button>
-                ))}
-              </div>
-            ) : null}
-            {fullData.length > 30 ? (
-              <div className="inline-flex border border-rule-strong" role="group" aria-label="History range">
-                {RANGES.map(([val, label]) => (
-                  <button
-                    key={label}
-                    type="button"
-                    aria-pressed={days === val}
-                    onClick={() => setDays(val)}
-                    className={`px-2.5 py-1.5 font-mono text-[11px] transition-colors ${days === val ? 'bg-accent text-on-accent' : 'text-muted hover:text-ink'}`}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-            ) : null}
-          </div>
-        </div>
-        <div className="mt-5">
-          {data.length > 1 ? (
-            <TrendChart
-              data={data}
-              dataKey="value"
-              unit={metric.unit}
-              gradientId={`raiku-history-${metric.id}`}
-              variant={metric.variant}
-              format={metric.format}
-              tickFormat={metric.tickFormat}
-              domain={metric.domain}
-            />
-          ) : (
-            <EmptyChart />
-          )}
+    <section id="history" className="section" aria-labelledby="apy-history-title">
+      <SectionHeader id="apy-history-title" title="Yield over time." aside="APY as reported each day, with TVL, supply and the rkuSOL rate." />
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
+        <dl className="m-0 flex flex-wrap gap-x-10 gap-y-3">
+          {figures.map(([label, value]) => <div key={label}>
+            <dt className="label">{label}</dt>
+            <dd className="m-0 mt-2 text-[28px] font-medium leading-none tabular-nums tracking-[-0.026em] text-ink">{value}</dd>
+          </div>)}
+        </dl>
+        <div className="flex flex-wrap items-center gap-2">
+          {available.length > 1 ? <div className="switch" role="tablist" aria-label="Historical metric">
+            {available.map((m) => <button key={m.id} type="button" role="tab" aria-selected={metric.id === m.id} onClick={() => setMetricId(m.id)}>{m.label}</button>)}
+          </div> : null}
+          {fullData.length > 30 ? <Switch label="History range" value={days} onChange={setDays} options={RANGES} /> : null}
         </div>
       </div>
+      {data.length > 1 ? <TrendChart data={data} dataKey="value" unit={metric.unit} variant={metric.variant} format={metric.format} tickFormat={metric.tickFormat} domain={metric.domain} height={300} /> : <EmptyChart />}
     </section>
   );
 }

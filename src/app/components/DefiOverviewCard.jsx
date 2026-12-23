@@ -1,15 +1,16 @@
 import ExternalLink from './ExternalLink.jsx';
 import SectionHeader from './SectionHeader.jsx';
 import Tooltip from './Tooltip.jsx';
-import { formatCompact, formatNumber } from '../data.js';
+import { formatAddress, formatCompact, formatNumber } from '../data.js';
 
 const whole = (v) => formatNumber(v, { maximumFractionDigits: 0 });
 const pct = (v, digits = 1) => `${formatNumber(v, { minimumFractionDigits: digits, maximumFractionDigits: digits })}%`;
+const fixed = (v, digits) => formatNumber(v, { minimumFractionDigits: digits, maximumFractionDigits: digits });
+const some = (value, format) => (value == null || !Number.isFinite(Number(value)) ? null : format(Number(value)));
 
 function formatSpread(bps) {
-  if (bps == null || !Number.isFinite(bps)) return '—';
-  const sign = bps > 0.05 ? '+' : bps < -0.05 ? '−' : '';
-  return `${sign}${formatNumber(Math.abs(bps), { minimumFractionDigits: 0, maximumFractionDigits: 0 })} bps`;
+  const sign = bps > 0.5 ? '+' : bps < -0.5 ? '−' : '';
+  return `${sign}${fixed(Math.abs(bps), 0)} bps`;
 }
 
 function shortDateUtc(ms) {
@@ -19,150 +20,91 @@ function shortDateUtc(ms) {
 
 function daysLeft(ms) {
   if (!ms || !Number.isFinite(ms)) return null;
-  const diff = (ms - Date.now()) / 86_400_000;
-  if (diff <= 0) return 'Matured';
-  return `${Math.ceil(diff)}d left`;
+  const days = Math.ceil((ms - Date.now()) / 86_400_000);
+  if (days <= 0) return 'matured';
+  return days === 1 ? '1 day left' : `${days} days left`;
 }
 
-function StatStrip({ items, cols = 'grid-cols-2 lg:grid-cols-4' }) {
-  return (
-    <dl className={`m-0 grid ${cols} gap-px border-t border-rule bg-rule`}>
-      {items.map(({ label, value, sub, hint }) => (
-        <div key={label} className="min-w-0 bg-surface px-4 py-4 sm:px-5">
+// One market: what it is on the left, its figures on the right.
+function MarketRow({ id, title, description, note, link, items }) {
+  return <article className="grid gap-x-12 gap-y-7 border-b border-rule py-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:py-10" aria-labelledby={id}>
+    <div className="min-w-0">
+      <h3 id={id} className="h3">{title}</h3>
+      <p className="m-0 mt-2 max-w-[420px] text-[15px] leading-[1.55] text-muted">{description}</p>
+      {link ? <p className="m-0 mt-4 text-[15px] font-medium"><ExternalLink href={link.href} className="text-ink underline decoration-[var(--tick)] underline-offset-4 hover:decoration-[var(--ink)]">{link.label}</ExternalLink></p> : null}
+    </div>
+    <div className="min-w-0">
+      <dl className={`m-0 grid grid-cols-2 gap-x-6 gap-y-7 ${items.length > 3 ? 'sm:grid-cols-4' : 'sm:grid-cols-3'}`}>
+        {items.map(({ label, value, sub, hint }) => <div key={label} className="min-w-0">
           <dt className="label">{hint ? <Tooltip label={label} hint={hint} placement="bottom" /> : label}</dt>
-          <dd className="m-0 mt-1.5 truncate text-[20px] font-medium tabular-nums tracking-[-0.014em] text-ink">{value}</dd>
-          {sub ? <dd className="m-0 mt-0.5 truncate text-[12px] tabular-nums text-muted">{sub}</dd> : null}
-        </div>
-      ))}
-    </dl>
-  );
+          <dd className="m-0 mt-2 text-[24px] font-medium leading-tight tabular-nums tracking-[-0.02em] text-ink">{value ?? '—'}</dd>
+          {sub ? <dd className="m-0 mt-1 text-[13px] leading-[1.45] tabular-nums text-muted">{sub}</dd> : null}
+        </div>)}
+      </dl>
+      {note ? <p className="m-0 mt-7 border-t border-rule pt-4 text-[14px] leading-[1.55] text-muted">{note}</p> : null}
+    </div>
+  </article>;
+}
+
+function LendNote({ lend, vault }) {
+  const top = lend?.wallets?.[0];
+  if (!top || !lend.total) return null;
+  const part = top.amount / lend.total * 100;
+  if (part < 50) return null;
+  const drop = vault.ltvPct && vault.liquidationThresholdPct ? 100 - vault.ltvPct / vault.liquidationThresholdPct * 100 : null;
+  return <>
+    One wallet, <ExternalLink href={`https://solscan.io/account/${top.owner}`} icon={false} className="font-mono text-[13px] text-ink underline-offset-4 hover:underline">{formatAddress(top.owner, 4, 4)}</ExternalLink>, deposited {pct(part)} of the collateral.
+    {drop > 0 ? ` At the average loan, rkuSOL would have to fall about ${fixed(drop, 0)}% against ${vault.borrowSymbol} before liquidation starts.` : ''}
+  </>;
 }
 
 export default function DefiOverviewCard({ snapshot }) {
   const defi = snapshot?.defi;
   if (!defi) return null;
-
   const vault = defi.jupiterLend;
-  const exp = (defi.exponentMarkets || []).find((m) => m.status === 'active') || (defi.exponentMarkets || [])[0] || null;
+  const markets = defi.exponentMarkets || [];
+  const active = markets.filter((m) => m.status === 'active');
+  const exponent = active.length ? active : markets.slice(0, 1);
   const market = defi.market && (defi.market.rkuSolUsd != null || defi.market.marketRateSol != null) ? defi.market : null;
+  if (!vault && !exponent.length && !market) return null;
 
-  if (!vault && !exp && !market) return null;
-
-  const jupItems = vault ? [
-    {
-      label: 'Collateral',
-      value: `${whole(vault.collateralAmount)} rkuSOL`,
-      sub: vault.collateralUsd != null ? `≈ $${formatCompact(vault.collateralUsd, 2)}` : null,
-    },
-    {
-      label: 'Borrowed',
-      value: vault.borrowAmount != null ? `$${formatCompact(vault.borrowAmount, 2)} ${vault.borrowSymbol}` : '—',
-      sub: vault.ltvPct != null ? `${pct(vault.ltvPct)} avg LTV` : null,
-    },
-    {
-      label: 'Borrow APR',
-      value: vault.borrowAprPct != null ? pct(vault.borrowAprPct, 2) : '—',
-      sub: vault.totalPositions != null ? `${whole(vault.totalPositions)} positions` : null,
-    },
-    {
-      label: 'Borrow limit',
-      value: vault.borrowLimitUtilPct != null ? `${pct(vault.borrowLimitUtilPct)} used` : '—',
-      sub: [
-        vault.borrowableAmount != null ? `$${formatCompact(vault.borrowableAmount, 2)} left` : null,
-        vault.collateralFactorPct != null && vault.liquidationThresholdPct != null ? `${whole(vault.collateralFactorPct)}% / ${whole(vault.liquidationThresholdPct)}% LTV` : null,
-      ].filter(Boolean).join(' · ') || null,
-    },
-  ] : null;
-
-  const expItems = exp ? [
-    {
-      label: 'Fixed APY',
-      value: exp.impliedApyPct != null ? pct(exp.impliedApyPct, 2) : '—',
-      sub: exp.underlyingApyPct != null ? `vs ${pct(exp.underlyingApyPct, 2)} base` : null,
-    },
-    {
-      label: 'PT / YT price',
-      value: exp.ptPrice != null && exp.ytPrice != null
-        ? `${formatNumber(exp.ptPrice, { minimumFractionDigits: 4, maximumFractionDigits: 4 })} / ${formatNumber(exp.ytPrice, { minimumFractionDigits: 4, maximumFractionDigits: 4 })}`
-        : '—',
-      sub: exp.yieldExposure != null ? `${formatNumber(exp.yieldExposure, { maximumFractionDigits: 0 })}× YT leverage` : null,
-    },
-    {
-      label: 'Active supply',
-      value: exp.totalMarketSize != null ? `${whole(exp.totalMarketSize)} rkuSOL` : '—',
-      sub: daysLeft(exp.maturityMs),
-    },
-  ] : null;
-
-  const dexItems = market ? [
-    {
-      label: 'Price',
-      value: market.rkuSolUsd != null ? `$${formatNumber(market.rkuSolUsd)}` : '—',
-      sub: market.priceChange24hPct != null
-        ? `${market.priceChange24hPct >= 0 ? '+' : '−'}${formatNumber(Math.abs(market.priceChange24hPct), { maximumFractionDigits: 2 })}% 24h`
-        : null,
-    },
-    {
-      label: 'vs pool NAV',
-      value: formatSpread(market.pegSpreadBps),
-      sub: market.marketRateSol != null ? `${formatNumber(market.marketRateSol, { minimumFractionDigits: 4, maximumFractionDigits: 4 })} SOL` : null,
-      hint: 'Implied DEX rate (rkuSOL ÷ SOL) compared against the stake pool NAV rate.',
-    },
-    {
-      label: '24h volume',
-      value: market.volume24hUsd != null ? `$${formatCompact(market.volume24hUsd, 2)}` : '—',
-      sub: market.traders24h != null ? `${whole(market.traders24h)} traders` : null,
-    },
-  ] : null;
-
-  return (
-    <section id="markets" className="mt-20 sm:mt-24" aria-labelledby="markets-title">
-      <SectionHeader id="markets-title" title="Markets" />
-      <div className="flex flex-col gap-4">
-        {jupItems ? (
-          <article className="panel min-w-0">
-            <header className="flex flex-wrap items-baseline justify-between gap-2 px-4 py-3.5 sm:px-5">
-              <h3 className="m-0 text-[16px] font-medium tracking-[-0.012em] text-ink">
-                Jupiter Lend · {vault.collateralSymbol}/{vault.borrowSymbol}
-              </h3>
-              {vault.address ? (
-                <ExternalLink href={`https://solscan.io/account/${vault.address}`} className="label underline-offset-4 hover:underline">
-                  Vault #{vault.id}
-                </ExternalLink>
-              ) : null}
-            </header>
-            <StatStrip items={jupItems} />
-          </article>
-        ) : null}
-
-        {(expItems || dexItems) ? (
-          <div className={`grid gap-4 ${expItems && dexItems ? 'lg:grid-cols-2' : ''}`}>
-            {expItems ? (
-              <article className="panel min-w-0">
-                <header className="flex flex-wrap items-baseline justify-between gap-2 px-4 py-3.5 sm:px-5">
-                  <h3 className="m-0 text-[16px] font-medium tracking-[-0.012em] text-ink">
-                    Exponent · {shortDateUtc(exp.maturityMs)}
-                  </h3>
-                  <span className="label">
-                    {exp.ytMultiplier ? `${exp.ytMultiplier}× YT` : ''}{exp.ytMultiplier && exp.lpMultiplier ? ' · ' : ''}{exp.lpMultiplier ? `${exp.lpMultiplier}× LP` : ''}
-                  </span>
-                </header>
-                <StatStrip items={expItems} cols="grid-cols-1 sm:grid-cols-3" />
-              </article>
-            ) : null}
-
-            {dexItems ? (
-              <article className="panel min-w-0">
-                <header className="flex flex-wrap items-baseline justify-between gap-2 px-4 py-3.5 sm:px-5">
-                  <h3 className="m-0 text-[16px] font-medium tracking-[-0.012em] text-ink">DEX</h3>
-                  <span className="label">Jupiter</span>
-                </header>
-                <StatStrip items={dexItems} cols="grid-cols-1 sm:grid-cols-3" />
-              </article>
-            ) : null}
-          </div>
-        ) : null}
-      </div>
-    </section>
-  );
+  return <section id="markets" className="section" aria-labelledby="markets-title">
+    <SectionHeader id="markets-title" title="Markets for rkuSOL." aside="Lending, fixed yield and trading, read from each protocol's public data." />
+    <div className="rule-top">
+      {vault ? <MarketRow
+        id="lend-title"
+        title={`Jupiter Lend · ${vault.collateralSymbol}/${vault.borrowSymbol}`}
+        description={`rkuSOL deposited as collateral to borrow ${vault.borrowSymbol}, while the stake keeps earning.`}
+        link={vault.address ? { href: `https://solscan.io/account/${vault.address}`, label: `Vault #${vault.id}` } : null}
+        note={snapshot.lend ? <LendNote lend={snapshot.lend} vault={vault} /> : null}
+        items={[
+          { label: 'Collateral', value: some(vault.collateralAmount, whole), sub: ['rkuSOL', some(vault.collateralUsd, (v) => `≈ $${formatCompact(v, 2)}`)].filter(Boolean).join(' · ') },
+          { label: 'Borrowed', value: some(vault.borrowAmount, (v) => `$${formatCompact(v, 2)}`), sub: some(vault.borrowableAmount, (v) => `$${formatCompact(v, 2)} left to borrow`) },
+          { label: 'Average loan', value: some(vault.ltvPct, (v) => pct(v)), sub: some(vault.liquidationThresholdPct, (v) => `of collateral, liquidated at ${whole(v)}%`), hint: `Total borrowed divided by the value of all collateral. A new loan can go up to ${some(vault.collateralFactorPct, whole) ?? '—'}%.` },
+          { label: 'Borrow APR', value: some(vault.borrowAprPct, (v) => pct(v, 2)), sub: some(vault.totalPositions, (v) => `${whole(v)} positions`) },
+        ]}
+      /> : null}
+      {exponent.map((exp) => <MarketRow
+        key={exp.vaultAddress}
+        id={`exponent-${exp.vaultAddress}`}
+        title={`Exponent · ${shortDateUtc(exp.maturityMs)}`}
+        description="PT-rkuSOL locks a fixed yield until that date. YT-rkuSOL takes the variable yield instead."
+        items={[
+          { label: 'Fixed APY', value: some(exp.impliedApyPct, (v) => pct(v, 2)), sub: some(exp.underlyingApyPct, (v) => `rkuSOL pays ${pct(v, 2)}`) },
+          { label: 'PT price', value: some(exp.ptPrice, (v) => fixed(v, 4)), sub: some(exp.ytPrice, (v) => `YT ${fixed(v, 4)}`), hint: 'In rkuSOL value: PT and YT together are worth 1.' },
+          { label: 'In the market', value: some(exp.totalMarketSize, whole), sub: ['rkuSOL', daysLeft(exp.maturityMs)].filter(Boolean).join(' · ') },
+        ]}
+      />)}
+      {market ? <MarketRow
+        id="dex-title"
+        title="Trading on Jupiter"
+        description="What rkuSOL sells for right now, next to what the stake pool says it is worth."
+        items={[
+          { label: 'Price', value: some(market.rkuSolUsd, (v) => `$${fixed(v, 2)}`), sub: some(market.marketRateSol, (v) => `${fixed(v, 4)} SOL`) },
+          { label: 'Against the pool rate', value: some(market.pegSpreadBps, formatSpread), sub: some(market.poolRateSol, (v) => `pool rate ${fixed(v, 4)} SOL`), hint: `From a live Jupiter quote for selling ${some(market.quoteSize, whole) ?? 'a small amount of'} rkuSOL, compared with the stake pool's own rate. 100 bps is 1%.` },
+          { label: '24h volume', value: some(market.volume24hUsd, (v) => `$${formatCompact(v, 2)}`), sub: some(market.traders24h, (v) => `${whole(v)} traders`) },
+        ]}
+      /> : null}
+    </div>
+  </section>;
 }

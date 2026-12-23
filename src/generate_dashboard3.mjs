@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { buildSnapshot } from './build_snapshot.mjs';
 import { OUT_SNAPSHOT, p } from './paths.mjs';
+import { ytLedgerFiles } from './yt_ledger.mjs';
 
 const holdersData = JSON.parse(fs.readFileSync(p('holders_full.json'), 'utf8'));
 const firstSeenData = JSON.parse(fs.readFileSync(p('firstseen.json'), 'utf8'));
@@ -25,14 +26,11 @@ try {
   // No ledger yet: points fall back to the balance × days estimate.
 }
 
-const ytLedgers = [];
-for (const name of ['yt_ledger.json', 'yt_ledger_jan27.json']) {
-  try {
-    ytLedgers.push(JSON.parse(fs.readFileSync(p(name), 'utf8')));
-  } catch {
-    // Missing YT ledger files are optional.
-  }
-}
+const ytLedgers = ytLedgerFiles().map((file) => JSON.parse(fs.readFileSync(file, 'utf8')));
+
+const optional = (name, fallback) => {
+  try { return JSON.parse(fs.readFileSync(p(name), 'utf8')); } catch { return fallback; }
+};
 
 // Points and days held as of the moment the balances were read.
 const snapshot = buildSnapshot({
@@ -42,9 +40,13 @@ const snapshot = buildSnapshot({
   history,
   ledger,
   ytLedgers: ytLedgers.length ? ytLedgers : null,
+  lendLedger: optional('lend_ledger.json', null),
+  protocolHistory: optional('protocol_history.json', []),
   now: holdersData.fetchedAt || Date.now(),
 });
-const output = `${JSON.stringify(snapshot, null, 2)}\n`;
+// Points and times need no more than a few decimals; balances keep all nine.
+const ROUNDED = { score: 4, points: 4, ytDays: 4, daysHeld: 4, sharePct: 6 };
+const output = JSON.stringify(snapshot, (key, value) => (typeof value === 'number' && key in ROUNDED ? Number(value.toFixed(ROUNDED[key])) : value));
 fs.mkdirSync(path.dirname(OUT_SNAPSHOT), { recursive: true });
 const tmpSnapshot = `${OUT_SNAPSHOT}.tmp.${process.pid}`;
 fs.writeFileSync(tmpSnapshot, output, 'utf8');

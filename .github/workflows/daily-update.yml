@@ -2,8 +2,9 @@ name: rkuSOL data update
 
 on:
   schedule:
-    # Every 3 hours on the hour, UTC: 00, 03, 06 ... 21 (07, 10, 13 ... WIB). GitHub may start late.
-    - cron: '0 */3 * * *'
+    # GitHub starts many scheduled runs hours late or not at all, most of all on the hour. This asks
+    # twice an hour; the check job lets one through once the data is about 3 hours old.
+    - cron: '7,37 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -15,7 +16,23 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      due: ${{ steps.age.outputs.due }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Is the snapshot old enough?
+        id: age
+        run: node scripts/update-due.mjs >> "$GITHUB_OUTPUT"
+
   update:
+    needs: check
+    # A run started by hand or from a server always goes ahead.
+    if: github.event_name != 'schedule' || needs.check.outputs.due == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

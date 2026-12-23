@@ -1,10 +1,14 @@
 // Daily step: bring data/yt_ledger.json up to date and check it against the live YT positions.
 import fs from 'node:fs';
+import path from 'node:path';
 import { p } from './paths.mjs';
 import { rpc } from './rpc.mjs';
 import { encodeBase58 } from './solana_address.mjs';
 import { fetchEach, listSignaturesSince } from './ledger_sync.mjs';
-import { EXPONENT_CORE, applyYtTransactions, ytEventsOf, ytMismatches } from './yt_ledger.mjs';
+import { EXPONENT_CORE, applyYtTransactions, createYtLedger, ytEventsOf, ytLedgerFiles, ytMismatches } from './yt_ledger.mjs';
+
+// Exponent's wrapped rkuSOL (SY). Every rkuSOL market, past and future, is a vault over this mint.
+const SY_MINT = '84nsuBADtkK8jwBrPFMiVVDm7PxN7Ytducf1Um7vxkYS';
 
 const VAULT_DISCRIMINATOR = Buffer.from([211, 8, 232, 43, 2, 152, 117, 119]);
 const POSITION_DISCRIMINATOR = encodeBase58(Buffer.from([227, 92, 146, 49, 29, 85, 71, 94]));
@@ -54,11 +58,34 @@ export async function updateYtLedger({ now, file = p('yt_ledger.json') }) {
   return { ledger, added: txs.length, mismatches: mismatched };
 }
 
-// Update every tracked Exponent YT vault ledger present in data/ (yt_ledger.json, yt_ledger_*.json).
+// Addresses of all Exponent vaults over rkuSOL.
+export async function findVaults() {
+  const res = await rpc('getProgramAccounts', [EXPONENT_CORE, { encoding: 'base64', dataSlice: { offset: 0, length: 0 }, filters: [{ memcmp: { offset: 0, bytes: encodeBase58(VAULT_DISCRIMINATOR) } }, { memcmp: { offset: 40, bytes: SY_MINT } }] }]);
+  return res.map(({ pubkey }) => pubkey);
+}
+
+// Start a ledger for each live market that has none yet. It fills from the vault's full history on
+// the same run. Markets that ended before they were ever tracked are left alone.
+export async function trackNewVaults({ now, vaults }) {
+  const known = new Set(ytLedgerFiles().map((file) => JSON.parse(fs.readFileSync(file, 'utf8')).vault));
+  const added = [];
+  for (const vault of vaults) {
+    if (known.has(vault)) continue;
+    const { escrow, maturity, vaultPosition } = await readVault(vault);
+    if (maturity <= now) continue;
+    const name = `yt_ledger_${new Date(maturity * 1000).toISOString().slice(0, 10)}_${vault.slice(0, 6)}.json`;
+    fs.writeFileSync(p(name), JSON.stringify(createYtLedger({ vault, escrow, maturity, vaultPosition })));
+    added.push(name);
+  }
+  return added;
+}
+
+// Update the ledger of every Exponent market (data/yt_ledger*.json), adding new markets first.
 export async function updateAllYtLedgers({ now }) {
-  const files = ['yt_ledger.json', 'yt_ledger_jan27.json']
-    .map((name) => ({ name, file: p(name) }))
-    .filter(({ file }) => fs.existsSync(file));
+  try {
+    for (const name of await trackNewVaults({ now, vaults: await findVaults() })) console.log(`  YT ledger: new market, tracking ${name}`);
+  } catch (e) { console.log('  YT market discovery ERR', e.message); }
+  const files = ytLedgerFiles().map((file) => ({ name: path.basename(file), file }));
   const results = [];
   for (const { name, file } of files) {
     const res = await updateYtLedger({ now, file });

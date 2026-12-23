@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: Geist, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --font-sans: "Geist Variable", Geist, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --color-page: var(--page);
   --color-surface: var(--surface);
   --color-surface-muted: var(--surface-muted);
@@ -16,6 +16,9 @@
   --color-accent-soft: var(--accent-soft);
   --color-accent-line: var(--accent-line);
   --color-on-accent: var(--on-accent);
+  --color-on-ink-40: var(--on-ink-40);
+  --color-on-ink-62: var(--on-ink-62);
+  --color-on-ink-78: var(--on-ink-78);
   /* Raiku draws everything square. */
   --radius-xs: 0;
   --radius-sm: 0;
@@ -28,7 +31,7 @@
 @layer base {
   :root { color-scheme: light; }
   * { box-sizing: border-box; }
-  html { min-width: 320px; background: var(--page); -webkit-text-size-adjust: 100%; }
+  html { min-width: 320px; scroll-behavior: smooth; scroll-padding-top: 96px; background: var(--page); -webkit-text-size-adjust: 100%; }
   body { min-width: 320px; min-height: 100vh; margin: 0; background: var(--page); color: var(--ink); font-family: var(--font-sans); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; transition: background-color 160ms ease, color 160ms ease; }
   button, input, select { font: inherit; color: inherit; }
   button { cursor: pointer; }
@@ -52,9 +55,44 @@
   .panel { border: 1px solid var(--rule-strong); background: var(--surface); }
   /* Small monospace label, as on raiku.com. */
   .label { font-family: var(--font-mono); font-size: 12px; font-weight: 400; letter-spacing: 0.01em; line-height: 1.4; color: var(--label); }
-  /* Crop marks just outside a frame's corners. */
+  /* Section type, as set on raiku.com. */
+  .h1 { margin: 0; font-size: 44px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; color: var(--ink); }
+  .h1, .h2 { text-wrap: balance; }
+  .lede { text-wrap: pretty; }
+  .h2 { margin: 0; font-size: 34px; font-weight: 500; line-height: 1.02; letter-spacing: -0.026em; color: var(--ink); }
+  .h3 { margin: 0; font-size: 20px; font-weight: 500; line-height: 1.2; letter-spacing: -0.014em; color: var(--ink); }
+  .lede { margin: 0; font-size: 17px; line-height: 1.55; letter-spacing: -0.011em; color: var(--label); }
+  @media (min-width: 1024px) {
+    .h1 { font-size: 64px; }
+    .h2 { font-size: 48px; }
+    .h3 { font-size: 24px; }
+    .lede { font-size: 19px; }
+  }
+  /* Open tables and figure rows hang from one heavy rule instead of sitting in a box. */
+  .rule-top { border-top: 2px solid var(--rule-strong); }
+  /* Small on/off switches above charts and tables. */
+  .switch { display: inline-flex; border: 1px solid var(--rule-strong); }
+  .switch button { padding: 0.3125rem 0.625rem; font-family: var(--font-mono); font-size: 12px; line-height: 1.4; color: var(--muted); transition: background-color 120ms ease, color 120ms ease; }
+  .switch button:hover { color: var(--ink); }
+  .switch button[aria-pressed="true"], .switch button[aria-selected="true"] { background: var(--accent); color: var(--on-accent); }
+  /* A short state next to a wallet, such as "in Lend". */
+  .tag { display: inline-block; border: 1px solid var(--rule-strong); padding: 0.0625rem 0.375rem; font-size: 12px; line-height: 1.4; white-space: nowrap; color: var(--label); }
+  .section { margin-top: 6rem; }
+  @media (min-width: 1024px) { .section { margin-top: 8.5rem; } }
+  /* An ink plate with corner marks inside, for the one loud moment on a page. */
+  .plate { position: relative; background: var(--ink); color: var(--page); }
+  /* Supply groups. Fills follow Raiku's block slots: solid, halftone, empty. */
+  .fill-lend { background: var(--ink); }
+  .fill-exponent { background: radial-gradient(var(--ink) 1.1px, transparent 1.4px) 0 0 / 4px 4px; box-shadow: inset 0 0 0 1px var(--rule-strong); }
+  .fill-kamino { background: radial-gradient(var(--dot) 0.7px, transparent 1px) 0 0 / 4px 4px; box-shadow: inset 0 0 0 1px var(--rule-strong); }
+  .fill-other { background: var(--tone-other); }
+  .fill-wallets { box-shadow: inset 0 0 0 1px var(--rule-strong); }
+  .slot { animation: slot-in 260ms ease-out both; animation-delay: calc(var(--i) * 6ms); }
+  /* Corner marks: just outside a frame, or inside an ink plate. */
   .crop { position: relative; }
-  .crop::before { content: ""; position: absolute; inset: -9px; pointer-events: none;
+  .crop::before { inset: -9px; }
+  .plate::before { inset: 14px; --tick: var(--on-ink-40); }
+  .crop::before, .plate::before { content: ""; position: absolute; pointer-events: none;
     background:
       linear-gradient(var(--tick), var(--tick)) top left / 10px 1px no-repeat,
       linear-gradient(var(--tick), var(--tick)) top left / 1px 10px no-repeat,
@@ -70,12 +108,11 @@
 .recharts-surface { overflow: visible; }
 .recharts-cartesian-axis-tick-value { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 .recharts-tooltip-wrapper { outline: none; }
-.chart-fill-top { stop-color: var(--chart-fill); stop-opacity: var(--chart-fill-top); }
-.chart-fill-bottom { stop-color: var(--chart-fill); stop-opacity: 0; }
 
 /* Loading skeleton: a soft sheen sweeps across placeholder blocks. */
 .skeleton { position: relative; overflow: hidden; background: var(--skeleton); }
 .skeleton::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, var(--skeleton-sheen), transparent); animation: skeleton-sheen 1.6s ease-in-out infinite; }
+@keyframes slot-in { from { opacity: 0; } }
 @keyframes skeleton-sheen {
   to { transform: translateX(100%); }
 }
@@ -83,6 +120,6 @@
 #root .boot-skeleton { visibility: visible; }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   .skeleton::after { animation: none; }
 }

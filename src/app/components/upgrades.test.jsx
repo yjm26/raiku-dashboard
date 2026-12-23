@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import ApyHistory from './ApyHistory.jsx';
 import DataSection from './DataSection.jsx';
 import DefiOverviewCard from './DefiOverviewCard.jsx';
-import WalletSearch from './WalletSearch.jsx';
+import WalletSearch from './lookup-testkit.jsx';
 
 afterEach(() => {
   cleanup();
@@ -71,7 +71,7 @@ describe('DefiOverviewCard', () => {
       },
     };
     render(<DefiOverviewCard snapshot={snapshot} />);
-    expect(screen.getByText('Markets')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Markets for rkuSOL.' })).toBeInTheDocument();
     expect(screen.getByText('Jupiter Lend · rkuSOL/USDC')).toBeInTheDocument();
     expect(screen.getByText('4.18%')).toBeInTheDocument();
     expect(screen.getByText('Exponent · Jan 14, 2027')).toBeInTheDocument();
@@ -94,18 +94,18 @@ describe('WalletSearch enhancements', () => {
   it('shows percentile, USD value and copy share link for personal wallets', () => {
     render(<WalletSearch rows={rows} allRows={allRows} includesFormer solPriceUsd={60} rateSolPerRkuSol={1.03} />);
     fireEvent.change(screen.getByLabelText('Wallet address'), { target: { value: 'AliceWallet111' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Search wallet' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Look up wallet' }));
     const status = screen.getByRole('status');
     expect(within(status).getByText('#1')).toBeInTheDocument();
-    expect(within(status).getByText('Top 50.0%')).toBeInTheDocument();
+    expect(within(status).getByText('Top 50%')).toBeInTheDocument();
     expect(within(status).getByText(/≈ \$6\.18K/)).toBeInTheDocument();
-    expect(within(status).getByRole('button', { name: /copy share link/i })).toBeInTheDocument();
+    expect(within(status).getByRole('button', { name: 'Copy link' })).toBeInTheDocument();
   });
 
   it('identifies protocol/PDA accounts by address or name', () => {
     render(<WalletSearch rows={rows} allRows={allRows} includesFormer />);
     fireEvent.change(screen.getByLabelText('Wallet address'), { target: { value: 'jupiter' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Search wallet' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Look up wallet' }));
     const status = screen.getByRole('status');
     expect(within(status).getByText('Protocol / Program')).toBeInTheDocument();
     expect(within(status).getByText('Jupiter Lend (rkuSOL/USDC)')).toBeInTheDocument();

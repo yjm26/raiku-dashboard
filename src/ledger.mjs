@@ -191,8 +191,10 @@ export function ownerSummary(ledger, owner, now) {
 
 /**
  * Wallet flows over the last `days`: who joined, who fully exited, and the biggest balance changes.
+ * `deposits` (owner → rkuSOL put into lending in the period) tells apart a wallet that sold from one
+ * that moved its rkuSOL into a lending market, which still owns it.
  */
-export function flows(ledger, now, days, isWallet = () => true) {
+export function flows(ledger, now, days, isWallet = () => true, deposits = new Map()) {
   const start = now - days * DAY;
   const first = new Map();
   for (const [time, owner, before, after] of ledger.recent) {
@@ -200,15 +202,20 @@ export function flows(ledger, now, days, isWallet = () => true) {
     if (!first.has(owner)) first.set(owner, { before: toUi(before) });
     first.get(owner).after = toUi(after);
   }
-  const rows = [...first.entries()].map(([owner, { before, after }]) => ({ owner, before, after, change: after - before }));
+  const rows = [...first.entries()].map(([owner, { before, after }]) => {
+    const lent = Math.max(0, deposits.get(owner) ?? 0);
+    return { owner, before, after, change: after - before, ...(lent > 1e-6 ? { lent } : {}) };
+  });
   const joined = rows.filter((r) => r.before === 0 && r.after > 0);
-  const exited = rows.filter((r) => r.before > 0 && r.after === 0);
+  const exited = rows.filter((r) => r.before > 0 && r.after === 0 && !(r.lent >= r.before / 2));
+  const lent = [...deposits].filter(([owner, amount]) => amount > 1e-6 && isWallet(owner));
   const net = rows.reduce((sum, r) => sum + r.change, 0);
   const byChange = [...rows].filter((r) => r.change !== 0).sort((a, b) => b.change - a.change);
   return {
     days,
     joined: { count: joined.length, amount: joined.reduce((s, r) => s + r.after, 0) },
     exited: { count: exited.length, amount: exited.reduce((s, r) => s + r.before, 0) },
+    lent: { count: lent.length, amount: lent.reduce((s, [, amount]) => s + amount, 0) },
     net,
     topIn: byChange.filter((r) => r.change > 0).slice(0, 5),
     topOut: byChange.filter((r) => r.change < 0).reverse().slice(0, 5),

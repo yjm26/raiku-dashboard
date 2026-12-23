@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { afterEach, describe, expect, it } from 'vitest';
 import DataSection from './DataSection.jsx';
 import HolderFlowsCard from './HolderFlowsCard.jsx';
-import WalletSearch from './WalletSearch.jsx';
+import WalletSearch from './lookup-testkit.jsx';
 import { leaderboardRows } from '../data.js';
 
 afterEach(cleanup);
@@ -15,12 +15,29 @@ const former = [
 ];
 
 describe('holder data', () => {
+  const first = () => within(screen.getAllByRole('row')[1]);
+
+  it('opens with the largest balance first, whatever its points', () => {
+    const vault = { owner: 'vault', amount: 148754, sharePct: 85, isPda: true, pdaLabel: 'Jupiter Lend (rkuSOL/USDC)', score: 0 };
+    render(<DataSection rows={holders} allRows={[...holders, vault]} />);
+    expect(first().getByText('Jupiter Lend (rkuSOL/USDC)')).toBeInTheDocument();
+  });
+
   it('sorts the whole list, not just the visible page', () => {
     render(<DataSection rows={holders} allRows={holders} />);
-    fireEvent.click(screen.getByRole('button', { name: 'rkuSOL' }));
-    // Descending by amount: the largest balance (25) comes first even though it sat on page 2.
-    const firstRow = screen.getAllByRole('row')[1];
-    expect(within(firstRow).getByText('wallet24')).toBeInTheDocument();
+    expect(first().getByText('wallet24')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'rkuSOL' })); // ascending
+    expect(first().getByText('wallet00')).toBeInTheDocument();
+  });
+
+  it('marks wallets whose rkuSOL is in Jupiter Lend instead of calling them gone', () => {
+    const lender = { ...former[0], owner: 'lender', lent: 148016.72 };
+    render(<DataSection rows={leaderboardRows(holders, [lender, former[1]])} allRows={holders} former={[lender, former[1]]} />);
+    fireEvent.click(screen.getByRole('tab', { name: 'Points leaderboard' }));
+    expect(within(screen.getByText('lender').closest('tr')).getByText('148K in Lend')).toBeInTheDocument();
+    expect(within(screen.getByText('gone2').closest('tr')).getByText('left')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('tab', { name: 'Former holders' }));
+    expect(screen.getByText(/1 of them didn't sell/)).toBeInTheDocument();
   });
 
   it('lists former holders with the points they earned', () => {
@@ -49,10 +66,22 @@ describe('leaderboard with former holders', () => {
   it('finds a former holder in the wallet lookup, with the date it left', () => {
     render(<WalletSearch rows={leaderboardRows(current, former)} includesFormer />);
     fireEvent.change(screen.getByLabelText('Wallet address'), { target: { value: 'gone1' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Search wallet' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Look up wallet' }));
     expect(screen.getByText('#1')).toBeInTheDocument();
     expect(screen.getByText('Left on')).toBeInTheDocument();
     expect(screen.getByText('Jun 19, 2026')).toBeInTheDocument();
+  });
+});
+
+describe('lookup of a wallet that lends', () => {
+  it('shows the deposit and when the balance moved out', () => {
+    render(<WalletSearch rows={leaderboardRows([], [{ ...former[0], lent: 1200 }])} includesFormer solPriceUsd={60} rateSolPerRkuSol={1} />);
+    fireEvent.change(screen.getByLabelText('Wallet address'), { target: { value: 'gone1' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Look up wallet' }));
+    expect(screen.getByText('1,200.00 rkuSOL')).toBeInTheDocument();
+    expect(screen.getByText('≈ $72K')).toBeInTheDocument();
+    expect(screen.getByText('Moved out on')).toBeInTheDocument();
+    expect(screen.queryByText('Left on')).not.toBeInTheDocument();
   });
 });
 

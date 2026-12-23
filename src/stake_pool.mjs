@@ -100,6 +100,8 @@ export function summarizeStakePool({ address, program, pool, list, votes = {}, r
       stakeWithdrawalPct: pool.stakeWithdrawalFee,
     },
     pendingFees: pending,
+    tvlLamports: Number(pool.totalLamports),
+    tokenSupply: Number(pool.poolTokenSupply) / 1e9,
     rate: rate(pool.totalLamports, pool.poolTokenSupply),
     previousRate: rate(pool.lastEpochTotalLamports, pool.lastEpochPoolTokenSupply),
     lastUpdateEpoch: pool.lastUpdateEpoch,

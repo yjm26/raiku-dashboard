@@ -1,6 +1,6 @@
 import { useEffect, useId, useState } from 'react';
 
-const BOX = 'pointer-events-none z-30 w-64 max-w-[75vw] rounded-lg border border-rule bg-surface px-3 py-2 text-left text-[12px] font-normal normal-case leading-[1.45] tracking-normal text-muted shadow-[0_8px_24px_rgb(0_0_0/0.16)]';
+const BOX = 'pointer-events-none z-30 w-64 max-w-[75vw] border border-rule-strong bg-surface px-3 py-2 text-left text-[12px] font-normal normal-case leading-[1.45] tracking-normal text-muted shadow-[0_8px_24px_rgb(34_61_14/0.14)]';
 
 // Hover/focus hint for a label. Usage:
 // <Tooltip label="Days" hint="Days since first acquisition" />

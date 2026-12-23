@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { parseExponentMarkets, parseJupiterLendVault, parseMarketData } from './defi_market.mjs';
+import { mergeDefiMarket, parseExponentMarkets, parseJupiterLendVault, parseMarketData } from './defi_market.mjs';
 
 test('parseJupiterLendVault decodes collateral, debt, LTV and risk params accurately', () => {
   const vault = {
@@ -33,29 +33,45 @@ test('parseJupiterLendVault decodes collateral, debt, LTV and risk params accura
   assert.equal(parsed.borrowLimitUtilPct, 50);
 });
 
-test('parseMarketData computes implied DEX rate and peg spread vs pool NAV', () => {
-  const mint = 'rkubjTrZYioRSeXwDnhwGQzvW3qkcin72JSxUt3WMVp';
+const SOL = 'So11111111111111111111111111111111111111112';
+const mint = 'rkubjTrZYioRSeXwDnhwGQzvW3qkcin72JSxUt3WMVp';
+
+test('parseMarketData takes the rate from the sell quote, not from the two USD prices', () => {
+  // As read on 23 Dec 2026: Jupiter's rkuSOL price was hours old, so the ratio said +109 bps.
   const parsed = parseMarketData({
-    mint,
-    poolRateSol: 1.03,
-    priceData: {
-      [mint]: { usdPrice: 58.6276, priceChange24h: 2.5, liquidity: 10_000_000 },
-      So11111111111111111111111111111111111111112: { usdPrice: 57.0 },
-    },
-    tokenInfo: {
-      stats24h: { buyVolume: 12000, sellVolume: 8000, numTraders: 14 },
-    },
+    poolRateSol: 1.030302919824842,
+    priceData: { [mint]: { usdPrice: 61.15462759373085 }, [SOL]: { usdPrice: 58.71361513775872 } },
+    sellQuote: { inAmount: '10000000000', outAmount: '10281404170', routePlan: [{ swapInfo: { label: 'Sanctum Infinity' } }] },
+    tokenInfo: { stats24h: { buyVolume: 12000, sellVolume: 8000, numTraders: 14 } },
   });
-  assert.ok(Math.abs(parsed.marketRateSol - 58.6276 / 57) < 1e-6);
-  const expectedSpread = ((58.6276 / 57) / 1.03 - 1) * 100;
-  assert.ok(Math.abs(parsed.pegSpreadPct - expectedSpread) < 1e-6);
-  assert.ok(Math.abs(parsed.pegSpreadBps - expectedSpread * 100) < 1e-4);
+  assert.equal(Math.round(parsed.pegSpreadBps), -21);
+  assert.equal(parsed.marketRateSol, 1.028140417);
+  assert.ok(Math.abs(parsed.rkuSolUsd - 1.028140417 * 58.71361513775872) < 1e-9);
+  assert.equal(parsed.quoteSize, 10);
+  assert.equal(parsed.quoteRoute, 'Sanctum Infinity');
   assert.equal(parsed.volume24hUsd, 20000);
   assert.equal(parsed.traders24h, 14);
 });
 
+test('parseMarketData shows no spread without a quote', () => {
+  const parsed = parseMarketData({ poolRateSol: 1.03, priceData: { [mint]: { usdPrice: 61 }, [SOL]: { usdPrice: 58 } }, tokenInfo: null });
+  assert.equal(parsed.pegSpreadBps, null);
+  assert.equal(parsed.marketRateSol, null);
+});
+
+test('mergeDefiMarket keeps a failed provider for two days, then drops it', () => {
+  const now = Date.parse('2026-12-23T18:00:00Z');
+  const next = { fetchedAt: '2026-12-23T18:00:00Z', jupiterLend: null, market: { solUsd: 59 }, exponentMarkets: [] };
+  const recent = mergeDefiMarket(next, { fetchedAt: '2026-12-23T09:00:00Z', jupiterLend: { id: 107 }, market: { solUsd: 1 } }, now);
+  assert.deepEqual(recent.jupiterLend, { id: 107 });
+  assert.equal(recent.asOf.jupiterLend, '2026-12-23T09:00:00Z');
+  assert.equal(recent.market.solUsd, 59);
+  // The age counts from when it was read, not from the last run that carried it along.
+  const old = mergeDefiMarket(next, { fetchedAt: '2026-12-23T09:00:00Z', jupiterLend: { id: 107 }, asOf: { jupiterLend: '2026-12-20T09:00:00Z' } }, now);
+  assert.equal(old.jupiterLend, null);
+});
+
 test('parseExponentMarkets extracts rkuSOL markets and boost multipliers', () => {
-  const mint = 'rkubjTrZYioRSeXwDnhwGQzvW3qkcin72JSxUt3WMVp';
   const res = parseExponentMarkets([
     { underlyingAsset: { mint: 'other' } },
     {

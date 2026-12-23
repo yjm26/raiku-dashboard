@@ -1,4 +1,6 @@
-// Shared cell spacing for the holder tables; secondary columns drop off on phones.
-export const TH = 'px-3 py-3 font-normal sm:px-4';
-export const TD = 'px-3 py-2.5 sm:px-4';
-export const OPTIONAL = 'hidden sm:table-cell';
+export const TH = 'px-3 py-3 font-normal first:pl-0 last:pr-0';
+export const TD = 'px-3 py-3 first:pl-0 last:pr-0';
+export const OPTIONAL = 'hidden md:table-cell';
+export const TABLE = 'rule-top w-full border-collapse text-[14px]';
+export const HEAD = 'label text-left';
+export const ROW = 'border-b border-rule transition-colors hover:bg-surface-muted';
