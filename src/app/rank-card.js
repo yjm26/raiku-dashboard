@@ -1,4 +1,4 @@
-import { MARK_PATH } from './components/Logo.jsx';
+import { MARK_HEIGHT, MARK_PATH, MARK_WIDTH } from './components/Logo.jsx';
 import { formatAddress, formatNumber } from './data.js';
 
 export const CARD_WIDTH = 1200;
@@ -50,6 +50,14 @@ function fitted(ctx, text, max, weight, size, spacing) {
   do { font(ctx, weight, s, SANS, spacing); s -= 4; } while (ctx.measureText(text).width > max && s > 40);
 }
 
+function drawMark(ctx, x, y, height) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(height / MARK_HEIGHT, height / MARK_HEIGHT);
+  ctx.fill(new Path2D(MARK_PATH));
+  ctx.restore();
+}
+
 export async function drawRankCard(canvas, facts) {
   canvas.width = CARD_WIDTH * SCALE;
   canvas.height = CARD_HEIGHT * SCALE;
@@ -69,10 +77,10 @@ export async function drawRankCard(canvas, facts) {
 
   // Logo.
   ctx.fillStyle = PAPER;
-  ctx.save(); ctx.translate(64, 64); ctx.scale(34 / 96, 34 / 96); ctx.fill(new Path2D(MARK_PATH)); ctx.restore();
+  drawMark(ctx, 64, 64, 32);
   font(ctx, 500, 34, SANS, -0.035);
   ctx.textBaseline = 'alphabetic';
-  ctx.fillText('raikustats', 110, 92);
+  ctx.fillText('raikustats', 118, 93);
 
   // Rank.
   fitted(ctx, facts.rank, 600, 500, 208, -0.025);
@@ -109,7 +117,8 @@ export async function drawRankCard(canvas, facts) {
       ctx.fillStyle = PAPER;
       ctx.fillRect(x, y, w, h);
       ctx.fillStyle = INK;
-      ctx.save(); ctx.translate(x + w / 2 - 8, y + h / 2 - 8); ctx.scale(16 / 96, 16 / 96); ctx.fill(new Path2D(MARK_PATH)); ctx.restore();
+      const size = 15;
+      drawMark(ctx, x + (w - size * MARK_WIDTH / MARK_HEIGHT) / 2, y + (h - size) / 2, size);
       continue;
     }
     ctx.strokeStyle = 'rgb(121 135 105 / 0.55)';
