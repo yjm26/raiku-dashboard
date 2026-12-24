@@ -1706,5 +1706,18 @@
    "Stake pool": 3.038023662,
    "Other programs": 0.908226563
   }
+ },
+ {
+  "date": "2026-12-24",
+  "wallets": 7469.508410612036,
+  "protocols": {
+   "Jupiter Lend": 148754.55145313,
+   "Exponent": 11819.235966318,
+   "Kamino": 4943.959428460001,
+   "Squads multisig": 614.549404018,
+   "Loopscale": 485.124915731,
+   "Stake pool": 3.059788678,
+   "Other programs": 0.908226563
+  }
  }
 ]
