@@ -5,6 +5,7 @@ import { exchangeRate, fetchRaikuStats, fetchRaikuValidator, resolvePoolStats } 
 import { isProgramDerived } from './solana_address.mjs';
 import { fetchStakePool } from './stake_pool.mjs';
 import { fetchDefiMarketData, mergeDefiMarket } from './defi_market.mjs';
+import { marketDay } from './market_history.mjs';
 import { upsertDay } from './history.mjs';
 import { LEND_VAULT } from './lend_ledger.mjs';
 import { supplyByProtocol } from './protocols.mjs';
@@ -258,6 +259,8 @@ async function fetchSolPriceUsd() {
     realWallets: holders.filter((h) => !h.isPda).length,
   });
   appendDay('protocol_history.json', { date: today, ...supplyByProtocol(holders, pdaLabels) });
+  const marketRow = marketDay(today, defiMarket);
+  if (marketRow) appendDay('market_history.json', marketRow);
 
   // regenerate dashboard
   const { execSync } = await import('node:child_process');

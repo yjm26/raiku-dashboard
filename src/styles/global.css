@@ -87,6 +87,8 @@
   .fill-kamino { background: radial-gradient(var(--dot) 0.7px, transparent 1px) 0 0 / 4px 4px; box-shadow: inset 0 0 0 1px var(--rule-strong); }
   .fill-other { background: var(--tone-other); }
   .fill-wallets { box-shadow: inset 0 0 0 1px var(--rule-strong); }
+  /* Twenty blocks across the full scale, so bars under each other line up and a full one ends clean. */
+  .blocks { --cut: linear-gradient(90deg, #000 calc(100% - 3px), transparent 0) 0 0 / calc((100% + 3px) / 20) 100%; -webkit-mask: var(--cut); mask: var(--cut); }
   .slot { animation: slot-in 260ms ease-out both; animation-delay: calc(var(--i) * 6ms); }
   /* Corner marks: just outside a frame, or inside an ink plate. */
   .crop { position: relative; }

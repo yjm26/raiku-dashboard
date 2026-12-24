@@ -42,6 +42,7 @@ const snapshot = buildSnapshot({
   ytLedgers: ytLedgers.length ? ytLedgers : null,
   lendLedger: optional('lend_ledger.json', null),
   protocolHistory: optional('protocol_history.json', []),
+  marketHistory: optional('market_history.json', []),
   now: holdersData.fetchedAt || Date.now(),
 });
 // Points and times need no more than a few decimals; balances keep all nine.

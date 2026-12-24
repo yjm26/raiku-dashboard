@@ -71,13 +71,15 @@ describe('DefiOverviewCard', () => {
       },
     };
     render(<DefiOverviewCard snapshot={snapshot} />);
+    // Without a yield or a rate there is nothing to compare, so only the markets show.
     expect(screen.getByRole('heading', { name: 'Markets for rkuSOL.' })).toBeInTheDocument();
+    expect(screen.queryByLabelText('Your rkuSOL')).not.toBeInTheDocument();
     expect(screen.getByText('Jupiter Lend · rkuSOL/USDC')).toBeInTheDocument();
-    expect(screen.getByText('4.18%')).toBeInTheDocument();
+    expect(screen.getByText('51.7%')).toBeInTheDocument();
     expect(screen.getByText('Exponent · Jan 14, 2027')).toBeInTheDocument();
-    expect(screen.getByText('6.02%')).toBeInTheDocument();
-    expect(screen.getByText('$58.49')).toBeInTheDocument();
-    expect(screen.getByText('−14 bps')).toBeInTheDocument();
+    expect(screen.getByText('0.9955 SOL')).toBeInTheDocument();
+    expect(screen.getByText('$58.49 · 1.0278 SOL')).toBeInTheDocument();
+    expect(screen.getByText('−0.14%')).toBeInTheDocument();
   });
 });
 

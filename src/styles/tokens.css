@@ -28,6 +28,7 @@
   /* supply groups: solid ink, two halftones, a flat tone and an empty slot */
   --dot: #566b48;
   --tone-other: #a8b29e;
+  --track: #e4e4dd;
   --flow-in: #223d0e;
   --flow-out: #8b3d2c;
   --skeleton: #dddfd6;

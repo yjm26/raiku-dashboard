@@ -1,0 +1,66 @@
+[
+ {
+  "date": "2026-12-17",
+  "borrowAprPct": 4.45,
+  "ltvPct": 51.535565686173726,
+  "fixedApyPct": 6.016823278692396,
+  "maturityMs": 1799920800000,
+  "spreadBps": null
+ },
+ {
+  "date": "2026-12-18",
+  "borrowAprPct": 4.45,
+  "ltvPct": 61.1281074804485,
+  "fixedApyPct": 5.889078110635082,
+  "maturityMs": 1799920800000,
+  "spreadBps": null
+ },
+ {
+  "date": "2026-12-19",
+  "borrowAprPct": 4.65,
+  "ltvPct": 56.96011671150754,
+  "fixedApyPct": 5.571945011865176,
+  "maturityMs": 1799920800000,
+  "spreadBps": null
+ },
+ {
+  "date": "2026-12-20",
+  "borrowAprPct": 4.64,
+  "ltvPct": 57.19380960472022,
+  "fixedApyPct": 5.96337481002418,
+  "maturityMs": 1799920800000,
+  "spreadBps": null
+ },
+ {
+  "date": "2026-12-21",
+  "borrowAprPct": 4.71,
+  "ltvPct": 59.881748931627,
+  "fixedApyPct": 5.55110212000085,
+  "maturityMs": 1799920800000,
+  "spreadBps": null
+ },
+ {
+  "date": "2026-12-22",
+  "borrowAprPct": 4.95,
+  "ltvPct": 60.69345931410448,
+  "fixedApyPct": 5.55110212000085,
+  "maturityMs": 1799920800000,
+  "spreadBps": null
+ },
+ {
+  "date": "2026-12-23",
+  "borrowAprPct": 4.91,
+  "ltvPct": 58.89170322158401,
+  "fixedApyPct": 6.367529875880229,
+  "maturityMs": 1799920800000,
+  "spreadBps": null
+ },
+ {
+  "date": "2026-12-24",
+  "borrowAprPct": 4.93,
+  "ltvPct": 57.79773115146125,
+  "fixedApyPct": 6.5958796946332,
+  "maturityMs": 1799920800000,
+  "spreadBps": -15.994001900698773
+ }
+]
