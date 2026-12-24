@@ -102,11 +102,11 @@ function ExponentRow({ snapshot, exp, next }) {
     title={`Exponent · ${shortDateUtc(exp.maturityMs)}`}
     reading={gap == null ? null : Math.abs(gap) < 0.05 ? 'Locking the yield pays the same as holding.' : `Locking the yield pays ${gap > 0 ? 'more' : 'less'} than holding.`}
     visuals={[
-      gap != null ? <Bars title="Yield, a year" hint={heading('Yield, a year', 'PT locks in the fixed yield until it matures. The other bar is what rkuSOL paid over the last 30 days.')} rows={[
+      gap != null ? <Bars title="Yield, a year" hint={heading('Yield, a year', 'PT locks in the fixed yield until it matures, before a small trading fee. The other bar is what rkuSOL paid over the last 30 days.')} rows={[
         { label: 'Locked with PT', value: rate, text: pct(rate, 2), fill: better(rate >= apy) },
         { label: 'Holding', value: apy, text: pct(apy, 2), fill: better(apy > rate) },
       ]} /> : null,
-      parts ? <Split title={heading('What the price of 1 YT pays for', `YT collects the yield until it matures. The rest of its price is a bet on ${snapshot.yt?.pointsPerYtDay ?? exp.ytMultiplier} points per YT per day, the boost Exponent lists. Raiku's official count had no YT points when checked.`)} total={parts.price} parts={[
+      parts ? <Split title={heading('What the price of 1 YT pays for', `YT collects the yield until it matures, less Exponent's 5.5% cut. The rest of its price is a bet on ${snapshot.yt?.pointsPerYtDay ?? exp.ytMultiplier} points per YT per day, the boost Exponent lists. Raiku's official count had no YT points when checked.`)} total={parts.price} parts={[
         { label: 'yield it should collect', value: parts.yield, text: pct(parts.yield / parts.price * 100, 0), fill: 'fill-lend' },
         ...(parts.points > 0 ? [{ label: price > 0 ? `points, $${fixed(price, 2)} per 1,000` : 'points', value: parts.points, text: pct(parts.points / parts.price * 100, 0), fill: 'fill-exponent' }] : []),
       ]} /> : null,
