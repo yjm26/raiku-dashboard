@@ -2,8 +2,9 @@ name: rkuSOL data update
 
 on:
   schedule:
-    # GitHub starts many scheduled runs hours late or not at all, most of all on the hour. This asks
-    # twice an hour; the check job lets one through once the data is about 3 hours old.
+    # The next-update workflow normally starts each refresh. This is the fallback: GitHub starts many
+    # scheduled runs hours late or not at all, so it asks twice an hour, and the check job lets one
+    # through once the data is about 3 hours old.
     - cron: '7,37 * * * *'
   workflow_dispatch:
 
@@ -68,3 +69,22 @@ jobs:
           git diff --cached --quiet || git commit -m "chore: rkuSOL data refresh [skip ci]"
           git pull --rebase origin main
           git push
+
+  # Set the timer for the next refresh, also after a failed one.
+  next:
+    needs: update
+    if: always() && needs.update.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Start the timer
+        run: gh workflow run next-update.yml --repo "$GITHUB_REPOSITORY" --ref main
+
+      # GitHub may not start the deploy by itself after a run that another workflow started.
+      - name: Deploy
+        if: needs.update.result == 'success' && github.actor == 'github-actions[bot]'
+        run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main

@@ -1,0 +1,43 @@
+name: Next data update
+
+# A timer. Every data update starts this one, it waits, then starts the next update, so refreshes no
+# longer depend on GitHub's schedule (which skips most runs). The wait is the "Wait timer" on the
+# data-refresh environment: Settings > Environments > data-refresh, 165 minutes. A waiting job uses no
+# runner. Without the timer the age check below stops the chain, so it can never loop.
+on:
+  workflow_dispatch:
+    inputs:
+      now:
+        description: Update even if the data is still fresh
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: write
+
+# Only the latest timer counts.
+concurrency:
+  group: next-update
+  cancel-in-progress: true
+
+jobs:
+  wait:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: data-refresh
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Is the snapshot old enough?
+        id: age
+        run: node scripts/update-due.mjs >> "$GITHUB_OUTPUT"
+
+      - name: Start the update
+        if: steps.age.outputs.due == 'true' || inputs.now
+        run: gh workflow run daily-update.yml --repo "$GITHUB_REPOSITORY" --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
