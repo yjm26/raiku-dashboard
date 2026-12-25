@@ -62,5 +62,13 @@
   "fixedApyPct": 6.5958796946332,
   "maturityMs": 1799920800000,
   "spreadBps": -20.98900160404371
+ },
+ {
+  "date": "2026-12-25",
+  "borrowAprPct": 5.56,
+  "ltvPct": 57.726952211800494,
+  "fixedApyPct": 6.5958796946332,
+  "maturityMs": 1799920800000,
+  "spreadBps": -20.989001604065916
  }
 ]
