@@ -1,19 +1,19 @@
 {
- "fetchedAt": "2026-12-27T04:39:12.736Z",
+ "fetchedAt": "2026-12-27T07:25:52.895Z",
  "mint": "rkubjTrZYioRSeXwDnhwGQzvW3qkcin72JSxUt3WMVp",
  "supplyUi": 173216.396434047,
- "solPriceUsd": 59.81,
+ "solPriceUsd": 60.19,
  "stats": {
   "officialHolders": 1046,
   "tvlLamports": 178542209711524,
   "solValueLamports": 1030746588.585826,
-  "latestApy": 0.050931308145427456,
-  "avgApy": 0.050992040277665907,
+  "latestApy": 0.050931308155500066,
+  "avgApy": 0.05099204027867317,
   "launchDate": "2026-05-11T21:00:00.000Z",
   "poolAddress": "ERhozr6u9drmAANXGRNP1oh3quSqPKEwioKH5b8v9Kkt",
   "stale": [],
   "tvlSol": 178542.209711524,
-  "tvlUsd": 10678609.56284625,
+  "tvlUsd": 10746455.602536628,
   "rateSolPerRkuSol": 1.030746588585826
  },
  "stakePool": {
@@ -46,7 +46,7 @@
   ]
  },
  "defiMarket": {
-  "fetchedAt": "2026-12-27T04:39:12.349Z",
+  "fetchedAt": "2026-12-27T07:25:52.287Z",
   "jupiterLend": {
    "id": 107,
    "address": "834oiRTTqe1F8ixU6mtumeWhuLKwCoD9n7EAjhnzms7L",
@@ -54,32 +54,32 @@
    "borrowSymbol": "USDC",
    "collateralAmount": 148760.374977193,
    "collateralUsd": 9163347.815632598,
-   "borrowAmount": 5329139.527159,
-   "borrowUsd": 5327690.7559469985,
-   "ltvPct": 58.141313231153354,
+   "borrowAmount": 5329225.67492,
+   "borrowUsd": 5327847.552998925,
+   "ltvPct": 58.143024363973815,
    "borrowAprPct": 5.09,
    "supplyAprPct": 0,
    "collateralFactorPct": 75,
    "liquidationThresholdPct": 80,
    "liquidationPenaltyPct": 5,
    "totalPositions": 18,
-   "borrowLimitAmount": 8575896.106424,
-   "borrowableAmount": 3246753.401068,
-   "borrowLimitUtilPct": 62.1409058718315
+   "borrowLimitAmount": 8576034.73936,
+   "borrowableAmount": 3246805.88619,
+   "borrowLimitUtilPct": 62.140905871816734
   },
   "market": {
-   "rkuSolUsd": 61.516925598521404,
-   "solUsd": 59.80747178980644,
+   "rkuSolUsd": 61.83011776294122,
+   "solUsd": 60.11196086100244,
    "marketRateSol": 1.0285826128,
    "poolRateSol": 1.030746588585826,
    "pegSpreadPct": -0.20994256103190612,
    "pegSpreadBps": -20.99425610319061,
    "quoteSize": 10,
    "quoteRoute": "Sanctum Infinity",
-   "volume24hUsd": 3687.6088516160044,
-   "buyVolume24hUsd": 3606.330035804453,
-   "sellVolume24hUsd": 81.2788158115514,
-   "traders24h": 11
+   "volume24hUsd": 3661.1428178020105,
+   "buyVolume24hUsd": 3584.178515654987,
+   "sellVolume24hUsd": 76.96430214702328,
+   "traders24h": 9
   },
   "exponentMarkets": [
    {
@@ -92,19 +92,19 @@
     "maturityMs": 1799920800000,
     "impliedApyPct": 6.828081782333717,
     "underlyingApyPct": 4.954004801054235,
-    "ptPrice": 0.996707713642132,
-    "ytPrice": 0.003292286357868046,
-    "yieldExposure": 303.74028602042995,
+    "ptPrice": 0.9967286305090933,
+    "ytPrice": 0.0032713694909066726,
+    "yieldExposure": 305.6823763808001,
     "totalMarketSize": 9345.013722776,
-    "liquidityRkuSol": 1593.562160679,
+    "liquidityRkuSol": 1593.571702994,
     "ytMultiplier": 3,
     "lpMultiplier": 2
    }
   ],
   "asOf": {
-   "jupiterLend": "2026-12-27T04:39:12.349Z",
-   "market": "2026-12-27T04:39:12.349Z",
-   "exponentMarkets": "2026-12-27T04:39:12.349Z"
+   "jupiterLend": "2026-12-27T07:25:52.287Z",
+   "market": "2026-12-27T07:25:52.287Z",
+   "exponentMarkets": "2026-12-27T07:25:52.287Z"
   }
  },
  "holders": [
