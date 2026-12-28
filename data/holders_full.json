@@ -1,8 +1,8 @@
 {
- "fetchedAt": "2026-12-28T16:45:46.630Z",
+ "fetchedAt": "2026-12-28T19:32:13.327Z",
  "mint": "rkubjTrZYioRSeXwDnhwGQzvW3qkcin72JSxUt3WMVp",
  "supplyUi": 173217.899432935,
- "solPriceUsd": 58.72,
+ "solPriceUsd": 59.08,
  "stats": {
   "officialHolders": 1044,
   "tvlLamports": 178569339530469,
@@ -13,7 +13,7 @@
   "poolAddress": "ERhozr6u9drmAANXGRNP1oh3quSqPKEwioKH5b8v9Kkt",
   "stale": [],
   "tvlSol": 178569.339530469,
-  "tvlUsd": 10485591.61722914,
+  "tvlUsd": 10549876.579460109,
   "rateSolPerRkuSol": 1.0308942673652841
  },
  "stakePool": {
@@ -46,7 +46,7 @@
   ]
  },
  "defiMarket": {
-  "fetchedAt": "2026-12-28T16:45:46.047Z",
+  "fetchedAt": "2026-12-28T19:32:12.887Z",
   "jupiterLend": {
    "id": 107,
    "address": "834oiRTTqe1F8ixU6mtumeWhuLKwCoD9n7EAjhnzms7L",
@@ -54,22 +54,22 @@
    "borrowSymbol": "USDC",
    "collateralAmount": 148760.374977193,
    "collateralUsd": 8963861.260464778,
-   "borrowAmount": 5330197.317428,
-   "borrowUsd": 5328677.45769985,
-   "ltvPct": 59.446228615809225,
+   "borrowAmount": 5330283.515157,
+   "borrowUsd": 5328684.629481708,
+   "ltvPct": 59.44630862353858,
    "borrowAprPct": 5.11,
    "supplyAprPct": 0,
    "collateralFactorPct": 75,
    "liquidationThresholdPct": 80,
    "liquidationPenaltyPct": 5,
    "totalPositions": 18,
-   "borrowLimitAmount": 8577677.173368,
-   "borrowableAmount": 3247476.677036,
-   "borrowLimitUtilPct": 62.140334844696824
+   "borrowLimitAmount": 8577815.887984,
+   "borrowableAmount": 3247529.193873,
+   "borrowLimitUtilPct": 62.14033484472176
   },
   "market": {
-   "rkuSolUsd": 60.3553488851985,
-   "solUsd": 58.677629317834125,
+   "rkuSolUsd": 60.806048562427996,
+   "solUsd": 59.11580073234193,
    "marketRateSol": 1.0285921498,
    "poolRateSol": 1.0308942673652841,
    "pegSpreadPct": -0.22331267503968855,
@@ -92,19 +92,19 @@
     "maturityMs": 1799920800000,
     "impliedApyPct": 7.65682496412694,
     "underlyingApyPct": 5.010339687350962,
-    "ptPrice": 0.9966262003343168,
-    "ytPrice": 0.003373799665683186,
-    "yieldExposure": 296.4017129326209,
+    "ptPrice": 0.9966494242151143,
+    "ytPrice": 0.0033505757848857343,
+    "yieldExposure": 298.4561652092592,
     "totalMarketSize": 9677.885297699,
-    "liquidityRkuSol": 1593.582764879,
+    "liquidityRkuSol": 1593.601089243,
     "ytMultiplier": 3,
     "lpMultiplier": 2
    }
   ],
   "asOf": {
-   "jupiterLend": "2026-12-28T16:45:46.047Z",
-   "market": "2026-12-28T16:45:46.047Z",
-   "exponentMarkets": "2026-12-28T16:45:46.047Z"
+   "jupiterLend": "2026-12-28T19:32:12.887Z",
+   "market": "2026-12-28T19:32:12.887Z",
+   "exponentMarkets": "2026-12-28T19:32:12.887Z"
   }
  },
  "holders": [
