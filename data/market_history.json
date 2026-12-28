@@ -89,10 +89,10 @@
  },
  {
   "date": "2026-12-28",
-  "borrowAprPct": 5.04,
-  "ltvPct": 58.26839298137612,
-  "fixedApyPct": 6.828081782333717,
+  "borrowAprPct": 5.01,
+  "ltvPct": 58.54317772101779,
+  "fixedApyPct": 7.605723767336503,
   "maturityMs": 1799920800000,
-  "spreadBps": -12.802679752842439
+  "spreadBps": -12.679199353933246
  }
 ]
