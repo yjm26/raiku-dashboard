@@ -1,8 +1,8 @@
 {
- "fetchedAt": "2026-12-29T17:59:36.717Z",
+ "fetchedAt": "2026-12-29T20:46:20.234Z",
  "mint": "rkubjTrZYioRSeXwDnhwGQzvW3qkcin72JSxUt3WMVp",
  "supplyUi": 173635.939020489,
- "solPriceUsd": 59.2,
+ "solPriceUsd": 58.94,
  "stats": {
   "officialHolders": 1040,
   "tvlLamports": 179027340108006,
@@ -13,7 +13,7 @@
   "poolAddress": "ERhozr6u9drmAANXGRNP1oh3quSqPKEwioKH5b8v9Kkt",
   "stale": [],
   "tvlSol": 179027.340108006,
-  "tvlUsd": 10598418.534393955,
+  "tvlUsd": 10551871.425965874,
   "rateSolPerRkuSol": 1.0310500298378944
  },
  "stakePool": {
@@ -46,7 +46,7 @@
   ]
  },
  "defiMarket": {
-  "fetchedAt": "2026-12-29T17:59:36.113Z",
+  "fetchedAt": "2026-12-29T20:46:19.874Z",
   "jupiterLend": {
    "id": 107,
    "address": "834oiRTTqe1F8ixU6mtumeWhuLKwCoD9n7EAjhnzms7L",
@@ -54,32 +54,32 @@
    "borrowSymbol": "USDC",
    "collateralAmount": 148769.835823493,
    "collateralUsd": 9125637.799117604,
-   "borrowAmount": 5331243.426467,
-   "borrowUsd": 5329752.016982813,
-   "ltvPct": 58.40415907694878,
-   "borrowAprPct": 4.86,
+   "borrowAmount": 5331324.022597,
+   "borrowUsd": 5329806.116922393,
+   "ltvPct": 58.40475191156232,
+   "borrowAprPct": 4.58,
    "supplyAprPct": 0,
    "collateralFactorPct": 75,
    "liquidationThresholdPct": 80,
    "liquidationPenaltyPct": 5,
    "totalPositions": 19,
-   "borrowLimitAmount": 8578926.292096,
-   "borrowableAmount": 3247679.686532,
-   "borrowLimitUtilPct": 62.143480954939776
+   "borrowLimitAmount": 8579055.985712,
+   "borrowableAmount": 3247728.783971,
+   "borrowLimitUtilPct": 62.143480954968254
   },
   "market": {
-   "rkuSolUsd": 60.79764921466525,
-   "solUsd": 59.03165939102,
-   "marketRateSol": 1.029915978,
+   "rkuSolUsd": 60.62335653607463,
+   "solUsd": 58.9348936678683,
+   "marketRateSol": 1.0286496295,
    "poolRateSol": 1.0310500298378944,
-   "pegSpreadPct": -0.10998999127838083,
-   "pegSpreadBps": -10.998999127838083,
+   "pegSpreadPct": -0.2328112379058611,
+   "pegSpreadBps": -23.28112379058611,
    "quoteSize": 10,
-   "quoteRoute": "Sanctum",
-   "volume24hUsd": 28108.71883507552,
+   "quoteRoute": "Sanctum Infinity → Meteora DLMM → Whirlpool",
+   "volume24hUsd": 27507.571323752363,
    "buyVolume24hUsd": 27492.613045240752,
-   "sellVolume24hUsd": 616.1057898347667,
-   "traders24h": 8
+   "sellVolume24hUsd": 14.958278511611045,
+   "traders24h": 6
   },
   "exponentMarkets": [
    {
@@ -92,19 +92,19 @@
     "maturityMs": 1799920800000,
     "impliedApyPct": 7.821294896021946,
     "underlyingApyPct": 5.054940853194112,
-    "ptPrice": 0.9967728500510563,
-    "ytPrice": 0.003227149948943686,
-    "yieldExposure": 309.8709436564362,
+    "ptPrice": 0.9967964132626568,
+    "ytPrice": 0.0032035867373432225,
+    "yieldExposure": 312.1501248407944,
     "totalMarketSize": 9743.265580891,
-    "liquidityRkuSol": 1593.821554878,
+    "liquidityRkuSol": 1593.841687065,
     "ytMultiplier": 3,
     "lpMultiplier": 2
    }
   ],
   "asOf": {
-   "jupiterLend": "2026-12-29T17:59:36.113Z",
-   "market": "2026-12-29T17:59:36.113Z",
-   "exponentMarkets": "2026-12-29T17:59:36.113Z"
+   "jupiterLend": "2026-12-29T20:46:19.874Z",
+   "market": "2026-12-29T20:46:19.874Z",
+   "exponentMarkets": "2026-12-29T20:46:19.874Z"
   }
  },
  "holders": [
@@ -118,8 +118,8 @@
   },
   {
    "owner": "61Dz6DkjDbn1seiD2SgDGpQE8V81ip22RyYwVsB9CcNy",
-   "amountUi": 10292.371396006,
-   "share": 0.05927558231358718,
+   "amountUi": 10292.36965002,
+   "share": 0.05927557225814584,
    "isPda": true,
    "pdaProgram": "XP1BRLn8eCYSygrd8er5P4GKdzqKbC3DLoSsS5UYVZy",
    "programDerived": true
@@ -3050,15 +3050,15 @@
    "isPda": false
   },
   {
-   "owner": "42SkAVWApwA9zEW4KUnp1nntMZtwqxZGVrcewQ42B2Va",
-   "amountUi": 0.073917322,
-   "share": 4.2570289547763365e-7,
+   "owner": "4Yn6XfTormR516ARXHejjphsJVf4c6FfYas9RTA2mXks",
+   "amountUi": 0.074616463,
+   "share": 4.2972937181625327e-7,
    "isPda": false
   },
   {
-   "owner": "4Yn6XfTormR516ARXHejjphsJVf4c6FfYas9RTA2mXks",
-   "amountUi": 0.072870477,
-   "share": 4.1967393047243116e-7,
+   "owner": "42SkAVWApwA9zEW4KUnp1nntMZtwqxZGVrcewQ42B2Va",
+   "amountUi": 0.073917322,
+   "share": 4.2570289547763365e-7,
    "isPda": false
   },
   {
