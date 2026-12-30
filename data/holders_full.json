@@ -1,8 +1,8 @@
 {
- "fetchedAt": "2026-12-29T23:32:43.802Z",
+ "fetchedAt": "2026-12-30T02:19:25.424Z",
  "mint": "rkubjTrZYioRSeXwDnhwGQzvW3qkcin72JSxUt3WMVp",
  "supplyUi": 173635.944870626,
- "solPriceUsd": 59.39,
+ "solPriceUsd": 59.35,
  "stats": {
   "officialHolders": 1040,
   "tvlLamports": 179027346139791,
@@ -13,7 +13,7 @@
   "poolAddress": "ERhozr6u9drmAANXGRNP1oh3quSqPKEwioKH5b8v9Kkt",
   "stale": [],
   "tvlSol": 179027.346139791,
-  "tvlUsd": 10632434.087242188,
+  "tvlUsd": 10625272.993396597,
   "rateSolPerRkuSol": 1.0310500298379006
  },
  "stakePool": {
@@ -46,7 +46,7 @@
   ]
  },
  "defiMarket": {
-  "fetchedAt": "2026-12-29T23:32:43.376Z",
+  "fetchedAt": "2026-12-30T02:19:25.022Z",
   "jupiterLend": {
    "id": 107,
    "address": "834oiRTTqe1F8ixU6mtumeWhuLKwCoD9n7EAjhnzms7L",
@@ -54,31 +54,31 @@
    "borrowSymbol": "USDC",
    "collateralAmount": 148769.835823493,
    "collateralUsd": 9103234.914625393,
-   "borrowAmount": 5331401.343065,
-   "borrowUsd": 5330011.444868873,
-   "ltvPct": 58.55074042201852,
-   "borrowAprPct": 4.59,
+   "borrowAmount": 5331478.92264,
+   "borrowUsd": 5330239.469675512,
+   "ltvPct": 58.55324529867805,
+   "borrowAprPct": 4.58,
    "supplyAprPct": 0,
    "collateralFactorPct": 75,
    "liquidationThresholdPct": 80,
    "liquidationPenaltyPct": 5,
    "totalPositions": 19,
-   "borrowLimitAmount": 8579180.408208,
-   "borrowableAmount": 3247775.885951,
-   "borrowLimitUtilPct": 62.14348095494371
+   "borrowLimitAmount": 8579305.247648,
+   "borrowableAmount": 3247823.145772,
+   "borrowLimitUtilPct": 62.14348095495977
   },
   "market": {
-   "rkuSolUsd": 61.05558280132742,
-   "solUsd": 59.37061388863748,
-   "marketRateSol": 1.0283805203,
+   "rkuSolUsd": 60.99659067130082,
+   "solUsd": 59.31934293510079,
+   "marketRateSol": 1.0282748873,
    "poolRateSol": 1.0310500298379006,
-   "pegSpreadPct": -0.25891173664194245,
-   "pegSpreadBps": -25.891173664194245,
+   "pegSpreadPct": -0.2691569232908031,
+   "pegSpreadBps": -26.915692329080308,
    "quoteSize": 10,
-   "quoteRoute": "Sanctum Infinity → Meteora DLMM → Whirlpool",
-   "volume24hUsd": 27499.606696734536,
-   "buyVolume24hUsd": 27488.63165400255,
-   "sellVolume24hUsd": 10.97504273198517,
+   "quoteRoute": "Sanctum Infinity → Meteora DLMM → Manifest",
+   "volume24hUsd": 27552.000233164545,
+   "buyVolume24hUsd": 27478.655258492767,
+   "sellVolume24hUsd": 73.34497467177627,
    "traders24h": 6
   },
   "exponentMarkets": [
@@ -92,19 +92,19 @@
     "maturityMs": 1799920800000,
     "impliedApyPct": 7.821294896021946,
     "underlyingApyPct": 5.054940853194112,
-    "ptPrice": 0.9968199778286844,
-    "ytPrice": 0.003180022171315633,
-    "yieldExposure": 314.4632163323194,
+    "ptPrice": 0.9968441165540761,
+    "ytPrice": 0.0031558834459238794,
+    "yieldExposure": 316.8684829890008,
     "totalMarketSize": 9743.265580891,
-    "liquidityRkuSol": 1593.861821761,
+    "liquidityRkuSol": 1593.882447099,
     "ytMultiplier": 3,
     "lpMultiplier": 2
    }
   ],
   "asOf": {
-   "jupiterLend": "2026-12-29T23:32:43.376Z",
-   "market": "2026-12-29T23:32:43.376Z",
-   "exponentMarkets": "2026-12-29T23:32:43.376Z"
+   "jupiterLend": "2026-12-30T02:19:25.022Z",
+   "market": "2026-12-30T02:19:25.022Z",
+   "exponentMarkets": "2026-12-30T02:19:25.022Z"
   }
  },
  "holders": [
@@ -126,8 +126,8 @@
   },
   {
    "owner": "2NhLJRL9AeooN1DYv5b2LrcyCqZZbvrPp16N4gAjQEWk",
-   "amountUi": 4960.832601721,
-   "share": 0.028570309018776354,
+   "amountUi": 4959.812291053,
+   "share": 0.02856443286986744,
    "isPda": true,
    "programDerived": true
   },
@@ -1655,14 +1655,6 @@
    "isPda": false
   },
   {
-   "owner": "5zcERAjxHZo689pUNTw1rVSqFtcwy2Q58TUeE8muo1CM",
-   "amountUi": 2.226675008,
-   "share": 0.00001282381369628891,
-   "isPda": true,
-   "pdaProgram": "XPC1MM4dYACDfykNuXYZ5una2DsMDWL24CrYubCvarC",
-   "programDerived": true
-  },
-  {
    "owner": "5Lsr9RfFkwEkGbJgLjRoRVrYy3WXCb44NE3ceXXF6Bu7",
    "amountUi": 2.107527921,
    "share": 0.000012137624629337509,
@@ -1673,6 +1665,14 @@
    "amountUi": 2.049952087,
    "share": 0.000011806035256855336,
    "isPda": false
+  },
+  {
+   "owner": "5zcERAjxHZo689pUNTw1rVSqFtcwy2Q58TUeE8muo1CM",
+   "amountUi": 2.035821108,
+   "share": 0.000011724652459010519,
+   "isPda": true,
+   "pdaProgram": "XPC1MM4dYACDfykNuXYZ5una2DsMDWL24CrYubCvarC",
+   "programDerived": true
   },
   {
    "owner": "GW8CjR8h29YuMz1fuUmPYZZUg3ABCxHvEbjHMGzhZ1ZW",
@@ -1817,6 +1817,14 @@
    "amountUi": 1.055401629,
    "share": 0.000006078243936106471,
    "isPda": false
+  },
+  {
+   "owner": "AYhux5gJzCoeoc1PoJ1VxwPDe22RwcvpHviLDD1oCGvW",
+   "amountUi": 1.025986936,
+   "share": 0.000005908839536447653,
+   "isPda": true,
+   "pdaProgram": "5ocnV1qiCgaQR8Jb8xWnVbApfaygJ8tNoZfgPwsgx9kx",
+   "programDerived": true
   },
   {
    "owner": "By7UySnEdV1wgady2acLZemc4H3B1eUQTTW5n8wiZjpG",
@@ -2321,6 +2329,12 @@
    "owner": "FyqEiZNpUaM6RRjoutYX8MzXk237XevgzMxyghDSzotP",
    "amountUi": 0.195432681,
    "share": 0.0000011255312438079252,
+   "isPda": false
+  },
+  {
+   "owner": "AcNSmd5CxwLs21TYUmhWt7CW2v159TdYRkvQxb1iBYRj",
+   "amountUi": 0.1908539,
+   "share": 0.0000010991612372783923,
    "isPda": false
   },
   {
@@ -3777,14 +3791,6 @@
    "amountUi": 0.005751529,
    "share": 3.312406889187255e-8,
    "isPda": false
-  },
-  {
-   "owner": "AYhux5gJzCoeoc1PoJ1VxwPDe22RwcvpHviLDD1oCGvW",
-   "amountUi": 0.005676268,
-   "share": 3.2690627532388624e-8,
-   "isPda": true,
-   "pdaProgram": "5ocnV1qiCgaQR8Jb8xWnVbApfaygJ8tNoZfgPwsgx9kx",
-   "programDerived": true
   },
   {
    "owner": "HiqxvAyNW4nVs8b9PtnzWFqFpSfGDLJhTzMw23EiARMy",
