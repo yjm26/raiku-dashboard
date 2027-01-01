@@ -1820,14 +1820,14 @@
  },
  {
   "date": "2027-01-01",
-  "wallets": 7822.486957732033,
+  "wallets": 7822.476957732034,
   "protocols": {
    "Jupiter Lend": 148760.819467973,
    "Exponent": 11342.735013689999,
    "Kamino": 4687.416912043001,
    "Squads multisig": 614.549404018,
    "Loopscale": 475.042972531,
-   "Stake pool": 2.998194075,
+   "Stake pool": 2.998204075,
    "Other programs": 0.908226563,
    "Sanctum": 0.732872195
   }
