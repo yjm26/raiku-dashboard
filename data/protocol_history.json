@@ -1831,5 +1831,19 @@
    "Sanctum": 1.007453041,
    "Other programs": 0.908226563
   }
+ },
+ {
+  "date": "2027-01-02",
+  "wallets": 7878.930911616034,
+  "protocols": {
+   "Jupiter Lend": 148763.536600862,
+   "Exponent": 11369.281792046999,
+   "Kamino": 4687.416912043001,
+   "Squads multisig": 614.54930707,
+   "Loopscale": 475.042972531,
+   "Stake pool": 3.003539377,
+   "Sanctum": 1.007453041,
+   "Other programs": 0.908226563
+  }
  }
 ]
